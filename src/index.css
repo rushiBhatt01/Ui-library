@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Explicitly tell Tailwind v4 to scan all source files */
+@source "../src/**/*.{ts,tsx}";
+@source "../.storybook/**/*.{ts,tsx}";
+

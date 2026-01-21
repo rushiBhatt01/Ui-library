@@ -1,0 +1,46 @@
+import type { Meta, StoryObj } from '@storybook/react';
+
+const meta: Meta = {
+    title: 'Forms/Radio Group',
+};
+
+export default meta;
+const plans = [
+  { id: 'small', name: 'Small', description: '4 GB RAM / 2 CPUS / 80 GB SSD Storage' },
+  { id: 'medium', name: 'Medium', description: '8 GB RAM / 4 CPUS / 160 GB SSD Storage' },
+  { id: 'large', name: 'Large', description: '16 GB RAM / 8 CPUS / 320 GB SSD Storage' },
+]
+type Story = StoryObj;
+
+export const ListWithDescription: Story = {
+    name: 'List with description',
+    render: () => (
+       <fieldset aria-label="Plan">
+      <div className="space-y-5">
+        {plans.map((plan) => (
+          <div key={plan.id} className="relative flex items-start">
+            <div className="flex h-6 items-center">
+              <input
+                defaultChecked={plan.id === 'small'}
+                id={plan.id}
+                name="plan"
+                type="radio"
+                aria-describedby={`${plan.id}-description`}
+                className="relative size-4 appearance-none rounded-full border border-white/10 bg-white/5 before:absolute before:inset-1 before:rounded-full before:bg-white not-checked:before:hidden checked:border-indigo-500 checked:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:border-white/5 disabled:bg-white/10 disabled:before:bg-white/20 forced-colors:appearance-auto forced-colors:before:hidden"
+              />
+            </div>
+            <div className="ml-3 text-sm/6">
+              <label htmlFor={plan.id} className="font-medium text-white">
+                {plan.name}
+              </label>
+              <p id={`${plan.id}-description`} className="text-gray-400">
+                {plan.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+

@@ -1,0 +1,48 @@
+import type { Meta, StoryObj } from '@storybook/react';
+ const items = [
+  { id: 1, title: 'Back End Developer', department: 'Engineering', type: 'Full-time', location: 'Remote' },
+  { id: 2, title: 'Front End Developer', department: 'Engineering', type: 'Full-time', location: 'Remote' },
+  { id: 3, title: 'User Interface Designer', department: 'Design', type: 'Full-time', location: 'Remote' },
+]
+const meta: Meta = {
+    title: 'Navigation/Pagination',
+};
+
+export default meta;
+
+type Story = StoryObj;
+
+export const SimpleCardFooter: Story = {
+    name: 'Simple card footer',
+    render: () => (
+       
+
+
+    <nav
+      aria-label="Pagination"
+      className="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6"
+    >
+      <div className="hidden sm:block">
+        <p className="text-sm text-gray-300">
+          Showing <span className="font-medium">1</span> to <span className="font-medium">10</span> of{' '}
+          <span className="font-medium">20</span> results
+        </p>
+      </div>
+      <div className="flex flex-1 justify-between sm:justify-end">
+        <a
+          href="#"
+          className="relative inline-flex items-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-white/5 hover:bg-white/20"
+        >
+          Previous
+        </a>
+        <a
+          href="#"
+          className="relative ml-3 inline-flex items-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-white/5 hover:bg-white/20"
+        >
+          Next
+        </a>
+      </div>
+    </nav>
+  )
+}
+
