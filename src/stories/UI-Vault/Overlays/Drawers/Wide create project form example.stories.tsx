@@ -44,7 +44,7 @@ const team = [
   },
 ]
 
-export interface WideCreateProjectFormExampleDrawerProps {
+interface WideCreateProjectFormExampleDrawerProps {
   title?: string;
   description?: string;
   onClose?: () => void;

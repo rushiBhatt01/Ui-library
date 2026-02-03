@@ -13,6 +13,7 @@ const meta = {
   title: 'Layout/Cards',
   component: CardedgetoedgeonmobileComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof CardedgetoedgeonmobileComponent>;
 
 export default meta;

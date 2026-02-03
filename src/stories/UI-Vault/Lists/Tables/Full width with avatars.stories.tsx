@@ -190,6 +190,7 @@ const meta = {
   title: 'Lists/Tables',
   component: FullwidthwithavatarsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FullwidthwithavatarsComponent>;
 
 export default meta;

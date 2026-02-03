@@ -21,7 +21,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface TabsWithUnderlineAndIconsProps {
+interface TabsWithUnderlineAndIconsProps {
   onTabChange?: (tab: { name: string; href: string; current: boolean }) => void;
 }
 

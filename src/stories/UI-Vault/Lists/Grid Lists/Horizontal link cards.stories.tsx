@@ -60,6 +60,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: HorizontallinkcardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof HorizontallinkcardsComponent>;
 
 export default meta;

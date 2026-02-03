@@ -23,6 +23,7 @@ const meta = {
   title: 'Elements/Button Groups',
   component: WithstatComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithstatComponent>;
 
 export default meta;

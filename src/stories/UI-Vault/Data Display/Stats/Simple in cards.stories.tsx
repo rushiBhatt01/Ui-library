@@ -26,6 +26,7 @@ const meta = {
   title: 'Data Display/Stats',
   component: SimpleincardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleincardsComponent>;
 
 export default meta;

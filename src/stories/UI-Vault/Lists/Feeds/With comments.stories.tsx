@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import {
@@ -45,7 +46,11 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-function WithCommentsComponent() {
+interface WithCommentsProps {
+  onMoodChange?: (mood: typeof moods[number]) => void;
+}
+
+function WithCommentsComponent({ onMoodChange }: WithCommentsProps) {
   const [selected, setSelected] = useState(moods[5])
 
   return (
@@ -136,7 +141,7 @@ function WithCommentsComponent() {
                 </button>
               </div>
               <div className="flex items-center">
-                <Listbox value={selected} onChange={setSelected}>
+                <Listbox value={selected} onChange={(val) => { setSelected(val); onMoodChange?.(val); }}>
                   <Label className="sr-only">Your mood</Label>
                   <div className="relative">
                     <ListboxButton className="relative -m-2.5 flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-white">
@@ -203,14 +208,15 @@ function WithCommentsComponent() {
   )
 }
 
-const WithcommentsComponent = () => (
-<WithCommentsComponent />
+const WithcommentsComponent = (props: WithCommentsProps) => (
+<WithCommentsComponent {...props} />
 );
 
 const meta = {
   title: 'Lists/Feeds',
   component: WithcommentsComponent,
   tags: ['autodocs'],
+  args: { onMoodChange: fn() },
 } satisfies Meta<typeof WithcommentsComponent>;
 
 export default meta;

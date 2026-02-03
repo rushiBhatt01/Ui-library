@@ -140,6 +140,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithavatarsandmultilinecontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithavatarsandmultilinecontentComponent>;
 
 export default meta;

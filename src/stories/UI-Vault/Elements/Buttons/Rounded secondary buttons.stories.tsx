@@ -39,6 +39,7 @@ const meta = {
   title: 'Elements/Buttons',
   component: RoundedsecondarybuttonsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof RoundedsecondarybuttonsComponent>;
 
 export default meta;

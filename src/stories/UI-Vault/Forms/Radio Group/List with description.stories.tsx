@@ -39,6 +39,7 @@ const meta = {
   title: 'Forms/Radio Group',
   component: ListWithDescriptionComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ListWithDescriptionComponent>;
 
 export default meta;

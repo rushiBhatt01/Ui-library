@@ -117,6 +117,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithgroupedrowsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithgroupedrowsComponent>;
 
 export default meta;

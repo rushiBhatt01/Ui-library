@@ -32,7 +32,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface WithImagesAndDescriptionsCommandPaletteProps {
+interface WithImagesAndDescriptionsCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

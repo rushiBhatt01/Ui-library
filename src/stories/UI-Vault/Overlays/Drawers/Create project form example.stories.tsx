@@ -43,7 +43,7 @@ const team = [
   },
 ]
 
-export interface CreateProjectFormExampleDrawerProps {
+interface CreateProjectFormExampleDrawerProps {
   title?: string;
   description?: string;
   onClose?: () => void;

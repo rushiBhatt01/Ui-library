@@ -41,6 +41,7 @@ const meta = {
   title: 'Application Shells/Multi-Column Layouts',
   component: ConstrainedwithstickycolumnsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ConstrainedwithstickycolumnsComponent>;
 
 export default meta;

@@ -17,7 +17,7 @@ const people = [
   // More people...
 ]
 
-export interface SimpleCommandPaletteProps {
+interface SimpleCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

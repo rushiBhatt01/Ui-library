@@ -157,6 +157,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithhiddenheadingsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithhiddenheadingsComponent>;
 
 export default meta;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
@@ -28,7 +29,12 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const TworownavigationwithoverlapComponent = () => {
+interface TworownavigationwithoverlapProps {
+  onMenuOpen?: () => void;
+  onMenuClose?: () => void;
+}
+
+const TworownavigationwithoverlapComponent = ({ onMenuOpen, onMenuClose }: TworownavigationwithoverlapProps) => {
     const [open, setOpen] = useState(false)
     return (
 
@@ -120,7 +126,7 @@ const TworownavigationwithoverlapComponent = () => {
                 <div className="absolute right-0 shrink-0 lg:hidden">
                   {/* Mobile menu button */}
                   <button
-                    onClick={() => setOpen(true)}
+                    onClick={() => { setOpen(true); onMenuOpen?.(); }}
                     className="relative inline-flex items-center justify-center rounded-md bg-transparent p-2 text-indigo-200 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <span className="absolute -inset-0.5" />
@@ -164,7 +170,7 @@ const TworownavigationwithoverlapComponent = () => {
               </div>
             </div>
 
-            <Dialog open={open} onClose={setOpen} className="lg:hidden">
+            <Dialog open={open} onClose={(val) => { setOpen(val); if (!val) onMenuClose?.(); }} className="lg:hidden">
               <DialogBackdrop
                 transition
                 className="fixed inset-0 z-20 bg-black/25 duration-150 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in"
@@ -186,7 +192,7 @@ const TworownavigationwithoverlapComponent = () => {
                       </div>
                       <div className="-mr-2">
                         <button
-                          onClick={() => setOpen(false)}
+                          onClick={() => { setOpen(false); onMenuClose?.(); }}
                           className="relative inline-flex items-center justify-center rounded-md bg-gray-800 p-2 text-gray-400 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-white"
                         >
                           <span className="absolute -inset-0.5" />
@@ -314,6 +320,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: TworownavigationwithoverlapComponent,
   tags: ['autodocs'],
+  args: { onMenuOpen: fn(), onMenuClose: fn() },
 } satisfies Meta<typeof TworownavigationwithoverlapComponent>;
 
 export default meta;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { ChevronUpDownIcon } from '@heroicons/react/16/solid'
@@ -20,10 +21,14 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const CustomwithstatusindicatorComponent = () => {
+interface CustomwithstatusindicatorProps {
+  onSelectionChange?: (value: typeof people[number]) => void;
+}
+
+const CustomwithstatusindicatorComponent = ({ onSelectionChange }: CustomwithstatusindicatorProps) => {
         const [selected, setSelected] = useState(people[3])
         return (
-            <Listbox value={selected} onChange={setSelected}>
+            <Listbox value={selected} onChange={(val) => { setSelected(val); onSelectionChange?.(val); }}>
                 <Label className="block text-sm/6 font-medium text-white">Assigned to</Label>
                 <div className="relative mt-2">
                     <ListboxButton className="grid w-full cursor-default grid-cols-1 rounded-md bg-white/5 py-1.5 pr-2 pl-3 text-left text-white outline-1 -outline-offset-1 outline-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-500 sm:text-sm/6">
@@ -82,6 +87,7 @@ const meta = {
   title: 'Forms/Select menus',
   component: CustomwithstatusindicatorComponent,
   tags: ['autodocs'],
+  args: { onSelectionChange: fn() },
 } satisfies Meta<typeof CustomwithstatusindicatorComponent>;
 
 export default meta;

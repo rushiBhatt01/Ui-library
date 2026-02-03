@@ -79,6 +79,7 @@ const meta = {
   title: 'Lists/Tables',
   component: SimpleincardComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleincardComponent>;
 
 export default meta;

@@ -22,6 +22,7 @@ const meta = {
   title: 'Headings/Card Headings',
   component: WithactionComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithactionComponent>;
 
 export default meta;

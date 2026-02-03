@@ -771,6 +771,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: YearviewComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof YearviewComponent>;
 
 export default meta;

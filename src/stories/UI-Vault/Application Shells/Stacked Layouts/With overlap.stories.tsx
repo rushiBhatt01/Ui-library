@@ -199,6 +199,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: WithoverlapComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithoverlapComponent>;
 
 export default meta;

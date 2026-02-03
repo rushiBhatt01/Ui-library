@@ -81,6 +81,7 @@ const meta = {
   title: 'Lists/Tables',
   component: FullwidthwithconstrainedcontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FullwidthwithconstrainedcontentComponent>;
 
 export default meta;

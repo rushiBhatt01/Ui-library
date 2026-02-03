@@ -197,6 +197,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: BorderlessstackedComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof BorderlessstackedComponent>;
 
 export default meta;

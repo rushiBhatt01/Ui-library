@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
 import {
@@ -30,7 +31,12 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const SimplebrandsidebarComponent = () => {
+interface SimplebrandsidebarProps {
+  onSidebarOpen?: () => void;
+  onSidebarClose?: () => void;
+}
+
+const SimplebrandsidebarComponent = ({ onSidebarOpen, onSidebarClose }: SimplebrandsidebarProps) => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -45,7 +51,7 @@ const SimplebrandsidebarComponent = () => {
         ```
       */}
         <div>
-          <Dialog open={sidebarOpen} onClose={setSidebarOpen} className="relative z-50 lg:hidden">
+          <Dialog open={sidebarOpen} onClose={(val) => { setSidebarOpen(val); if (!val) onSidebarClose?.(); }} className="relative z-50 lg:hidden">
             <DialogBackdrop
               transition
               className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-closed:opacity-0"
@@ -58,7 +64,7 @@ const SimplebrandsidebarComponent = () => {
               >
                 <TransitionChild>
                   <div className="absolute top-0 left-full flex w-16 justify-center pt-5 duration-300 ease-in-out data-closed:opacity-0">
-                    <button type="button" onClick={() => setSidebarOpen(false)} className="-m-2.5 p-2.5">
+                    <button type="button" onClick={() => { setSidebarOpen(false); onSidebarClose?.(); }} className="-m-2.5 p-2.5">
                       <span className="sr-only">Close sidebar</span>
                       <XMarkIcon aria-hidden="true" className="size-6 text-white" />
                     </button>
@@ -216,7 +222,7 @@ const SimplebrandsidebarComponent = () => {
           <div className="sticky top-0 z-40 flex items-center gap-x-6 bg-indigo-800 px-4 py-4 shadow-xs after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10 sm:px-6 lg:hidden">
             <button
               type="button"
-              onClick={() => setSidebarOpen(true)}
+              onClick={() => { setSidebarOpen(true); onSidebarOpen?.(); }}
               className="-m-2.5 p-2.5 text-indigo-200 hover:text-white lg:hidden"
             >
               <span className="sr-only">Open sidebar</span>
@@ -245,6 +251,7 @@ const meta = {
   title: 'Application Shells/Sidebar Layouts',
   component: SimplebrandsidebarComponent,
   tags: ['autodocs'],
+  args: { onSidebarOpen: fn(), onSidebarClose: fn() },
 } satisfies Meta<typeof SimplebrandsidebarComponent>;
 
 export default meta;

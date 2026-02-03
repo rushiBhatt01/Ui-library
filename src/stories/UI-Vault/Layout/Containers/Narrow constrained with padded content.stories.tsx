@@ -11,6 +11,7 @@ const meta = {
   title: 'Layout/Containers',
   component: NarrowconstrainedwithpaddedcontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof NarrowconstrainedwithpaddedcontentComponent>;
 
 export default meta;

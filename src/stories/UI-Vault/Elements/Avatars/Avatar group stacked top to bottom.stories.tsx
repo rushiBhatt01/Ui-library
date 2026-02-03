@@ -77,6 +77,7 @@ const meta = {
   title: 'Elements/Avatars',
   component: AvatargroupstackedtoptobottomComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof AvatargroupstackedtoptobottomComponent>;
 
 export default meta;

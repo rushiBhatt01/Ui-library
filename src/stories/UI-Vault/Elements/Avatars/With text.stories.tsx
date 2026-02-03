@@ -22,6 +22,7 @@ const meta = {
   title: 'Elements/Avatars',
   component: WithtextComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithtextComponent>;
 
 export default meta;

@@ -62,6 +62,7 @@ const meta = {
   title: 'Elements/Avatars',
   component: CircularavatarswithbottomnotificationComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof CircularavatarswithbottomnotificationComponent>;
 
 export default meta;

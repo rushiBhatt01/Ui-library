@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
-export interface WithBackgroundOverlayDrawerProps {
+interface WithBackgroundOverlayDrawerProps {
   title?: string;
   onClose?: () => void;
 }

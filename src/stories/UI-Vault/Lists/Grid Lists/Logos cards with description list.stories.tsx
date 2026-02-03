@@ -101,6 +101,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: LogoscardswithdescriptionlistComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof LogoscardswithdescriptionlistComponent>;
 
 export default meta;

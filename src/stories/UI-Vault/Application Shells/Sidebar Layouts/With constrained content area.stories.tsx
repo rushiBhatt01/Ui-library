@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import {
@@ -47,7 +48,12 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const WithconstrainedcontentareaComponent = () => {
+interface WithconstrainedcontentareaProps {
+  onSidebarOpen?: () => void;
+  onSidebarClose?: () => void;
+}
+
+const WithconstrainedcontentareaComponent = ({ onSidebarOpen, onSidebarClose }: WithconstrainedcontentareaProps) => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -62,7 +68,7 @@ const WithconstrainedcontentareaComponent = () => {
         ```
       */}
         <div>
-          <Dialog open={sidebarOpen} onClose={setSidebarOpen} className="relative z-50 lg:hidden">
+          <Dialog open={sidebarOpen} onClose={(val) => { setSidebarOpen(val); if (!val) onSidebarClose?.(); }} className="relative z-50 lg:hidden">
             <DialogBackdrop
               transition
               className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-closed:opacity-0"
@@ -75,7 +81,7 @@ const WithconstrainedcontentareaComponent = () => {
               >
                 <TransitionChild>
                   <div className="absolute top-0 left-full flex w-16 justify-center pt-5 duration-300 ease-in-out data-closed:opacity-0">
-                    <button type="button" onClick={() => setSidebarOpen(false)} className="-m-2.5 p-2.5">
+                    <button type="button" onClick={() => { setSidebarOpen(false); onSidebarClose?.(); }} className="-m-2.5 p-2.5">
                       <span className="sr-only">Close sidebar</span>
                       <XMarkIcon aria-hidden="true" className="size-6 text-white" />
                     </button>
@@ -255,7 +261,7 @@ const WithconstrainedcontentareaComponent = () => {
               <div className="flex h-16 items-center gap-x-4 border-b border-white/10 bg-gray-900 px-4 sm:gap-x-6 sm:px-6 lg:px-0">
                 <button
                   type="button"
-                  onClick={() => setSidebarOpen(true)}
+                  onClick={() => { setSidebarOpen(true); onSidebarOpen?.(); }}
                   className="-m-2.5 p-2.5 text-gray-400 hover:text-white lg:hidden"
                 >
                   <span className="sr-only">Open sidebar</span>
@@ -338,6 +344,7 @@ const meta = {
   title: 'Application Shells/Sidebar Layouts',
   component: WithconstrainedcontentareaComponent,
   tags: ['autodocs'],
+  args: { onSidebarOpen: fn(), onSidebarClose: fn() },
 } satisfies Meta<typeof WithconstrainedcontentareaComponent>;
 
 export default meta;

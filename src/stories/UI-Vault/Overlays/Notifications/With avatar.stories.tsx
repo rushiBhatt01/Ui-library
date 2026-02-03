@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 
-export interface WithAvatarNotificationProps {
+interface WithAvatarNotificationProps {
   senderName?: string;
   message?: string;
   avatarSrc?: string;

@@ -452,9 +452,10 @@ const TwoColumnWithCardsComponent = () => (
 );
 
 const meta = {
-  title: 'Forms',
+  title: 'Forms/Form Layout',
   component: TwoColumnWithCardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof TwoColumnWithCardsComponent>;
 
 export default meta;

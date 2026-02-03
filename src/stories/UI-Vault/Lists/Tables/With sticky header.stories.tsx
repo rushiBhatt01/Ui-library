@@ -141,6 +141,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithstickyheaderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithstickyheaderComponent>;
 
 export default meta;

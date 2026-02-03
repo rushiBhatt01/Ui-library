@@ -77,6 +77,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithstripedrowsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithstripedrowsComponent>;
 
 export default meta;

@@ -154,6 +154,7 @@ const meta = {
   title: 'Lists/Feeds',
   component: WithmultipleitemtypesComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithmultipleitemtypesComponent>;
 
 export default meta;

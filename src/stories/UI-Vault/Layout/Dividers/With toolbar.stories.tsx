@@ -44,6 +44,7 @@ const meta = {
   title: 'Layout/Dividers',
   component: WithtoolbarComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithtoolbarComponent>;
 
 export default meta;

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid'
 
@@ -18,10 +19,14 @@ const publishingOptions = [
     },
 ]
 
-const BrandedWithSupportedTextComponent = () => {
+interface BrandedWithSupportedTextProps {
+  onSelectionChange?: (value: typeof publishingOptions[number]) => void;
+}
+
+const BrandedWithSupportedTextComponent = ({ onSelectionChange }: BrandedWithSupportedTextProps) => {
         const [selected, setSelected] = useState(publishingOptions[0])
         return (
-            <Listbox value={selected} onChange={setSelected}>
+            <Listbox value={selected} onChange={(val) => { setSelected(val); onSelectionChange?.(val); }}>
                 <Label className="sr-only">Change published status</Label>
                 <div className="relative">
                     <div className="inline-flex divide-x divide-indigo-600 rounded-md outline-hidden">
@@ -66,6 +71,7 @@ const meta = {
   title: 'Forms/Select menus',
   component: BrandedWithSupportedTextComponent,
   tags: ['autodocs'],
+  args: { onSelectionChange: fn() },
 } satisfies Meta<typeof BrandedWithSupportedTextComponent>;
 
 export default meta;

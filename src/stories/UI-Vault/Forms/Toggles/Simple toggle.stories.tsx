@@ -16,6 +16,7 @@ const meta = {
   title: 'Forms/Toggles',
   component: SimpleToggleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleToggleComponent>;
 
 export default meta;

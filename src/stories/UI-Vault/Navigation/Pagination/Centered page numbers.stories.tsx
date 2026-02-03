@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { ArrowLongLeftIcon, ArrowLongRightIcon } from '@heroicons/react/20/solid'
 
-export interface CenteredPageNumbersProps {
+interface CenteredPageNumbersProps {
   totalResults?: number;
   currentPage?: number;
   onPageChange?: (page: number) => void;

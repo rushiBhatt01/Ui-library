@@ -26,6 +26,7 @@ const meta = {
   title: 'Forms/Action Panels',
   component: SimpleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleComponent>;
 
 export default meta;

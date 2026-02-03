@@ -27,6 +27,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithKeyboardShortcutComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithKeyboardShortcutComponent>;
 
 export default meta;

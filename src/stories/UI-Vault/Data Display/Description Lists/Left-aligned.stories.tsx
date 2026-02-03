@@ -77,6 +77,7 @@ const meta = {
   title: 'Data Display/Description Lists',
   component: LeftalignedComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof LeftalignedComponent>;
 
 export default meta;

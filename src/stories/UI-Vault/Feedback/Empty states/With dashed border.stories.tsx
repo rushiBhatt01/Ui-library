@@ -27,6 +27,7 @@ const meta = {
   title: 'Feedback/Empty states',
   component: WithDashedBorderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithDashedBorderComponent>;
 
 export default meta;

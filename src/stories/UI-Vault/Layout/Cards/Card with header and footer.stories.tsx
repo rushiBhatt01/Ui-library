@@ -18,6 +18,7 @@ const meta = {
   title: 'Layout/Cards',
   component: CardwithheaderandfooterComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof CardwithheaderandfooterComponent>;
 
 export default meta;

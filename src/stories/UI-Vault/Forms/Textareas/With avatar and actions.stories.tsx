@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import {
     FaceFrownIcon,
@@ -24,7 +25,11 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const WithAvatarAndActionsComponent = () => {
+interface WithAvatarAndActionsProps {
+  onMoodChange?: (mood: typeof moods[number]) => void;
+}
+
+const WithAvatarAndActionsComponent = ({ onMoodChange }: WithAvatarAndActionsProps) => {
         const [selected, setSelected] = useState(moods[5])
         return (
             <div className="flex items-start space-x-4">
@@ -71,7 +76,7 @@ const WithAvatarAndActionsComponent = () => {
                                     </button>
                                 </div>
                                 <div className="flex items-center">
-                                    <Listbox value={selected} onChange={setSelected}>
+                                    <Listbox value={selected} onChange={(val) => { setSelected(val); onMoodChange?.(val); }}>
                                         <Label className="sr-only">Your mood</Label>
                                         <div className="relative">
                                             <ListboxButton className="relative -m-2.5 flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-white">
@@ -144,6 +149,7 @@ const meta = {
   title: 'Forms/Textareas',
   component: WithAvatarAndActionsComponent,
   tags: ['autodocs'],
+  args: { onMoodChange: fn() },
 } satisfies Meta<typeof WithAvatarAndActionsComponent>;
 
 export default meta;

@@ -28,6 +28,7 @@ const meta = {
   title: 'Elements/Buttons',
   component: CircularbuttonsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof CircularbuttonsComponent>;
 
 export default meta;

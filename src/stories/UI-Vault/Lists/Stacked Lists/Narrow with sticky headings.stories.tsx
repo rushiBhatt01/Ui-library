@@ -235,6 +235,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: NarrowwithstickyheadingsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof NarrowwithstickyheadingsComponent>;
 
 export default meta;

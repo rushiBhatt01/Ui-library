@@ -8,6 +8,7 @@ const meta = {
   title: 'Layout/Containers',
   component: FullwidthonmobileconstrainedwithpaddedcontentaboveComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FullwidthonmobileconstrainedwithpaddedcontentaboveComponent>;
 
 export default meta;

@@ -57,6 +57,7 @@ const meta = {
   title: 'Elements/Dropdowns',
   component: WithminimalmenuiconComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithminimalmenuiconComponent>;
 
 export default meta;

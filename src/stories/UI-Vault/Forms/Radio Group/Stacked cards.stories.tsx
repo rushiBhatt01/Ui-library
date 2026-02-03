@@ -51,6 +51,7 @@ const meta = {
   title: 'Forms/Radio Group',
   component: StackedCardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof StackedCardsComponent>;
 
 export default meta;

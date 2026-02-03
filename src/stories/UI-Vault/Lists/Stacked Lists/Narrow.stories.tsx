@@ -60,6 +60,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: NarrowComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof NarrowComponent>;
 
 export default meta;

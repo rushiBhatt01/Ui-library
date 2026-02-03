@@ -233,6 +233,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: WithinlinelinksandavatargroupComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithinlinelinksandavatargroupComponent>;
 
 export default meta;

@@ -19,6 +19,7 @@ const meta = {
   title: 'Layout/List containers',
   component: SeparatecardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SeparatecardsComponent>;
 
 export default meta;

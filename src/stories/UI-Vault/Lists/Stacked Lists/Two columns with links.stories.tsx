@@ -113,6 +113,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: TwocolumnswithlinksComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof TwocolumnswithlinksComponent>;
 
 export default meta;

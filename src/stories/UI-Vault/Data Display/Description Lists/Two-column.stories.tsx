@@ -77,6 +77,7 @@ const meta = {
   title: 'Data Display/Description Lists',
   component: TwocolumnComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof TwocolumnComponent>;
 
 export default meta;

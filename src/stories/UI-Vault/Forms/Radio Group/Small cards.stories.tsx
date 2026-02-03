@@ -43,6 +43,7 @@ const meta = {
   title: 'Forms/Radio Group',
   component: SmallCardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SmallCardsComponent>;
 
 export default meta;

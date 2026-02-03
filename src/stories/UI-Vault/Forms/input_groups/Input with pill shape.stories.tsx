@@ -22,6 +22,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithPillShapeComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithPillShapeComponent>;
 
 export default meta;

@@ -32,6 +32,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithValidationErrorComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithValidationErrorComponent>;
 
 export default meta;

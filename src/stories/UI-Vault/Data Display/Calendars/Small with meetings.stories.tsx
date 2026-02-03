@@ -235,6 +235,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: SmallwithmeetingsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SmallwithmeetingsComponent>;
 
 export default meta;

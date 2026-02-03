@@ -28,6 +28,7 @@ const meta = {
   title: 'Layout/Media Objects',
   component: BasicresponsiveComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof BasicresponsiveComponent>;
 
 export default meta;

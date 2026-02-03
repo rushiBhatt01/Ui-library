@@ -5,7 +5,7 @@ import { Transition } from '@headlessui/react'
 import { CheckCircleIcon } from '@heroicons/react/24/outline'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-export interface SimpleNotificationProps {
+interface SimpleNotificationProps {
   title?: string;
   message?: string;
   onDismiss?: () => void;

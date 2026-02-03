@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 
-export interface WithSplitButtonsNotificationProps {
+interface WithSplitButtonsNotificationProps {
   title?: string;
   message?: string;
   onReply?: () => void;

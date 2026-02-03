@@ -59,6 +59,7 @@ const meta = {
   title: 'Forms/Checkboxes',
   component: SimpleListWithHeadingComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleListWithHeadingComponent>;
 
 export default meta;

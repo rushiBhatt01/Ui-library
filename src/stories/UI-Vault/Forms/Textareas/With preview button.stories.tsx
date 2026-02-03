@@ -84,6 +84,7 @@ const meta = {
   title: 'Forms/Textareas',
   component: WithPreviewButtonComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithPreviewButtonComponent>;
 
 export default meta;

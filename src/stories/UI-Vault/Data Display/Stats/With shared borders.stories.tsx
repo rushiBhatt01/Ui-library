@@ -50,6 +50,7 @@ const meta = {
   title: 'Data Display/Stats',
   component: WithsharedbordersComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithsharedbordersComponent>;
 
 export default meta;

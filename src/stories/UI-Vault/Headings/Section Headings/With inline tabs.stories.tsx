@@ -39,6 +39,7 @@ const meta = {
   title: 'Headings/Section Headings',
   component: WithinlinetabsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithinlinetabsComponent>;
 
 export default meta;

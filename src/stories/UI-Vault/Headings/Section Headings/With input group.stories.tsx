@@ -34,6 +34,7 @@ const meta = {
   title: 'Headings/Section Headings',
   component: WithinputgroupComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithinputgroupComponent>;
 
 export default meta;

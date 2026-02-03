@@ -8,6 +8,7 @@ const meta = {
   title: 'Forms/Action Panels',
   component: WithWellComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithWellComponent>;
 
 export default meta;

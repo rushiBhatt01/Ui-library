@@ -459,6 +459,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: WeekviewComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WeekviewComponent>;
 
 export default meta;

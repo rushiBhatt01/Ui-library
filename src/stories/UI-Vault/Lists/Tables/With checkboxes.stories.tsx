@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useLayoutEffect, useRef, useState } from 'react'
 
 const people = [
@@ -14,7 +15,11 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-function WithCheckboxesComponent() {
+interface WithCheckboxesProps {
+  onSelectionChange?: (selected: typeof people) => void;
+}
+
+function WithCheckboxesComponent({ onSelectionChange }: WithCheckboxesProps) {
   const checkbox = useRef<HTMLInputElement>(null)
   const [checked, setChecked] = useState(false)
   const [indeterminate, setIndeterminate] = useState(false)
@@ -30,9 +35,11 @@ function WithCheckboxesComponent() {
   }, [selectedPeople])
 
   function toggleAll() {
-    setSelectedPeople(checked || indeterminate ? [] : people)
+    const newSelection = checked || indeterminate ? [] : people
+    setSelectedPeople(newSelection)
     setChecked(!checked && !indeterminate)
     setIndeterminate(false)
+    onSelectionChange?.(newSelection)
   }
 
   return (
@@ -134,13 +141,13 @@ function WithCheckboxesComponent() {
                             className="col-start-1 row-start-1 appearance-none rounded-sm border border-white/20 bg-gray-800/50 checked:border-indigo-500 checked:bg-indigo-500 indeterminate:border-indigo-500 indeterminate:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:border-white/10 disabled:bg-gray-800 disabled:checked:bg-gray-800 forced-colors:appearance-auto"
                             value={person.email}
                             checked={selectedPeople.includes(person)}
-                            onChange={(e) =>
-                              setSelectedPeople(
-                                e.target.checked
-                                  ? [...selectedPeople, person]
-                                  : selectedPeople.filter((p) => p !== person),
-                              )
-                            }
+                            onChange={(e) => {
+                              const newSelection = e.target.checked
+                                ? [...selectedPeople, person]
+                                : selectedPeople.filter((p) => p !== person)
+                              setSelectedPeople(newSelection)
+                              onSelectionChange?.(newSelection)
+                            }}
                           />
                           <svg
                             className="pointer-events-none col-start-1 row-start-1 size-3.5 self-center justify-self-center stroke-white group-has-disabled:stroke-white/25"
@@ -187,14 +194,15 @@ function WithCheckboxesComponent() {
   )
 }
 
-const WithcheckboxesComponent = () => (
-<WithCheckboxesComponent />
+const WithcheckboxesComponent = (props: WithCheckboxesProps) => (
+<WithCheckboxesComponent {...props} />
 );
 
 const meta = {
   title: 'Lists/Tables',
   component: WithcheckboxesComponent,
   tags: ['autodocs'],
+  args: { onSelectionChange: fn() },
 } satisfies Meta<typeof WithcheckboxesComponent>;
 
 export default meta;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { CalendarIcon, PaperClipIcon, TagIcon, UserCircleIcon } from '@heroicons/react/20/solid'
@@ -42,7 +43,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const WithTitleAndPillActionsComponent = () => {
+interface WithTitleAndPillActionsProps {
+  onAssigneeChange?: (assignee: typeof assignees[number]) => void;
+  onLabelChange?: (label: typeof labels[number]) => void;
+  onDueDateChange?: (dueDate: typeof dueDates[number]) => void;
+}
+
+const WithTitleAndPillActionsComponent = ({ onAssigneeChange, onLabelChange, onDueDateChange }: WithTitleAndPillActionsProps) => {
         const [assigned, setAssigned] = useState(assignees[0])
         const [labelled, setLabelled] = useState(labels[0])
         const [dated, setDated] = useState(dueDates[0])
@@ -88,7 +95,7 @@ const WithTitleAndPillActionsComponent = () => {
                 <div className="absolute inset-x-px bottom-0">
                     {/* Actions: These are just examples to demonstrate the concept, replace/wire these up however makes sense for your project. */}
                     <div className="flex flex-nowrap justify-end space-x-2 px-2 py-2 sm:px-3">
-                        <Listbox as="div" value={assigned} onChange={setAssigned} className="shrink-0">
+                        <Listbox as="div" value={assigned} onChange={(val) => { setAssigned(val); onAssigneeChange?.(val); }} className="shrink-0">
                             <Label className="sr-only">Assign</Label>
                             <div className="relative">
                                 <ListboxButton className="relative inline-flex items-center rounded-full bg-white/5 px-2 py-2 text-sm font-medium whitespace-nowrap text-gray-400 hover:bg-white/10 sm:px-3">
@@ -137,7 +144,7 @@ const WithTitleAndPillActionsComponent = () => {
                             </div>
                         </Listbox>
 
-                        <Listbox as="div" value={labelled} onChange={setLabelled} className="shrink-0">
+                        <Listbox as="div" value={labelled} onChange={(val) => { setLabelled(val); onLabelChange?.(val); }} className="shrink-0">
                             <Label className="sr-only">Add a label</Label>
                             <div className="relative">
                                 <ListboxButton className="relative inline-flex items-center rounded-full bg-white/5 px-2 py-2 text-sm font-medium whitespace-nowrap text-gray-400 hover:bg-white/10 sm:px-3">
@@ -177,7 +184,7 @@ const WithTitleAndPillActionsComponent = () => {
                             </div>
                         </Listbox>
 
-                        <Listbox as="div" value={dated} onChange={setDated} className="shrink-0">
+                        <Listbox as="div" value={dated} onChange={(val) => { setDated(val); onDueDateChange?.(val); }} className="shrink-0">
                             <Label className="sr-only">Add a due date</Label>
                             <div className="relative">
                                 <ListboxButton className="relative inline-flex items-center rounded-full bg-white/5 px-2 py-2 text-sm font-medium whitespace-nowrap text-gray-400 hover:bg-white/10 sm:px-3">
@@ -242,6 +249,7 @@ const meta = {
   title: 'Forms/Textareas',
   component: WithTitleAndPillActionsComponent,
   tags: ['autodocs'],
+  args: { onAssigneeChange: fn(), onLabelChange: fn(), onDueDateChange: fn() },
 } satisfies Meta<typeof WithTitleAndPillActionsComponent>;
 
 export default meta;

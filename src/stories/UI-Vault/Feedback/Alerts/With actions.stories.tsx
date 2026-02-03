@@ -37,6 +37,7 @@ const meta = {
   title: 'Feedback/Alerts',
   component: WithActionsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithActionsComponent>;
 
 export default meta;

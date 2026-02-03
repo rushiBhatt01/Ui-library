@@ -116,6 +116,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: IncardwithlinksComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof IncardwithlinksComponent>;
 
 export default meta;

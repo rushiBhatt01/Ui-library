@@ -29,6 +29,7 @@ const meta = {
   title: 'Forms/Toggles',
   component: WithRightLabelComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithRightLabelComponent>;
 
 export default meta;

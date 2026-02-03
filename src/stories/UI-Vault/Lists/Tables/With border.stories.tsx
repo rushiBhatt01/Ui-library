@@ -167,6 +167,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithborderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithborderComponent>;
 
 export default meta;

@@ -5,7 +5,7 @@ import { Dialog, DialogPanel, DialogTitle, Menu, MenuButton, MenuItem, MenuItems
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
-export interface WideHorizontalUserProfileExampleDrawerProps {
+interface WideHorizontalUserProfileExampleDrawerProps {
   title?: string;
   onClose?: () => void;
 }

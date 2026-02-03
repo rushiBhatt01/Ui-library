@@ -93,6 +93,7 @@ const meta = {
   title: 'Feedback/Empty states',
   component: WithStartingPointsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithStartingPointsComponent>;
 
 export default meta;

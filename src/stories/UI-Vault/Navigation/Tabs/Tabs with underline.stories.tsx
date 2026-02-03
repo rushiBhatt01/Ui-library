@@ -19,7 +19,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface TabsWithUnderlineProps {
+interface TabsWithUnderlineProps {
   tabs?: Tab[];
   onTabChange?: (tab: Tab) => void;
 }

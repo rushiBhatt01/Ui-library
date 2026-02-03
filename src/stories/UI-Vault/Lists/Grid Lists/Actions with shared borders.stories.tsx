@@ -105,6 +105,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: ActionswithsharedbordersComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ActionswithsharedbordersComponent>;
 
 export default meta;

@@ -29,7 +29,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface WithiconsProps {
+interface WithiconsProps {
   navigation?: NavItem[];
   onNavigate?: (item: NavItem) => void;
 }

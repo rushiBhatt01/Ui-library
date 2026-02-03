@@ -418,6 +418,7 @@ const meta = {
   title: 'Forms/Stacked',
   component: StackedComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof StackedComponent>;
 
 export default meta;

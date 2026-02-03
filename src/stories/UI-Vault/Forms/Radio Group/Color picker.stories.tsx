@@ -39,6 +39,7 @@ const meta = {
   title: 'Forms/Radio Group',
   component: ColorPickerComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ColorPickerComponent>;
 
 export default meta;

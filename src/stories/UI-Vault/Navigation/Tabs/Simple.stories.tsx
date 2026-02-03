@@ -15,7 +15,7 @@ const defaultTabs: Tab[] = [
   { name: 'Billing', href: '#', current: false },
 ]
 
-export interface SimpleTabsProps {
+interface SimpleTabsProps {
   tabs?: Tab[];
   onTabChange?: (tab: Tab) => void;
 }

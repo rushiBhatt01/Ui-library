@@ -79,6 +79,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithstackedcolumnsonmobileComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithstackedcolumnsonmobileComponent>;
 
 export default meta;

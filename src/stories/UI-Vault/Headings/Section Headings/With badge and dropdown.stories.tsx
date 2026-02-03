@@ -65,6 +65,7 @@ const meta = {
   title: 'Headings/Section Headings',
   component: WithbadgeanddropdownComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithbadgeanddropdownComponent>;
 
 export default meta;

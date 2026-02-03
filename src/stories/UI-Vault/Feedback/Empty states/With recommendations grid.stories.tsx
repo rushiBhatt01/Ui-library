@@ -133,6 +133,7 @@ const meta = {
   title: 'Feedback/Empty states',
   component: WithRecommendationsGridComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithRecommendationsGridComponent>;
 
 export default meta;

@@ -177,6 +177,7 @@ const meta = {
   title: 'Forms/Sign in and registration',
   component: SplitScreenComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SplitScreenComponent>;
 
 export default meta;

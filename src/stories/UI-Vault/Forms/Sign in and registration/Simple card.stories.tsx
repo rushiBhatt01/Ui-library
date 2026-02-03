@@ -164,6 +164,7 @@ const meta = {
   title: 'Forms/Sign in and registration',
   component: SimpleCardComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleCardComponent>;
 
 export default meta;

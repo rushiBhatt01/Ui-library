@@ -33,6 +33,7 @@ const meta = {
   title: 'Elements/Badges',
   component: SmallflatComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SmallflatComponent>;
 
 export default meta;

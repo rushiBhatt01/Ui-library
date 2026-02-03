@@ -191,6 +191,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: DoubleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof DoubleComponent>;
 
 export default meta;

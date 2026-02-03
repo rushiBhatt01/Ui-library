@@ -478,6 +478,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: DayviewComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof DayviewComponent>;
 
 export default meta;

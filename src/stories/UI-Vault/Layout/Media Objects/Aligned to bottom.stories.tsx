@@ -28,6 +28,7 @@ const meta = {
   title: 'Layout/Media Objects',
   component: AlignedtobottomComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof AlignedtobottomComponent>;
 
 export default meta;

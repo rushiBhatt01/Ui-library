@@ -28,6 +28,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithInlineLeadingAndTrailingAddOnsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithInlineLeadingAndTrailingAddOnsComponent>;
 
 export default meta;

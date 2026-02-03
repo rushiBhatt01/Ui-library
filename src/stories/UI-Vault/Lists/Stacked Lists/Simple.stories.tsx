@@ -93,6 +93,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: SimpleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleComponent>;
 
 export default meta;

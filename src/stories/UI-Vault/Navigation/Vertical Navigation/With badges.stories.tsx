@@ -21,7 +21,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface WithbadgesProps {
+interface WithbadgesProps {
   navigation?: NavItem[];
   onNavigate?: (item: NavItem) => void;
 }

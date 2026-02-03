@@ -158,6 +158,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithcondensedcontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithcondensedcontentComponent>;
 
 export default meta;

@@ -29,6 +29,7 @@ const meta = {
   title: 'Forms/Select menus',
   component: SimpleNativeComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleNativeComponent>;
 
 export default meta;

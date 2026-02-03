@@ -439,6 +439,7 @@ const meta = {
   title: 'Forms/Form Layout',
   component: LabelsOnLeftComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof LabelsOnLeftComponent>;
 
 export default meta;

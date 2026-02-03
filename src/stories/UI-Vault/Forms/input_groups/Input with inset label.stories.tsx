@@ -19,6 +19,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithInsetLabelComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithInsetLabelComponent>;
 
 export default meta;

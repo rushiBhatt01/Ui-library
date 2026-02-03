@@ -161,7 +161,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface ContactListExampleDrawerProps {
+interface ContactListExampleDrawerProps {
   title?: string;
   onClose?: () => void;
 }

@@ -13,7 +13,7 @@ const defaultPages: Page[] = [
   { name: 'Project Nero', href: '#', current: true },
 ]
 
-export interface SimplewithslashesProps {
+interface SimplewithslashesProps {
   pages?: Page[];
   onNavigate?: (page: Page) => void;
 }

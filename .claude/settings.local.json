@@ -8,7 +8,19 @@
       "WebSearch",
       "Bash(node transform-stories.cjs:*)",
       "Bash(npx storybook build)",
-      "Bash(npx vitest run)"
+      "Bash(npx vitest run)",
+      "Bash(npx tsc:*)",
+      "Bash(node -e:*)",
+      "WebFetch(domain:storybook.js.org)",
+      "Bash(node:*)",
+      "Bash(git stash:*)",
+      "Bash(fi:*)",
+      "Bash(grep:*)",
+      "Bash(while read file)",
+      "Bash(do if ! grep -q \"export interface\" \"$file\")",
+      "Bash(then echo \"$file\")",
+      "Bash(del \"C:\\\\Users\\\\Rushi\\\\OneDrive\\\\Desktop\\\\ui-library\\\\fix-shell-props.cjs\")",
+      "Bash(npx storybook:*)"
     ]
   }
 }

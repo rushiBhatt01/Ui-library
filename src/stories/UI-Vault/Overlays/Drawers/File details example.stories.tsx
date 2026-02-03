@@ -6,7 +6,7 @@ import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessu
 import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { PencilIcon, PlusIcon } from '@heroicons/react/20/solid'
 
-export interface FileDetailsExampleDrawerProps {
+interface FileDetailsExampleDrawerProps {
   title?: string;
   onClose?: () => void;
 }

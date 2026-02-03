@@ -424,6 +424,7 @@ const meta = {
   title: 'Forms/Form Layout',
   component: TwoColumnComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof TwoColumnComponent>;
 
 export default meta;

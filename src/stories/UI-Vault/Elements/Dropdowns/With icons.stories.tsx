@@ -107,6 +107,7 @@ const meta = {
   title: 'Elements/Dropdowns',
   component: WithiconsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithiconsComponent>;
 
 export default meta;

@@ -105,6 +105,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithsortableheadingsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithsortableheadingsComponent>;
 
 export default meta;

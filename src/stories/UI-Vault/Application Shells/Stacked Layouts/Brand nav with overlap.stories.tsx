@@ -210,6 +210,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: BrandnavwithoverlapComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof BrandnavwithoverlapComponent>;
 
 export default meta;

@@ -66,6 +66,7 @@ const meta = {
   title: 'Headings/Page Headings',
   component: WithactionsandbreadcrumbsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithactionsandbreadcrumbsComponent>;
 
 export default meta;

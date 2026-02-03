@@ -33,6 +33,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputsWithInsetLabelsAndSharedBordersComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputsWithInsetLabelsAndSharedBordersComponent>;
 
 export default meta;

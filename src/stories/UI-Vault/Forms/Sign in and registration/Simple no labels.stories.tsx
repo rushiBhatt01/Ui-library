@@ -112,6 +112,7 @@ const meta = {
   title: 'Forms/Sign in and registration',
   component: SimpleNoLabelsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleNoLabelsComponent>;
 
 export default meta;

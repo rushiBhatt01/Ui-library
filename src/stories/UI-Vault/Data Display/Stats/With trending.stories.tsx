@@ -36,6 +36,7 @@ const meta = {
   title: 'Data Display/Stats',
   component: WithtrendingComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithtrendingComponent>;
 
 export default meta;

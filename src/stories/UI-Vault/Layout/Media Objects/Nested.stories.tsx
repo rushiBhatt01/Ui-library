@@ -71,6 +71,7 @@ const meta = {
   title: 'Layout/Media Objects',
   component: NestedComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof NestedComponent>;
 
 export default meta;

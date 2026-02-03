@@ -27,6 +27,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithCornerHintComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithCornerHintComponent>;
 
 export default meta;

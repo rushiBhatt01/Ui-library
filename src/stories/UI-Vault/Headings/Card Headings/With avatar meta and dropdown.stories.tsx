@@ -76,6 +76,7 @@ const meta = {
   title: 'Headings/Card Headings',
   component: WithavatarmetaanddropdownComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithavatarmetaanddropdownComponent>;
 
 export default meta;

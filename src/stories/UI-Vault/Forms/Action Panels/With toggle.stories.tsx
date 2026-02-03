@@ -32,6 +32,7 @@ const meta = {
   title: 'Forms/Action Panels',
   component: WithToggleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithToggleComponent>;
 
 export default meta;

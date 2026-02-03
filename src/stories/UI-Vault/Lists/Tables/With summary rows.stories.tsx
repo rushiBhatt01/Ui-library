@@ -140,6 +140,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithsummaryrowsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithsummaryrowsComponent>;
 
 export default meta;

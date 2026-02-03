@@ -33,6 +33,7 @@ const meta = {
   title: 'Forms/Action Panels',
   component: WithInputComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithInputComponent>;
 
 export default meta;

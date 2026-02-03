@@ -53,6 +53,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: SimplecardsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimplecardsComponent>;
 
 export default meta;

@@ -53,6 +53,7 @@ const meta = {
   title: 'Data Display/Description Lists',
   component: NarrowwithhiddenlabelsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof NarrowwithhiddenlabelsComponent>;
 
 export default meta;

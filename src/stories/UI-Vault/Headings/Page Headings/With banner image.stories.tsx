@@ -65,6 +65,7 @@ const meta = {
   title: 'Headings/Page Headings',
   component: WithbannerimageComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithbannerimageComponent>;
 
 export default meta;

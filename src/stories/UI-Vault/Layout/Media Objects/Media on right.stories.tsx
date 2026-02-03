@@ -28,6 +28,7 @@ const meta = {
   title: 'Layout/Media Objects',
   component: MediaonrightComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof MediaonrightComponent>;
 
 export default meta;

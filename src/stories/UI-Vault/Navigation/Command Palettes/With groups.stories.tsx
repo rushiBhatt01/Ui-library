@@ -26,7 +26,7 @@ const items: Item[] = [
   // More items...
 ]
 
-export interface WithGroupsCommandPaletteProps {
+interface WithGroupsCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

@@ -10,6 +10,7 @@ const meta = {
   title: 'Headings/Section Headings',
   component: SimpleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleComponent>;
 
 export default meta;

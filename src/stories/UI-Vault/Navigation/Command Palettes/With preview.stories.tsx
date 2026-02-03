@@ -43,7 +43,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface WithPreviewCommandPaletteProps {
+interface WithPreviewCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

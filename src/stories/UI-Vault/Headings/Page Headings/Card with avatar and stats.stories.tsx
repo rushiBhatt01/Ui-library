@@ -57,6 +57,7 @@ const meta = {
   title: 'Headings/Page Headings',
   component: CardwithavatarandstatsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof CardwithavatarandstatsComponent>;
 
 export default meta;

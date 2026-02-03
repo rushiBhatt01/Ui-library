@@ -13,7 +13,7 @@ const defaultPages: Page[] = [
   { name: 'Project Nero', href: '#', current: true },
 ]
 
-export interface ContainedProps {
+interface ContainedProps {
   pages?: Page[];
   onNavigate?: (page: Page) => void;
 }

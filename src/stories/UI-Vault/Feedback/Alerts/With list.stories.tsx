@@ -24,6 +24,7 @@ const meta = {
   title: 'Feedback/Alerts',
   component: WithListComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithListComponent>;
 
 export default meta;

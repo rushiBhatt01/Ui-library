@@ -6,7 +6,7 @@ import { Transition } from '@headlessui/react'
 import { InboxIcon } from '@heroicons/react/24/outline'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-export interface WithActionsBelowNotificationProps {
+interface WithActionsBelowNotificationProps {
   title?: string;
   message?: string;
   onDismiss?: () => void;

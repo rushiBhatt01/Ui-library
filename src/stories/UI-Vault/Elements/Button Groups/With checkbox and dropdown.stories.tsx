@@ -56,6 +56,7 @@ const meta = {
   title: 'Elements/Button Groups',
   component: WithcheckboxanddropdownComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithcheckboxanddropdownComponent>;
 
 export default meta;

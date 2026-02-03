@@ -29,6 +29,7 @@ const meta = {
   title: 'Feedback/Alerts',
   component: WithDismissButtonComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithDismissButtonComponent>;
 
 export default meta;

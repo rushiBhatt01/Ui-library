@@ -39,6 +39,7 @@ const meta = {
   title: 'Elements/Buttons',
   component: SoftbuttonsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SoftbuttonsComponent>;
 
 export default meta;

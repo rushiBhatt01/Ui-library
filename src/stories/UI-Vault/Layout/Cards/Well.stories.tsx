@@ -10,6 +10,7 @@ const meta = {
   title: 'Layout/Cards',
   component: WellComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WellComponent>;
 
 export default meta;

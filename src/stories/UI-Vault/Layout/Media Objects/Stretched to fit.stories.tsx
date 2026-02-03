@@ -28,6 +28,7 @@ const meta = {
   title: 'Layout/Media Objects',
   component: StretchedtofitComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof StretchedtofitComponent>;
 
 export default meta;

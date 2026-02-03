@@ -8,6 +8,7 @@ const meta = {
   title: 'Layout/Containers',
   component: ConstrainedtobreakpointwithpaddedcontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ConstrainedtobreakpointwithpaddedcontentComponent>;
 
 export default meta;

@@ -17,6 +17,7 @@ const meta = {
   title: 'Layout/Dividers',
   component: WithiconComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithiconComponent>;
 
 export default meta;

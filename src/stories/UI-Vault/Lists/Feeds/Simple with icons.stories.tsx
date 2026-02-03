@@ -103,6 +103,7 @@ const meta = {
   title: 'Lists/Feeds',
   component: SimplewithiconsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimplewithiconsComponent>;
 
 export default meta;

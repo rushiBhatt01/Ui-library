@@ -85,6 +85,7 @@ const meta = {
   title: 'Elements/Dropdowns',
   component: WithdividersComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithdividersComponent>;
 
 export default meta;

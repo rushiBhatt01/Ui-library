@@ -112,6 +112,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: ContactcardswithsmallportraitsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ContactcardswithsmallportraitsComponent>;
 
 export default meta;

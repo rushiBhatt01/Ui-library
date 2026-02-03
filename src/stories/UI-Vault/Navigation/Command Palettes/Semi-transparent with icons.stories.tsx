@@ -26,7 +26,7 @@ const quickActions = [
   { name: 'Add label...', icon: TagIcon, shortcut: 'L', url: '#' },
 ]
 
-export interface SemiTransparentWithIconsCommandPaletteProps {
+interface SemiTransparentWithIconsCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

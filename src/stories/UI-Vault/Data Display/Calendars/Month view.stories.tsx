@@ -366,6 +366,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: MonthviewComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof MonthviewComponent>;
 
 export default meta;

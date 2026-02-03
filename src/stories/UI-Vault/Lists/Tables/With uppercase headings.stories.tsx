@@ -89,6 +89,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithuppercaseheadingsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithuppercaseheadingsComponent>;
 
 export default meta;

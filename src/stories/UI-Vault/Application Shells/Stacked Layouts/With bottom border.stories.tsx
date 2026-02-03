@@ -190,6 +190,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: WithbottomborderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithbottomborderComponent>;
 
 export default meta;

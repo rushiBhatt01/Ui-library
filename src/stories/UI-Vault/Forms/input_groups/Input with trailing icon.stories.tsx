@@ -26,6 +26,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: StackedComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof StackedComponent>;
 
 export default meta;

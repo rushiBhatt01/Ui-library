@@ -17,7 +17,7 @@ const people = [
   // More people...
 ]
 
-export interface SimpleWithPaddingCommandPaletteProps {
+interface SimpleWithPaddingCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

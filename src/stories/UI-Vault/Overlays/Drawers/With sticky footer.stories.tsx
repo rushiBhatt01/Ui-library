@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
-export interface WithStickyFooterDrawerProps {
+interface WithStickyFooterDrawerProps {
   title?: string;
   onClose?: () => void;
   onSave?: () => void;

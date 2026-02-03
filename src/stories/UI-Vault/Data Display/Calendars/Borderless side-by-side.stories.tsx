@@ -213,6 +213,7 @@ const meta = {
   title: 'Data Display/Calendars',
   component: BorderlesssidebysideComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof BorderlesssidebysideComponent>;
 
 export default meta;

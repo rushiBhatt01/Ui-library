@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { CheckIcon } from '@heroicons/react/24/outline'
 
-export interface CenteredwithwidebuttonsProps {
+interface CenteredwithwidebuttonsProps {
   title?: string;
   description?: string;
   confirmLabel?: string;

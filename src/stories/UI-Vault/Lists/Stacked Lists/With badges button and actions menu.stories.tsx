@@ -136,6 +136,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: WithbadgesbuttonandactionsmenuComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithbadgesbuttonandactionsmenuComponent>;
 
 export default meta;

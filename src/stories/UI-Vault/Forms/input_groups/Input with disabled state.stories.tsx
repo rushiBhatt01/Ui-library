@@ -23,6 +23,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithDisabledStateComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithDisabledStateComponent>;
 
 export default meta;

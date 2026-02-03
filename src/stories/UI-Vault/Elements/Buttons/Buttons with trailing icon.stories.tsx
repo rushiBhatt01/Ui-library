@@ -31,6 +31,7 @@ const meta = {
   title: 'Elements/Buttons',
   component: ButtonswithtrailingiconComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ButtonswithtrailingiconComponent>;
 
 export default meta;

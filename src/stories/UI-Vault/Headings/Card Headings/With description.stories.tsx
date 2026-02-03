@@ -13,6 +13,7 @@ const meta = {
   title: 'Headings/Card Headings',
   component: WithdescriptionComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithdescriptionComponent>;
 
 export default meta;

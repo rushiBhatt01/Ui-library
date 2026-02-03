@@ -191,6 +191,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: WithlighterpageheaderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithlighterpageheaderComponent>;
 
 export default meta;

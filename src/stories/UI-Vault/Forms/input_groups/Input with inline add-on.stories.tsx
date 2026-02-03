@@ -24,6 +24,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithInlineAddonComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithInlineAddonComponent>;
 
 export default meta;

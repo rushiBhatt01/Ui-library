@@ -31,6 +31,7 @@ const meta = {
   title: 'Headings/Page Headings',
   component: WithfiltersandactionComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithfiltersandactionComponent>;
 
 export default meta;

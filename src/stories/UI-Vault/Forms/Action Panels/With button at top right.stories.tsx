@@ -30,6 +30,7 @@ const meta = {
   title: 'Forms/Action Panels',
   component: WithButtonAtTopRightComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithButtonAtTopRightComponent>;
 
 export default meta;

@@ -63,6 +63,7 @@ const meta = {
   title: 'Data Display/Stats',
   component: WithbrandiconComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithbrandiconComponent>;
 
 export default meta;

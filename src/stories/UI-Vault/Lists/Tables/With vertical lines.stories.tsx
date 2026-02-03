@@ -69,6 +69,7 @@ const meta = {
   title: 'Lists/Tables',
   component: WithverticallinesComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithverticallinesComponent>;
 
 export default meta;

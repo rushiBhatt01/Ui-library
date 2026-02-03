@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Combobox, ComboboxButton, ComboboxInput, ComboboxOption, ComboboxOptions, Label } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { UserIcon } from '@heroicons/react/16/solid'
@@ -13,7 +14,11 @@ const people = [
     },
 ]
 
-const WithImageComponent = () => {
+interface WithImageComboboxProps {
+  onSelect?: (person: typeof people[number] | null) => void;
+}
+
+const WithImageComponent = ({ onSelect }: WithImageComboboxProps) => {
         const [query, setQuery] = useState('')
         const [selectedPerson, setSelectedPerson] = useState<typeof people[0] | null>(null)
 
@@ -31,6 +36,7 @@ const WithImageComponent = () => {
                 onChange={(person) => {
                     setQuery('')
                     setSelectedPerson(person)
+                    onSelect?.(person)
                 }}
             >
                 <Label className="block text-sm/6 font-medium text-white">Assigned to</Label>
@@ -88,6 +94,7 @@ const meta = {
   title: 'Forms/Comboboxes',
   component: WithImageComponent,
   tags: ['autodocs'],
+  args: { onSelect: fn() },
 } satisfies Meta<typeof WithImageComponent>;
 
 export default meta;

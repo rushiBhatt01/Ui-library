@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { PaperClipIcon } from '@heroicons/react/24/outline'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
@@ -24,7 +25,11 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const WithUnderlineAndActionsComponent = () => {
+interface WithUnderlineAndActionsProps {
+  onMoodChange?: (mood: typeof moods[number]) => void;
+}
+
+const WithUnderlineAndActionsComponent = ({ onMoodChange }: WithUnderlineAndActionsProps) => {
         const [selected, setSelected] = useState(moods[5])
         return (
             <div className="flex items-start space-x-4">
@@ -62,7 +67,7 @@ const WithUnderlineAndActionsComponent = () => {
                                     </button>
                                 </div>
                                 <div className="flow-root">
-                                    <Listbox value={selected} onChange={setSelected}>
+                                    <Listbox value={selected} onChange={(val) => { setSelected(val); onMoodChange?.(val); }}>
                                         <Label className="sr-only">Your mood</Label>
                                         <div className="relative">
                                             <ListboxButton className="relative -m-2.5 flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-white">
@@ -135,6 +140,7 @@ const meta = {
   title: 'Forms/Textareas',
   component: WithUnderlineAndActionsComponent,
   tags: ['autodocs'],
+  args: { onMoodChange: fn() },
 } satisfies Meta<typeof WithUnderlineAndActionsComponent>;
 
 export default meta;

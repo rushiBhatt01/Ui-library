@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Combobox, ComboboxButton, ComboboxInput, ComboboxOption, ComboboxOptions, Label } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
@@ -7,7 +8,11 @@ const people = [
     { name: 'Leslie Alexander', username: '@lesliealexander' },
 ]
 
-const WithSecondaryTextComponent = () => {
+interface WithSecondaryTextComboboxProps {
+  onSelect?: (person: typeof people[number] | null) => void;
+}
+
+const WithSecondaryTextComponent = ({ onSelect }: WithSecondaryTextComboboxProps) => {
         const [query, setQuery] = useState('')
         const [selectedPerson, setSelectedPerson] = useState<typeof people[0] | null>(null)
 
@@ -25,6 +30,7 @@ const WithSecondaryTextComponent = () => {
                 onChange={(person) => {
                     setQuery('')
                     setSelectedPerson(person)
+                    onSelect?.(person)
                 }}
             >
                 <Label className="block text-sm/6 font-medium text-white">Assigned to</Label>
@@ -73,6 +79,7 @@ const meta = {
   title: 'Forms/Comboboxes',
   component: WithSecondaryTextComponent,
   tags: ['autodocs'],
+  args: { onSelect: fn() },
 } satisfies Meta<typeof WithSecondaryTextComponent>;
 
 export default meta;

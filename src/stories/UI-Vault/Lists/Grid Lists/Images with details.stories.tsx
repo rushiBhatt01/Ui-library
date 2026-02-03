@@ -75,6 +75,7 @@ const meta = {
   title: 'Lists/Grid Lists',
   component: ImageswithdetailsComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ImageswithdetailsComponent>;
 
 export default meta;

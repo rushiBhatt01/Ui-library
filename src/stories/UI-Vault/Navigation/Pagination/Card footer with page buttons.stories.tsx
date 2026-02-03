@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 
-export interface CardFooterWithPageButtonsProps {
+interface CardFooterWithPageButtonsProps {
   totalResults?: number;
   currentPage?: number;
   onPageChange?: (page: number) => void;

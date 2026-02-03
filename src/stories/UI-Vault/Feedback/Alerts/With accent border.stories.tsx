@@ -23,6 +23,7 @@ const meta = {
   title: 'Feedback/Alerts',
   component: WithAccentBorderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithAccentBorderComponent>;
 
 export default meta;

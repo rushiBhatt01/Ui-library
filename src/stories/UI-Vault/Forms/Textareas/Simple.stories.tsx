@@ -21,6 +21,7 @@ const meta = {
   title: 'Forms/Textareas',
   component: SimpleComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimpleComponent>;
 
 export default meta;

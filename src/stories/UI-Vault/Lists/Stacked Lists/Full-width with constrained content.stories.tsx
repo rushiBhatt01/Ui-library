@@ -117,6 +117,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: FullwidthwithconstrainedcontentComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FullwidthwithconstrainedcontentComponent>;
 
 export default meta;

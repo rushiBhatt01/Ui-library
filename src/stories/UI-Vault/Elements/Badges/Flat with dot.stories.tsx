@@ -57,6 +57,7 @@ const meta = {
   title: 'Elements/Badges',
   component: FlatwithdotComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FlatwithdotComponent>;
 
 export default meta;

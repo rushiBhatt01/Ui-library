@@ -189,6 +189,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: BrandednavwithlighterpageheaderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof BrandednavwithlighterpageheaderComponent>;
 
 export default meta;

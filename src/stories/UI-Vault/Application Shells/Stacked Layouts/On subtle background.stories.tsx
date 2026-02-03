@@ -190,6 +190,7 @@ const meta = {
   title: 'Application Shells/Stacked Layouts',
   component: OnsubtlebackgroundComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof OnsubtlebackgroundComponent>;
 
 export default meta;

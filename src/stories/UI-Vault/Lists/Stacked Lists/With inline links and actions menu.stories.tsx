@@ -140,6 +140,7 @@ const meta = {
   title: 'Lists/Stacked Lists',
   component: WithinlinelinksandactionsmenuComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithinlinelinksandactionsmenuComponent>;
 
 export default meta;

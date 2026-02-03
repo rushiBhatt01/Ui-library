@@ -43,7 +43,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export interface WithsecondarynavigationProps {
+interface WithsecondarynavigationProps {
   navigation?: NavItem[];
   secondaryNavigation?: SecondaryNavItem[];
   onNavigate?: (item: NavItem | SecondaryNavItem) => void;

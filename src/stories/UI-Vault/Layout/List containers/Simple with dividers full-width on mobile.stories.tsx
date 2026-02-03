@@ -16,6 +16,7 @@ const meta = {
   title: 'Layout/List containers',
   component: SimplewithdividersfullwidthonmobileComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof SimplewithdividersfullwidthonmobileComponent>;
 
 export default meta;

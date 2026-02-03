@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-export interface SimpleCardFooterProps {
+interface SimpleCardFooterProps {
   totalResults?: number;
   currentPage?: number;
   onPageChange?: (page: number) => void;

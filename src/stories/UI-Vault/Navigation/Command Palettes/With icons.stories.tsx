@@ -26,7 +26,7 @@ const quickActions = [
   { name: 'Add label...', icon: TagIcon, shortcut: 'L', url: '#' },
 ]
 
-export interface WithIconsCommandPaletteProps {
+interface WithIconsCommandPaletteProps {
   placeholder?: string;
   emptyMessage?: string;
   onSelect?: (item: unknown) => void;

@@ -25,6 +25,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithGrayBackgroundAndBottomBorderComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithGrayBackgroundAndBottomBorderComponent>;
 
 export default meta;

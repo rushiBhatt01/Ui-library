@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-export interface CondensedNotificationProps {
+interface CondensedNotificationProps {
   title?: string;
   onDismiss?: () => void;
   onUndo?: () => void;

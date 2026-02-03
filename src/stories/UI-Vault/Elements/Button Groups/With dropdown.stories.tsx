@@ -46,6 +46,7 @@ const meta = {
   title: 'Elements/Button Groups',
   component: WithdropdownComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof WithdropdownComponent>;
 
 export default meta;

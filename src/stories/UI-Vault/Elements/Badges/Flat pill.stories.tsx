@@ -33,6 +33,7 @@ const meta = {
   title: 'Elements/Badges',
   component: FlatpillComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof FlatpillComponent>;
 
 export default meta;

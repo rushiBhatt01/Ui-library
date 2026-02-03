@@ -22,6 +22,7 @@ const meta = {
   title: 'Forms/Input Groups',
   component: InputWithOverlappingLabelComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof InputWithOverlappingLabelComponent>;
 
 export default meta;

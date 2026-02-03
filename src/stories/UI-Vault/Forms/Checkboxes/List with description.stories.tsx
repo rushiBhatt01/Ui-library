@@ -136,6 +136,7 @@ const meta = {
   title: 'Forms/Checkboxes',
   component: ListWithDescriptionComponent,
   tags: ['autodocs'],
+  args: {},
 } satisfies Meta<typeof ListWithDescriptionComponent>;
 
 export default meta;
