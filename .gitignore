@@ -11,7 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
-
+.claude/settings.local.json 
+Cursor.lnk
+Trae.lnk
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
