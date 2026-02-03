@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EnvelopeIcon, PhoneIcon } from '@heroicons/react/20/solid'
 
 const people = [
@@ -58,20 +58,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Contactcardswithsmallportraits: Story = {
-  name: 'Contact cards with small portraits',
-  render: () => (
-
-
-    <ul role="list" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+const ContactcardswithsmallportraitsComponent = () => (
+<ul role="list" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {people.map((person) => (
         <li
           key={person.email}
@@ -118,7 +106,17 @@ export const Contactcardswithsmallportraits: Story = {
         </li>
       ))}
     </ul>
+);
 
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: ContactcardswithsmallportraitsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ContactcardswithsmallportraitsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Contactcardswithsmallportraits: Story = {
+  name: 'Contact cards with small portraits',
 };

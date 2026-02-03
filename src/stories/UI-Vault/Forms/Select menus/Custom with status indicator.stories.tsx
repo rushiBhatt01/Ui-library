@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { ChevronUpDownIcon } from '@heroicons/react/16/solid'
@@ -19,17 +19,8 @@ const people = [
 function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
-const meta: Meta = {
-    title: 'Forms/Select menus',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Customwithstatusindicator: Story = {
-    name: 'Custom with status indicator',
-    render: () => {
+const CustomwithstatusindicatorComponent = () => {
         const [selected, setSelected] = useState(people[3])
         return (
             <Listbox value={selected} onChange={setSelected}>
@@ -86,4 +77,16 @@ export const Customwithstatusindicator: Story = {
             </Listbox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: CustomwithstatusindicatorComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CustomwithstatusindicatorComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Customwithstatusindicator: Story = {
+  name: 'Custom with status indicator',
+};

@@ -1,7 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { CheckIcon } from '@heroicons/react/24/solid'
 
-const steps = [
+const defaultSteps = [
   { id: '01', name: 'Job Details', description: 'Vitae sed mi luctus laoreet.', href: '#', status: 'complete' },
   { id: '02', name: 'Application form', description: 'Cursus semper viverra.', href: '#', status: 'current' },
   { id: '03', name: 'Preview', description: 'Penatibus eu quis ante.', href: '#', status: 'upcoming' },
@@ -11,19 +12,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+interface PanelswithborderProps {
+  steps: { id: string; name: string; description: string; href: string; status: string }[];
+  onStepClick: (step: { id: string; name: string; description: string; href: string; status: string }, index: number) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Panelswithborder: Story = {
-  name: 'Panels with border',
-  render: () => (
-
-    <div className="lg:border-t lg:border-b lg:border-white/15">
+const PanelswithborderComponent = ({ steps = defaultSteps, onStepClick }: PanelswithborderProps) => (
+<div className="lg:border-t lg:border-b lg:border-white/15">
       <nav aria-label="Progress" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ol
           role="list"
@@ -39,7 +34,7 @@ export const Panelswithborder: Story = {
                 )}
               >
                 {step.status === 'complete' ? (
-                  <a href={step.href} className="group">
+                  <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group">
                     <span
                       aria-hidden="true"
                       className="absolute top-0 left-0 h-full w-1 bg-transparent group-hover:bg-white/20 lg:top-auto lg:bottom-0 lg:h-1 lg:w-full"
@@ -62,7 +57,7 @@ export const Panelswithborder: Story = {
                     </span>
                   </a>
                 ) : step.status === 'current' ? (
-                  <a href={step.href} aria-current="step">
+                  <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} aria-current="step">
                     <span
                       aria-hidden="true"
                       className="absolute top-0 left-0 h-full w-1 bg-indigo-500 lg:top-auto lg:bottom-0 lg:h-1 lg:w-full"
@@ -85,7 +80,7 @@ export const Panelswithborder: Story = {
                     </span>
                   </a>
                 ) : (
-                  <a href={step.href} className="group">
+                  <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group">
                     <span
                       aria-hidden="true"
                       className="absolute top-0 left-0 h-full w-1 bg-transparent group-hover:bg-white/20 lg:top-auto lg:bottom-0 lg:h-1 lg:w-full"
@@ -130,5 +125,21 @@ export const Panelswithborder: Story = {
         </ol>
       </nav>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: PanelswithborderComponent,
+  tags: ['autodocs'],
+  args: {
+    steps: defaultSteps,
+    onStepClick: fn(),
+  },
+} satisfies Meta<typeof PanelswithborderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Panelswithborder: Story = {
+  name: 'Panels with border',
+};

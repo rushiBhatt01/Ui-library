@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/Media Objects',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Basic: Story = {
-  name: 'Basic',
-  render: () => (
-    <div className="flex">
+const BasicComponent = () => (
+<div className="flex">
       <div className="mr-4 shrink-0">
         <svg
           fill="none"
@@ -32,6 +22,17 @@ export const Basic: Story = {
         </p>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Layout/Media Objects',
+  component: BasicComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BasicComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Basic: Story = {
+  name: 'Basic',
+};

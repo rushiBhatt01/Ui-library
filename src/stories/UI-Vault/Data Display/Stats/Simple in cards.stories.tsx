@@ -1,24 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const stats = [
   { name: 'Total Subscribers', stat: '71,897' },
   { name: 'Avg. Open Rate', stat: '58.16%' },
   { name: 'Avg. Click Rate', stat: '24.57%' },
 ]
 
-const meta: Meta = {
-  title: 'Data Display/Stats',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simpleincards: Story = {
-  name: 'Simple in cards',
-  render: () => (
-    
-
-    <div>
+const SimpleincardsComponent = () => (
+<div>
       <h3 className="text-base font-semibold text-white">Last 30 days</h3>
       <dl className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {stats.map((item) => (
@@ -32,7 +20,17 @@ export const Simpleincards: Story = {
         ))}
       </dl>
     </div>
+);
 
+const meta = {
+  title: 'Data Display/Stats',
+  component: SimpleincardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleincardsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simpleincards: Story = {
+  name: 'Simple in cards',
 };

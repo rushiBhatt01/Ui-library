@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   {
     name: 'Lindsay Walton',
@@ -56,20 +56,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withavatarsandmultilinecontent: Story = {
-  name: 'With avatars and multi-line content',
-  render: () => (
-    
-
-    <div className="px-4 sm:px-6 lg:px-8">
+const WithavatarsandmultilinecontentComponent = () => (
+<div className="px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
           <h1 className="text-base font-semibold text-white">Users</h1>
@@ -146,7 +134,17 @@ export const Withavatarsandmultilinecontent: Story = {
         </div>
       </div>
     </div>
+);
 
+const meta = {
+  title: 'Lists/Tables',
+  component: WithavatarsandmultilinecontentComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithavatarsandmultilinecontentComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withavatarsandmultilinecontent: Story = {
+  name: 'With avatars and multi-line content',
 };

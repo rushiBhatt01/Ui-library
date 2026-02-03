@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Checkboxes',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const ListWithInlineDescription: Story = {
-    name: 'List with inline description',
-    render: () => (
-        
-    <fieldset>
+const ListWithInlineDescriptionComponent = () => (
+<fieldset>
       <legend className="sr-only">Notifications</legend>
       <div className="space-y-5">
         <div className="flex gap-3">
@@ -141,6 +130,17 @@ export const ListWithInlineDescription: Story = {
         </div>
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Checkboxes',
+  component: ListWithInlineDescriptionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ListWithInlineDescriptionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ListWithInlineDescription: Story = {
+  name: 'List with inline description',
+};

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Buttons',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Roundedprimarybuttons: Story = {
-  name: 'Rounded primary buttons',
-  render: () => (
-
-    <>
+const RoundedprimarybuttonsComponent = () => (
+<>
       <button
         type="button"
         className="rounded-full bg-indigo-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
@@ -44,6 +33,17 @@ export const Roundedprimarybuttons: Story = {
         Button text
       </button>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Buttons',
+  component: RoundedprimarybuttonsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof RoundedprimarybuttonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Roundedprimarybuttons: Story = {
+  name: 'Rounded primary buttons',
+};

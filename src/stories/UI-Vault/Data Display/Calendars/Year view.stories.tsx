@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, EllipsisHorizontalIcon } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
@@ -568,19 +568,9 @@ const months = [
     ],
   },
 ]
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Yearview: Story = {
-  name: 'Year view',
-  render: () => (
-   
-    <div>
+const YearviewComponent = () => (
+<div>
       <header className="flex items-center justify-between border-b border-white/10 bg-gray-800/50 px-6 py-4">
         <h1 className="text-base font-semibold text-white">
           <time dateTime={2022}>2022</time>
@@ -775,6 +765,17 @@ export const Yearview: Story = {
         </div>
       </div>
     </div>
-  
-  ),
+);
+
+const meta = {
+  title: 'Data Display/Calendars',
+  component: YearviewComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof YearviewComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Yearview: Story = {
+  name: 'Year view',
 };

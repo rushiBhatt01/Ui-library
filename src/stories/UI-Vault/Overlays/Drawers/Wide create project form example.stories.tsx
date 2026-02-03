@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
@@ -43,17 +44,19 @@ const team = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface WideCreateProjectFormExampleDrawerProps {
+  title?: string;
+  description?: string;
+  onClose?: () => void;
+  onSave?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Widecreateprojectformexample: Story = {
-  name: 'Wide create project form example',
-  render: () => {
+const WidecreateprojectformexampleComponent = ({
+  title = 'New project',
+  description = 'Get started by filling in the information below to create your new project.',
+  onClose,
+  onSave,
+}: WideCreateProjectFormExampleDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -80,15 +83,15 @@ export const Widecreateprojectformexample: Story = {
                       <div className="bg-gray-800/50 px-4 py-6 sm:px-6">
                         <div className="flex items-start justify-between space-x-3">
                           <div className="space-y-1">
-                            <DialogTitle className="text-base font-semibold text-white">New project</DialogTitle>
+                            <DialogTitle className="text-base font-semibold text-white">{title}</DialogTitle>
                             <p className="text-sm text-gray-400">
-                              Get started by filling in the information below to create your new project.
+                              {description}
                             </p>
                           </div>
                           <div className="flex h-7 items-center">
                             <button
                               type="button"
-                              onClick={() => setOpen(false)}
+                              onClick={() => { setOpen(false); onClose?.(); }}
                               className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                             >
                               <span className="absolute -inset-2.5" />
@@ -279,13 +282,14 @@ export const Widecreateprojectformexample: Story = {
                       <div className="flex justify-end space-x-3">
                         <button
                           type="button"
-                          onClick={() => setOpen(false)}
+                          onClick={() => { setOpen(false); onClose?.(); }}
                           className="rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-gray-100 inset-ring inset-ring-white/5 hover:bg-white/20"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
+                          onClick={() => { onSave?.(); }}
                           className="inline-flex justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                         >
                           Create
@@ -301,4 +305,22 @@ export const Widecreateprojectformexample: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: WidecreateprojectformexampleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'New project',
+    description: 'Get started by filling in the information below to create your new project.',
+    onClose: fn(),
+    onSave: fn(),
+  },
+} satisfies Meta<typeof WidecreateprojectformexampleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Widecreateprojectformexample: Story = {
+  name: 'Wide create project form example',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
 const tabs = [
@@ -13,19 +13,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Headings/Section Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withtabs: Story = {
-  name: 'With tabs',
-  render: () => (
-   
-    <div className="border-b border-white/10 pb-5 sm:pb-0">
+const WithtabsComponent = () => (
+<div className="border-b border-white/10 pb-5 sm:pb-0">
       <h3 className="text-base font-semibold text-white">Candidates</h3>
       <div className="mt-3 sm:mt-4">
         <div className="grid grid-cols-1 sm:hidden">
@@ -65,5 +54,17 @@ export const Withtabs: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Section Headings',
+  component: WithtabsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithtabsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withtabs: Story = {
+  name: 'With tabs',
+};

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Textareas',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-    name: 'Simple',
-    render: () => (
-        
-    <div>
+const SimpleComponent = () => (
+<div>
       <label htmlFor="comment" className="block text-sm/6 font-medium text-white">
         Add your comment
       </label>
@@ -26,6 +15,17 @@ export const Simple: Story = {
         />
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Textareas',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

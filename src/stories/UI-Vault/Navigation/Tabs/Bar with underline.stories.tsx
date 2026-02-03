@@ -1,7 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
-const tabs = [
+interface Tab {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'My Account', href: '#', current: false },
   { name: 'Company', href: '#', current: false },
   { name: 'Team Members', href: '#', current: true },
@@ -12,19 +19,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
+export interface BarWithUnderlineTabsProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Barwithunderline: Story = {
-  name: 'Bar with underline',
-  render: () => (
-
-    <div>
+const BarwithunderlineComponent = ({ tabs = defaultTabs, onTabChange }: BarWithUnderlineTabsProps) => (
+<div>
       <div className="grid grid-cols-1 sm:hidden">
         {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
         <select
@@ -51,6 +52,7 @@ export const Barwithunderline: Story = {
               key={tab.name}
               href={tab.href}
               aria-current={tab.current ? 'page' : undefined}
+              onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}
               className={classNames(
                 tab.current ? 'text-white' : 'text-gray-400 hover:text-white',
                 tabIdx === 0 ? 'rounded-l-lg' : '',
@@ -71,5 +73,21 @@ export const Barwithunderline: Story = {
         </nav>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Tabs',
+  component: BarwithunderlineComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof BarwithunderlineComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Barwithunderline: Story = {
+  name: 'Bar with underline',
+};

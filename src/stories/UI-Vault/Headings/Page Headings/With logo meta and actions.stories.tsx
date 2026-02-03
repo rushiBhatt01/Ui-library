@@ -1,21 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
    import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withlogometaandactions: Story = {
-  name: 'With logo meta and actions',
-  render: () => (
-
-
-
-    <div className="px-4 py-10 sm:px-6 lg:px-8">
+const WithlogometaandactionsComponent = () => (
+<div className="px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto flex items-center justify-between gap-x-8 lg:mx-0">
         <div className="flex items-center gap-x-6">
           <img
@@ -76,6 +64,17 @@ export const Withlogometaandactions: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithlogometaandactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithlogometaandactionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withlogometaandactions: Story = {
+  name: 'With logo meta and actions',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 
 const deployments = [
@@ -43,21 +43,9 @@ const deployments = [
     environment: 'Preview',
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithbadges: Story = {
-  name: 'Narrow with badges',
-  render: () => (
-    
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const NarrowwithbadgesComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {deployments.map((deployment) => (
         <li key={deployment.id} className="relative flex items-center space-x-4 py-4">
           <div className="min-w-0 flex-auto">
@@ -108,6 +96,17 @@ export const Narrowwithbadges: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowwithbadgesComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithbadgesComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithbadges: Story = {
+  name: 'Narrow with badges',
 };

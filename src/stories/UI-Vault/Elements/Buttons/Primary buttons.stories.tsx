@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Buttons',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Primarybuttons: Story = {
-  name: 'Primary buttons',
-  render: () => (
-    <>
+const PrimarybuttonsComponent = () => (
+<>
       <button
         type="button"
         className="rounded-sm bg-indigo-500 px-2 py-1 text-xs font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
@@ -43,6 +33,17 @@ export const Primarybuttons: Story = {
         Button text
       </button>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Buttons',
+  component: PrimarybuttonsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof PrimarybuttonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primarybuttons: Story = {
+  name: 'Primary buttons',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react'
 import { ChatBubbleLeftEllipsisIcon, TagIcon, UserCircleIcon } from '@heroicons/react/20/solid'
 
@@ -45,21 +45,9 @@ const activity = [
 function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
-const meta: Meta = {
-  title: 'Lists/Feeds',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withmultipleitemtypes: Story = {
-  name: 'With multiple item types',
-  render: () => (
-
-
-
-    <div className="flow-root">
+const WithmultipleitemtypesComponent = () => (
+<div className="flow-root">
       <ul role="list" className="-mb-8">
         {activity.map((activityItem, activityItemIdx) => (
           <li key={activityItem.id}>
@@ -160,5 +148,17 @@ export const Withmultipleitemtypes: Story = {
         ))}
       </ul>
     </div>
-  ),
+);
+
+const meta = {
+  title: 'Lists/Feeds',
+  component: WithmultipleitemtypesComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithmultipleitemtypesComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withmultipleitemtypes: Story = {
+  name: 'With multiple item types',
 };

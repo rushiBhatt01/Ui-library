@@ -1,20 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/List containers',
-};
+const items = [{ id: 1 }, { id: 2 }, { id: 3 }]
 
-export default meta;
-
-type Story = StoryObj;
- const items = [{ id: 1 }, { id: 2 }, { id: 3 }]
-export const Separatecards: Story = {
-  name: 'Separate cards',
-  render: () => (
-  
-
-
-    <ul role="list" className="space-y-3">
+const SeparatecardsComponent = () => (
+<ul role="list" className="space-y-3">
       {items.map((item) => (
         <li
           key={item.id}
@@ -24,5 +13,17 @@ export const Separatecards: Story = {
         </li>
       ))}
     </ul>
-  )
-}
+);
+
+const meta = {
+  title: 'Layout/List containers',
+  component: SeparatecardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SeparatecardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Separatecards: Story = {
+  name: 'Separate cards',
+};

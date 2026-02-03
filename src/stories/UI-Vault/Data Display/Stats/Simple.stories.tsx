@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
     const stats = [
   { name: 'Number of deploys', value: '405' },
   { name: 'Average deploy time', value: '3.65', unit: 'mins' },
@@ -6,20 +6,8 @@ import type { Meta, StoryObj } from '@storybook/react';
   { name: 'Success rate', value: '98.5%' },
 ]
 
-const meta: Meta = {
-  title: 'Data Display/Stats',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => (
-
-
-    <div className="bg-gray-900">
+const SimpleComponent = () => (
+<div className="bg-gray-900">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
@@ -34,6 +22,17 @@ export const Simple: Story = {
         </div>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Stats',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
 };

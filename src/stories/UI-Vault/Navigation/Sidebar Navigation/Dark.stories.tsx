@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import {
   CalendarIcon,
   ChartPieIcon,
@@ -26,23 +27,21 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-
-const meta: Meta = {
-  title: 'Navigation/Sidebar Navigation',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Dark: Story = {
-  name: 'Dark',
-  render: () => (
-
-    <div className="relative flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 before:pointer-events-none before:absolute before:inset-0 before:border-r before:border-white/10 before:bg-black/10">
+const DarkComponent = ({
+  companyName,
+  userName,
+  userImageUrl,
+  onNavigate,
+}: {
+  companyName: string;
+  userName: string;
+  userImageUrl: string;
+  onNavigate: () => void;
+}) => (
+<div className="relative flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 before:pointer-events-none before:absolute before:inset-0 before:border-r before:border-white/10 before:bg-black/10">
       <div className="relative flex h-16 shrink-0 items-center">
         <img
-          alt="Your Company"
+          alt={companyName}
           src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
           className="h-8 w-auto"
         />
@@ -55,6 +54,7 @@ export const Dark: Story = {
                 <li key={item.name}>
                   <a
                     href={item.href}
+                    onClick={(e) => { e.preventDefault(); onNavigate(); }}
                     className={classNames(
                       item.current ? 'bg-white/5 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white',
                       'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
@@ -82,6 +82,7 @@ export const Dark: Story = {
                 <li key={team.name}>
                   <a
                     href={team.href}
+                    onClick={(e) => { e.preventDefault(); onNavigate(); }}
                     className={classNames(
                       team.current ? 'bg-white/5 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white',
                       'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
@@ -99,20 +100,38 @@ export const Dark: Story = {
           <li className="-mx-6 mt-auto">
             <a
               href="#"
+              onClick={(e) => { e.preventDefault(); onNavigate(); }}
               className="flex items-center gap-x-4 px-6 py-3 text-sm/6 font-semibold text-white hover:bg-white/5"
             >
               <img
                 alt=""
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                src={userImageUrl}
                 className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
               />
               <span className="sr-only">Your profile</span>
-              <span aria-hidden="true">Tom Cook</span>
+              <span aria-hidden="true">{userName}</span>
             </a>
           </li>
         </ul>
       </nav>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Sidebar Navigation',
+  component: DarkComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    userName: 'Tom Cook',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof DarkComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Dark: Story = {
+  name: 'Dark',
+};

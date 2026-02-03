@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 import { PlusIcon } from '@heroicons/react/20/solid'
 
@@ -41,20 +41,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithRecommendationsGrid: Story = {
-    name: 'With recommendations grid',
-    render: () => (
-       
-
-    <div className="mx-auto max-w-md sm:max-w-3xl">
+const WithRecommendationsGridComponent = () => (
+<div className="mx-auto max-w-md sm:max-w-3xl">
       <div>
         <div className="text-center">
           <svg
@@ -139,6 +127,17 @@ export const WithRecommendationsGrid: Story = {
         </ul>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: WithRecommendationsGridComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithRecommendationsGridComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithRecommendationsGrid: Story = {
+  name: 'With recommendations grid',
+};

@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Avatars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withtext: Story = {
-  name: 'With text',
-  render: () => (
-    <a href="#" className="group block shrink-0">
+const WithtextComponent = () => (
+<a href="#" className="group block shrink-0">
       <div className="flex items-center">
         <div>
           <img
@@ -26,6 +16,17 @@ export const Withtext: Story = {
         </div>
       </div>
     </a>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Avatars',
+  component: WithtextComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithtextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withtext: Story = {
+  name: 'With text',
+};

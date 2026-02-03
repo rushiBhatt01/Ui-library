@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/react/20/solid'
 import { CursorArrowRaysIcon, EnvelopeOpenIcon, UsersIcon } from '@heroicons/react/24/outline'
 
@@ -12,20 +12,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Data Display/Stats',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbrandicon: Story = {
-  name: 'With brand icon',
-  render: () => (
-    
-
-    <div>
+const WithbrandiconComponent = () => (
+<div>
       <h3 className="text-base font-semibold text-white">Last 30 days</h3>
 
       <dl className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -69,7 +57,17 @@ export const Withbrandicon: Story = {
         ))}
       </dl>
     </div>
+);
 
+const meta = {
+  title: 'Data Display/Stats',
+  component: WithbrandiconComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbrandiconComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbrandicon: Story = {
+  name: 'With brand icon',
 };

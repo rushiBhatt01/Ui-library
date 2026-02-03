@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(done)",
+      "Bash(npm install:*)",
+      "Bash(npm view:*)",
+      "Bash(npm ls:*)",
+      "WebSearch",
+      "Bash(node transform-stories.cjs:*)",
+      "Bash(npx storybook build)",
+      "Bash(npx vitest run)"
+    ]
+  }
+}

@@ -1,19 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Elements/Dropdowns',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithSimpleHeader: Story = {
-  name: 'With Simple Header',
-  render: () => (
-    <Menu as="div" className="relative inline-block">
+const WithSimpleHeaderComponent = () => (
+<Menu as="div" className="relative inline-block">
       <MenuButton className="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-white/5 hover:bg-white/20">
         Options
         <ChevronDownIcon aria-hidden="true" className="-mr-1 size-5 text-gray-400" />
@@ -67,5 +57,17 @@ export const WithSimpleHeader: Story = {
         </div>
       </MenuItems>
     </Menu>
-  )
-}
+);
+
+const meta = {
+  title: 'Elements/Dropdowns',
+  component: WithSimpleHeaderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithSimpleHeaderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithSimpleHeader: Story = {
+  name: 'With Simple Header',
+};

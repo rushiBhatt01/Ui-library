@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const projects = [
   {
     id: 1,
@@ -34,20 +34,8 @@ const projects = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withsummaryrows: Story = {
-  name: 'With summary rows',
-  render: () => (
-    
-
-    <div className="px-4 sm:px-6 lg:px-8">
+const WithsummaryrowsComponent = () => (
+<div className="px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
           <h1 className="text-base font-semibold text-white">Invoice</h1>
@@ -146,7 +134,17 @@ export const Withsummaryrows: Story = {
         </table>
       </div>
     </div>
+);
 
+const meta = {
+  title: 'Lists/Tables',
+  component: WithsummaryrowsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithsummaryrowsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withsummaryrows: Story = {
+  name: 'With summary rows',
 };

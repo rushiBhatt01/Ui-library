@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Sign in and registration',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SplitScreen: Story = {
-    name: 'Split screen',
-    render: () => (
-      <div className="flex min-h-full">
+const SplitScreenComponent = () => (
+<div className="flex min-h-full">
         <div className="flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
           <div className="mx-auto w-full max-w-sm lg:w-96">
             <div>
@@ -181,7 +171,17 @@ export const SplitScreen: Story = {
           />
         </div>
       </div>
- 
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Sign in and registration',
+  component: SplitScreenComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SplitScreenComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SplitScreen: Story = {
+  name: 'Split screen',
+};

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withactions: Story = {
-  name: 'With actions',
-  render: () => (
-
-    <div className="md:flex md:items-center md:justify-between">
+const WithactionsComponent = () => (
+<div className="md:flex md:items-center md:justify-between">
       <div className="min-w-0 flex-1">
         <h2 className="text-2xl/7 font-bold text-white sm:truncate sm:text-3xl sm:tracking-tight">
           Back End Developer
@@ -33,6 +22,17 @@ export const Withactions: Story = {
         </button>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithactionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withactions: Story = {
+  name: 'With actions',
+};

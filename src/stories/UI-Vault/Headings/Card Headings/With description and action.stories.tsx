@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Headings/Card Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withdescriptionandaction: Story = {
-  name: 'With description and action',
-  render: () => (
-    <div className="border-b border-white/10 px-4 py-5 sm:px-6">
+const WithdescriptionandactionComponent = () => (
+<div className="border-b border-white/10 px-4 py-5 sm:px-6">
       <div className="-mt-4 -ml-4 flex flex-wrap items-center justify-between sm:flex-nowrap">
         <div className="mt-4 ml-4">
           <h3 className="text-base font-semibold text-white">Job Postings</h3>
@@ -29,5 +19,17 @@ export const Withdescriptionandaction: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Card Headings',
+  component: WithdescriptionandactionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithdescriptionandactionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withdescriptionandaction: Story = {
+  name: 'With description and action',
+};

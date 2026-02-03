@@ -1,31 +1,25 @@
-import type { Meta, StoryObj } from '@storybook/react';
- import { CheckIcon } from '@heroicons/react/24/solid'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { CheckIcon } from '@heroicons/react/24/solid'
 
-const steps = [
+const defaultSteps = [
   { id: '01', name: 'Job details', href: '#', status: 'complete' },
   { id: '02', name: 'Application form', href: '#', status: 'current' },
   { id: '03', name: 'Preview', href: '#', status: 'upcoming' },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+interface PanelsProps {
+  steps: { id: string; name: string; href: string; status: string }[];
+  onStepClick: (step: { id: string; name: string; href: string; status: string }, index: number) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Panels: Story = {
-  name: 'Panels',
-  render: () => (
-  
-
-    <nav aria-label="Progress">
+const PanelsComponent = ({ steps = defaultSteps, onStepClick }: PanelsProps) => (
+<nav aria-label="Progress">
       <ol role="list" className="divide-y divide-white/15 rounded-md border border-white/15 md:flex md:divide-y-0">
         {steps.map((step, stepIdx) => (
           <li key={step.name} className="relative md:flex md:flex-1">
             {step.status === 'complete' ? (
-              <a href={step.href} className="group flex w-full items-center">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group flex w-full items-center">
                 <span className="flex items-center px-6 py-4 text-sm font-medium">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-indigo-500 group-hover:bg-indigo-400">
                     <CheckIcon aria-hidden="true" className="size-6 text-white" />
@@ -34,14 +28,14 @@ export const Panels: Story = {
                 </span>
               </a>
             ) : step.status === 'current' ? (
-              <a href={step.href} aria-current="step" className="flex items-center px-6 py-4 text-sm font-medium">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} aria-current="step" className="flex items-center px-6 py-4 text-sm font-medium">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-indigo-400">
                   <span className="text-indigo-400">{step.id}</span>
                 </span>
                 <span className="ml-4 text-sm font-medium text-indigo-400">{step.name}</span>
               </a>
             ) : (
-              <a href={step.href} className="group flex items-center">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group flex items-center">
                 <span className="flex items-center px-6 py-4 text-sm font-medium">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-white/15 group-hover:border-white/25">
                     <span className="text-gray-400 group-hover:text-white">{step.id}</span>
@@ -70,6 +64,21 @@ export const Panels: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: PanelsComponent,
+  tags: ['autodocs'],
+  args: {
+    steps: defaultSteps,
+    onStepClick: fn(),
+  },
+} satisfies Meta<typeof PanelsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Panels: Story = {
+  name: 'Panels',
+};

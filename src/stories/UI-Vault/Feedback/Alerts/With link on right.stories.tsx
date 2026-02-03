@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
     import { InformationCircleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithLinkOnRight: Story = {
-    name: 'With link on right',
-    render: () => (
-    
-    <div className="rounded-md bg-blue-500/10 p-4 outline outline-blue-500/20">
+const WithLinkOnRightComponent = () => (
+<div className="rounded-md bg-blue-500/10 p-4 outline outline-blue-500/20">
       <div className="flex">
         <div className="shrink-0">
           <InformationCircleIcon aria-hidden="true" className="size-5 text-blue-400" />
@@ -29,6 +18,17 @@ export const WithLinkOnRight: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithLinkOnRightComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithLinkOnRightComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithLinkOnRight: Story = {
+  name: 'With link on right',
+};

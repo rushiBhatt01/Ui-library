@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CheckIcon, HandThumbUpIcon, UserIcon } from '@heroicons/react/20/solid'
 
 const timeline = [
@@ -58,18 +58,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Lists/Feeds',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simplewithicons: Story = {
-  name: 'Simple with icons',
-  render: () => (
-    <div className="flow-root">
+const SimplewithiconsComponent = () => (
+<div className="flow-root">
       <ul role="list" className="-mb-8">
         {timeline.map((event, eventIdx) => (
           <li key={event.id}>
@@ -107,5 +97,17 @@ export const Simplewithicons: Story = {
         ))}
       </ul>
     </div>
-  ),
+);
+
+const meta = {
+  title: 'Lists/Feeds',
+  component: SimplewithiconsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimplewithiconsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simplewithicons: Story = {
+  name: 'Simple with icons',
 };

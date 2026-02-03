@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { XCircleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithList: Story = {
-    name: 'With list',
-    render: () => (
-        
-    <div className="rounded-md bg-red-500/15 p-4 outline outline-red-500/25">
+const WithListComponent = () => (
+<div className="rounded-md bg-red-500/15 p-4 outline outline-red-500/25">
       <div className="flex">
         <div className="shrink-0">
           <XCircleIcon aria-hidden="true" className="size-5 text-red-400" />
@@ -29,6 +18,17 @@ export const WithList: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithListComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithListComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithList: Story = {
+  name: 'With list',
+};

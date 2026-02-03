@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 
 const people = [
@@ -61,21 +61,9 @@ const people = [
     lastSeen: null,
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withlinks: Story = {
-  name: 'With links',
-  render: () => (
-   
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const WithlinksComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {people.map((person) => (
         <li key={person.email} className="relative flex justify-between gap-x-6 py-5">
           <div className="flex min-w-0 gap-x-4">
@@ -119,7 +107,17 @@ export const Withlinks: Story = {
         </li>
       ))}
     </ul>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: WithlinksComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithlinksComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withlinks: Story = {
+  name: 'With links',
 };

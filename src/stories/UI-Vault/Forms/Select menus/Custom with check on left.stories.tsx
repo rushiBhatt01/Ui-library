@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { ChevronUpDownIcon } from '@heroicons/react/16/solid'
@@ -17,17 +17,7 @@ const people = [
     { id: 10, name: 'Emil Schaefer' },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Select menus',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const CustomWithCheckOnLeft: Story = {
-    name: 'Custom with check on left',
-    render: () => {
+const CustomWithCheckOnLeftComponent = () => {
         const [selected, setSelected] = useState(people[3])
         return (
             <Listbox value={selected} onChange={setSelected}>
@@ -63,4 +53,16 @@ export const CustomWithCheckOnLeft: Story = {
             </Listbox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: CustomWithCheckOnLeftComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CustomWithCheckOnLeftComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const CustomWithCheckOnLeft: Story = {
+  name: 'Custom with check on left',
+};

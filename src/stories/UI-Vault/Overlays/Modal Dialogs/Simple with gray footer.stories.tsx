@@ -1,19 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Modal Dialogs',
-};
+export interface SimplewithgrayfooterProps {
+  title?: string;
+  description?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simplewithgrayfooter: Story = {
-  name: 'Simple with gray footer',
-  render: () => {
+const SimplewithgrayfooterComponent = ({
+  title = 'Deactivate account',
+  description = 'Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.',
+  confirmLabel = 'Deactivate',
+  cancelLabel = 'Cancel',
+  onConfirm,
+  onCancel,
+}: SimplewithgrayfooterProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -43,12 +50,11 @@ export const Simplewithgrayfooter: Story = {
                     </div>
                     <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                       <DialogTitle as="h3" className="text-base font-semibold text-white">
-                        Deactivate account
+                        {title}
                       </DialogTitle>
                       <div className="mt-2">
                         <p className="text-sm text-gray-400">
-                          Are you sure you want to deactivate your account? All of your data will be permanently removed.
-                          This action cannot be undone.
+                          {description}
                         </p>
                       </div>
                     </div>
@@ -57,18 +63,18 @@ export const Simplewithgrayfooter: Story = {
                 <div className="bg-gray-700/25 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onConfirm?.(); }}
                     className="inline-flex w-full justify-center rounded-md bg-red-500 px-3 py-2 text-sm font-semibold text-white hover:bg-red-400 sm:ml-3 sm:w-auto"
                   >
-                    Deactivate
+                    {confirmLabel}
                   </button>
                   <button
                     type="button"
                     data-autofocus
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onCancel?.(); }}
                     className="mt-3 inline-flex w-full justify-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-white/20 sm:mt-0 sm:w-auto"
                   >
-                    Cancel
+                    {cancelLabel}
                   </button>
                 </div>
               </DialogPanel>
@@ -78,4 +84,24 @@ export const Simplewithgrayfooter: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Modal Dialogs',
+  component: SimplewithgrayfooterComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Deactivate account',
+    description: 'Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.',
+    confirmLabel: 'Deactivate',
+    cancelLabel: 'Cancel',
+    onConfirm: fn(),
+    onCancel: fn(),
+  },
+} satisfies Meta<typeof SimplewithgrayfooterComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simplewithgrayfooter: Story = {
+  name: 'Simple with gray footer',
+};

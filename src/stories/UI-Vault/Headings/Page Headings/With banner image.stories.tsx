@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
    import { EnvelopeIcon, PhoneIcon } from '@heroicons/react/20/solid'
 
 const profile = {
@@ -20,20 +20,8 @@ const profile = {
   ],
 }
 
-
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbannerimage: Story = {
-  name: 'With banner image',
-  render: () => (
-
-    <div>
+const WithbannerimageComponent = () => (
+<div>
       <img alt="" src={profile.backgroundImage} className="h-32 w-full object-cover lg:h-48" />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
@@ -71,5 +59,17 @@ export const Withbannerimage: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithbannerimageComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbannerimageComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbannerimage: Story = {
+  name: 'With banner image',
+};

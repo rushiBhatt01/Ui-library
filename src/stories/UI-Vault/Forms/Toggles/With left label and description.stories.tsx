@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Toggles',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithLeftLabelAndDescription: Story = {
-    name: 'With left label and description',
-    render: () => (
-        
-    <div className="flex items-center justify-between">
+const WithLeftLabelAndDescriptionComponent = () => (
+<div className="flex items-center justify-between">
       <span className="flex grow flex-col">
         <label id="availability-label" className="text-sm/6 font-medium text-white">
           Available to hire
@@ -33,6 +22,17 @@ export const WithLeftLabelAndDescription: Story = {
         />
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Toggles',
+  component: WithLeftLabelAndDescriptionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithLeftLabelAndDescriptionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithLeftLabelAndDescription: Story = {
+  name: 'With left label and description',
+};

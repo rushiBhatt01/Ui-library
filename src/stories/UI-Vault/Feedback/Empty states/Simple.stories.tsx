@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PlusIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-    name: 'Simple',
-    render: () => (
-      
-
-
-    <div className="text-center">
+const SimpleComponent = () => (
+<div className="text-center">
       <svg
         fill="none"
         stroke="currentColor"
@@ -42,6 +30,17 @@ export const Simple: Story = {
         </button>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

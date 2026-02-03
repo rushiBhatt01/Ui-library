@@ -1,10 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
-const meta: Meta = {
-    title: 'Forms/Select menus',
-};
-
-export default meta;
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { ChevronUpDownIcon } from '@heroicons/react/16/solid'
@@ -73,11 +67,7 @@ const people = [
     },
 ]
 
-type Story = StoryObj;
-
-export const Customwithavatar: Story = {
-    name: 'Custom with avatar',
-    render: () => {
+const CustomwithavatarComponent = () => {
         const [selected, setSelected] = useState(people[3])
         return (
             <Listbox value={selected} onChange={setSelected}>
@@ -127,4 +117,16 @@ export const Customwithavatar: Story = {
             </Listbox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: CustomwithavatarComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CustomwithavatarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Customwithavatar: Story = {
+  name: 'Custom with avatar',
+};

@@ -1,8 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 import { BuildingOfficeIcon, CreditCardIcon, UserIcon, UsersIcon } from '@heroicons/react/20/solid'
 
-const tabs = [
+interface Tab {
+  name: string;
+  href: string;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'My Account', href: '#', icon: UserIcon, current: false },
   { name: 'Company', href: '#', icon: BuildingOfficeIcon, current: false },
   { name: 'Team Members', href: '#', icon: UsersIcon, current: true },
@@ -13,27 +21,20 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
+export interface TabsWithUnderlineAndIconsProps {
+  onTabChange?: (tab: { name: string; href: string; current: boolean }) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const TabsWithUnderlineAndIcons: Story = {
-  name: 'Tabs with underline and icons',
-  render: () => (
-
-    <div>
+const TabsWithUnderlineAndIconsComponent = ({ onTabChange }: TabsWithUnderlineAndIconsProps) => (
+<div>
       <div className="grid grid-cols-1 sm:hidden">
         {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
         <select
-          defaultValue={tabs.find((tab) => tab.current)?.name}
+          defaultValue={defaultTabs.find((tab) => tab.current)?.name}
           aria-label="Select a tab"
           className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white/5 py-2 pr-8 pl-3 text-base text-gray-100 outline-1 -outline-offset-1 outline-white/10 *:bg-gray-800 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500"
         >
-          {tabs.map((tab) => (
+          {defaultTabs.map((tab) => (
             <option key={tab.name}>{tab.name}</option>
           ))}
         </select>
@@ -45,11 +46,12 @@ export const TabsWithUnderlineAndIcons: Story = {
       <div className="hidden sm:block">
         <div className="border-b border-white/10">
           <nav aria-label="Tabs" className="-mb-px flex space-x-8">
-            {tabs.map((tab) => (
+            {defaultTabs.map((tab) => (
               <a
                 key={tab.name}
                 href={tab.href}
                 aria-current={tab.current ? 'page' : undefined}
+                onClick={(e) => { e.preventDefault(); onTabChange?.({ name: tab.name, href: tab.href, current: tab.current }); }}
                 className={classNames(
                   tab.current
                     ? 'border-indigo-400 text-indigo-400'
@@ -71,5 +73,20 @@ export const TabsWithUnderlineAndIcons: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Tabs',
+  component: TabsWithUnderlineAndIconsComponent,
+  tags: ['autodocs'],
+  args: {
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof TabsWithUnderlineAndIconsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TabsWithUnderlineAndIcons: Story = {
+  name: 'Tabs with underline and icons',
+};

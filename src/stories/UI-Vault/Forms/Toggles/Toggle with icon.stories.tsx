@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Toggles',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const ToggleWithIcon: Story = {
-    name: 'Toggle with icon',
-    render: () => (
-        
-    <div className="group relative inline-flex w-11 shrink-0 rounded-full bg-white/5 p-0.5 inset-ring inset-ring-white/10 outline-offset-2 outline-indigo-500 transition-colors duration-200 ease-in-out has-checked:bg-indigo-500 has-focus-visible:outline-2">
+const ToggleWithIconComponent = () => (
+<div className="group relative inline-flex w-11 shrink-0 rounded-full bg-white/5 p-0.5 inset-ring inset-ring-white/10 outline-offset-2 outline-indigo-500 transition-colors duration-200 ease-in-out has-checked:bg-indigo-500 has-focus-visible:outline-2">
       <span className="relative size-5 rounded-full bg-white shadow-xs ring-1 ring-gray-900/5 transition-transform duration-200 ease-in-out group-has-checked:translate-x-5">
         <span
           aria-hidden="true"
@@ -44,5 +33,17 @@ export const ToggleWithIcon: Story = {
         className="absolute inset-0 size-full appearance-none focus:outline-hidden"
       />
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Toggles',
+  component: ToggleWithIconComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ToggleWithIconComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ToggleWithIcon: Story = {
+  name: 'Toggle with icon',
+};

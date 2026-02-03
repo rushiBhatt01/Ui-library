@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CalendarDaysIcon, CreditCardIcon, UserCircleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Data Display/Description Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithhiddenlabels: Story = {
-  name: 'Narrow with hidden labels',
-  render: () => (
-
-
-    <div className="lg:col-start-3 lg:row-end-1">
+const NarrowwithhiddenlabelsComponent = () => (
+<div className="lg:col-start-3 lg:row-end-1">
       <h2 className="sr-only">Summary</h2>
       <div className="rounded-lg bg-gray-800/50 outline-1 -outline-offset-1 outline-white/10">
         <dl className="flex flex-wrap">
@@ -59,6 +47,17 @@ export const Narrowwithhiddenlabels: Story = {
         </div>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Description Lists',
+  component: NarrowwithhiddenlabelsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithhiddenlabelsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithhiddenlabels: Story = {
+  name: 'Narrow with hidden labels',
 };

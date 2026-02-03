@@ -1,21 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
+const people = [
+  { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
+  { name: 'Courtney Henry', title: 'Designer', email: 'courtney.henry@example.com', role: 'Admin' },
+  { name: 'Tom Cook', title: 'Director of Product', email: 'tom.cook@example.com', role: 'Member' },
+  { name: 'Whitney Francis', title: 'Copywriter', email: 'whitney.francis@example.com', role: 'Admin' },
+  { name: 'Leonard Krasner', title: 'Senior Designer', email: 'leonard.krasner@example.com', role: 'Owner' },
+  { name: 'Floyd Miles', title: 'Principal Designer', email: 'floyd.miles@example.com', role: 'Member' },
+]
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withhiddencolumnsonmobile: Story = {
-  name: 'With hidden columns on mobile',
-
-    render: () => (
-
-
-
-    <div className="px-4 sm:px-6 lg:px-8">
+const WithhiddencolumnsonmobileComponent = () => (
+<div className="px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
           <h1 className="text-base font-semibold text-white">Users</h1>
@@ -77,7 +72,17 @@ export const Withhiddencolumnsonmobile: Story = {
         </table>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Tables',
+  component: WithhiddencolumnsonmobileComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithhiddencolumnsonmobileComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withhiddencolumnsonmobile: Story = {
+  name: 'With hidden columns on mobile',
 };
-

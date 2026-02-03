@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 import { CalendarIcon, CommandLineIcon, MegaphoneIcon } from '@heroicons/react/24/outline'
 
@@ -30,20 +30,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithTemplates: Story = {
-    name: 'With templates',
-    render: () => (
-
-        <div className="mx-auto max-w-lg">
+const WithTemplatesComponent = () => (
+<div className="mx-auto max-w-lg">
             <h2 className="text-base font-semibold text-white">Create your first project</h2>
             <p className="mt-1 text-sm text-gray-400">Get started by selecting a template or start from an empty project.</p>
             <ul role="list" className="mt-6 divide-y divide-white/10 border-y border-white/10">
@@ -80,6 +68,17 @@ export const WithTemplates: Story = {
                 </a>
             </div>
         </div>
-    )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: WithTemplatesComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithTemplatesComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithTemplates: Story = {
+  name: 'With templates',
+};

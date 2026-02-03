@@ -1,21 +1,23 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Headings/Card Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withdescription: Story = {
-  name: 'With description',
-  render: () => (
-    <div className="border-b border-white/10 px-4 py-5 sm:px-6">
+const WithdescriptionComponent = () => (
+<div className="border-b border-white/10 px-4 py-5 sm:px-6">
       <h3 className="text-base font-semibold text-white">Job Postings</h3>
       <p className="mt-1 text-sm text-gray-400">
         Lorem ipsum dolor sit amet consectetur adipisicing elit quam corrupti consectetur.
       </p>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Card Headings',
+  component: WithdescriptionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithdescriptionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withdescription: Story = {
+  name: 'With description',
+};

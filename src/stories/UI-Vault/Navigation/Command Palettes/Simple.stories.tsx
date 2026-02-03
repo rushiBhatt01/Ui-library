@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import {
   Combobox,
   ComboboxInput,
@@ -16,17 +17,17 @@ const people = [
   // More people...
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Command Palettes',
-};
+export interface SimpleCommandPaletteProps {
+  placeholder?: string;
+  emptyMessage?: string;
+  onSelect?: (item: unknown) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => {
+const SimpleComponent = ({
+  placeholder = 'Search...',
+  emptyMessage = 'No people found.',
+  onSelect,
+}: SimpleCommandPaletteProps) => {
     const [query, setQuery] = useState('')
     const [open, setOpen] = useState(true)
 
@@ -59,6 +60,7 @@ export const Simple: Story = {
             <Combobox
               onChange={(person: { url: string } | null) => {
                 if (person) {
+                  onSelect?.(person)
                   window.location.href = person.url
                 }
               }}
@@ -67,7 +69,7 @@ export const Simple: Story = {
                 <ComboboxInput
                   autoFocus
                   className="col-start-1 row-start-1 h-12 w-full bg-gray-900 pr-4 pl-11 text-base text-white outline-hidden placeholder:text-gray-500 sm:text-sm"
-                  placeholder="Search..."
+                  placeholder={placeholder}
                   onChange={(event) => setQuery(event.target.value)}
                   onBlur={() => setQuery('')}
                 />
@@ -92,7 +94,7 @@ export const Simple: Story = {
               )}
 
               {query !== '' && filteredPeople.length === 0 && (
-                <p className="p-4 text-sm text-gray-400">No people found.</p>
+                <p className="p-4 text-sm text-gray-400">{emptyMessage}</p>
               )}
             </Combobox>
           </DialogPanel>
@@ -100,4 +102,21 @@ export const Simple: Story = {
       </Dialog>
     )
   }
-}
+
+const meta = {
+  title: 'Navigation/Command Palettes',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+  args: {
+    placeholder: 'Search...',
+    emptyMessage: 'No people found.',
+    onSelect: fn(),
+  },
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

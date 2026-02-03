@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
   import { CheckCircleIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Elements/Buttons',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Buttonswithleadingicon: Story = {
-  name: 'Buttons with leading icon',
-  render: () => (
-
+const ButtonswithleadingiconComponent = () => (
 <>
 
       <button
@@ -36,6 +26,17 @@ export const Buttonswithleadingicon: Story = {
         Button text
       </button>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Buttons',
+  component: ButtonswithleadingiconComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ButtonswithleadingiconComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Buttonswithleadingicon: Story = {
+  name: 'Buttons with leading icon',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
     Bars4Icon,
     CalendarIcon,
@@ -51,19 +51,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithStartingPoints: Story = {
-    name: 'With starting points',
-    render: () => (
-
-        <div>
+const WithStartingPointsComponent = () => (
+<div>
             <h2 className="text-base font-semibold text-white">Projects</h2>
             <p className="mt-1 text-sm text-gray-400">
                 You haven’t created a project yet. Get started by selecting a template or start from an empty project.
@@ -98,6 +87,17 @@ export const WithStartingPoints: Story = {
                 </a>
             </div>
         </div>
-    )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: WithStartingPointsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithStartingPointsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithStartingPoints: Story = {
+  name: 'With starting points',
+};

@@ -1,14 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Menu, MenuButton, MenuItem, MenuItems, Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { MagnifyingGlassIcon } from '@heroicons/react/20/solid'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
-const user = {
-    name: 'Chelsea Hagon',
-    email: 'chelsea.hagon@example.com',
-    imageUrl:
-        'https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
-}
 const navigation = [
     { name: 'Dashboard', href: '#', current: true },
     { name: 'Calendar', href: '#', current: false },
@@ -25,19 +20,30 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Navigation/Navbars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithSearchInColumnLayout: Story = {
-    name: 'With search in column layout',
-    render: () => (
-
-        <>
+const WithSearchInColumnLayoutComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  userName = 'Chelsea Hagon',
+  userEmail = 'chelsea.hagon@example.com',
+  userImageUrl = 'https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  searchPlaceholder = 'Search',
+  quickActionLabel = 'New Project',
+  onNavigate = () => {},
+  onNotifications = () => {},
+  onQuickAction = () => {},
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  userName?: string;
+  userEmail?: string;
+  userImageUrl?: string;
+  searchPlaceholder?: string;
+  quickActionLabel?: string;
+  onNavigate?: () => void;
+  onNotifications?: () => void;
+  onQuickAction?: () => void;
+}) => (
+<>
             {/* When the mobile menu is open, add `overflow-hidden` to the `body` element to prevent double scrollbars */}
             <Popover
                 as="header"
@@ -47,10 +53,10 @@ export const WithSearchInColumnLayout: Story = {
                     <div className="relative flex justify-between lg:gap-8 xl:grid xl:grid-cols-12">
                         <div className="flex md:absolute md:inset-y-0 md:left-0 lg:static xl:col-span-2">
                             <div className="flex shrink-0 items-center">
-                                <a href="#">
+                                <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(); }}>
                                     <img
-                                        alt="Your Company"
-                                        src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                                        alt={companyName}
+                                        src={companyLogoUrl}
                                         className="h-8 w-auto"
                                     />
                                 </a>
@@ -61,7 +67,7 @@ export const WithSearchInColumnLayout: Story = {
                                 <div className="grid w-full grid-cols-1">
                                     <input
                                         name="search"
-                                        placeholder="Search"
+                                        placeholder={searchPlaceholder}
                                         className="col-start-1 row-start-1 block w-full rounded-md bg-white/5 py-1.5 pr-3 pl-10 text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"
                                     />
                                     <MagnifyingGlassIcon
@@ -83,6 +89,7 @@ export const WithSearchInColumnLayout: Story = {
                         <div className="hidden lg:flex lg:items-center lg:justify-end xl:col-span-4">
                             <button
                                 type="button"
+                                onClick={onNotifications}
                                 className="relative ml-5 shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                             >
                                 <span className="absolute -inset-1.5" />
@@ -97,7 +104,7 @@ export const WithSearchInColumnLayout: Story = {
                                     <span className="sr-only">Open user menu</span>
                                     <img
                                         alt=""
-                                        src={user.imageUrl}
+                                        src={userImageUrl}
                                         className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                                     />
                                 </MenuButton>
@@ -110,6 +117,7 @@ export const WithSearchInColumnLayout: Story = {
                                         <MenuItem key={item.name}>
                                             <a
                                                 href={item.href}
+                                                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                                 className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                                             >
                                                 {item.name}
@@ -121,9 +129,10 @@ export const WithSearchInColumnLayout: Story = {
 
                             <a
                                 href="#"
+                                onClick={(e) => { e.preventDefault(); onQuickAction(); }}
                                 className="ml-6 inline-flex items-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                             >
-                                New Project
+                                {quickActionLabel}
                             </a>
                         </div>
                     </div>
@@ -139,6 +148,7 @@ export const WithSearchInColumnLayout: Story = {
                             <a
                                 key={item.name}
                                 href={item.href}
+                                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                 aria-current={item.current ? 'page' : undefined}
                                 className={classNames(
                                     item.current ? 'bg-white/5 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
@@ -154,16 +164,17 @@ export const WithSearchInColumnLayout: Story = {
                             <div className="shrink-0">
                                 <img
                                     alt=""
-                                    src={user.imageUrl}
+                                    src={userImageUrl}
                                     className="size-10 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                                 />
                             </div>
                             <div className="ml-3">
-                                <div className="text-base font-medium text-white">{user.name}</div>
-                                <div className="text-sm font-medium text-gray-400">{user.email}</div>
+                                <div className="text-base font-medium text-white">{userName}</div>
+                                <div className="text-sm font-medium text-gray-400">{userEmail}</div>
                             </div>
                             <button
                                 type="button"
+                                onClick={onNotifications}
                                 className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                             >
                                 <span className="absolute -inset-1.5" />
@@ -176,6 +187,7 @@ export const WithSearchInColumnLayout: Story = {
                                 <a
                                     key={item.name}
                                     href={item.href}
+                                    onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                     className="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
                                 >
                                     {item.name}
@@ -186,6 +198,29 @@ export const WithSearchInColumnLayout: Story = {
                 </PopoverPanel>
             </Popover>
         </>
-    )
-}
+);
 
+const meta = {
+  title: 'Navigation/Navbars',
+  component: WithSearchInColumnLayoutComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    userName: 'Chelsea Hagon',
+    userEmail: 'chelsea.hagon@example.com',
+    userImageUrl: 'https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    searchPlaceholder: 'Search',
+    quickActionLabel: 'New Project',
+    onNavigate: fn(),
+    onNotifications: fn(),
+    onQuickAction: fn(),
+  },
+} satisfies Meta<typeof WithSearchInColumnLayoutComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithSearchInColumnLayout: Story = {
+  name: 'With search in column layout',
+};

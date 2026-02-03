@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/Media Objects',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Nested: Story = {
-  name: 'Nested',
-  render: () => (
-    <div className="flex">
+const NestedComponent = () => (
+<div className="flex">
       <div className="mr-4 shrink-0">
         <svg
           fill="none"
@@ -75,5 +65,17 @@ export const Nested: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Layout/Media Objects',
+  component: NestedComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NestedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Nested: Story = {
+  name: 'Nested',
+};

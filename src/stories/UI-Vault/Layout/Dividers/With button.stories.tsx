@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PlusIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Layout/Dividers',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbutton: Story = {
-  name: 'With button',
-  render: () => (
-
-
-    <div className="flex items-center">
+const WithbuttonComponent = () => (
+<div className="flex items-center">
       <div aria-hidden="true" className="w-full border-t border-white/15" />
       <div className="relative flex justify-center">
         <button
@@ -26,6 +15,17 @@ export const Withbutton: Story = {
       </div>
       <div aria-hidden="true" className="w-full border-t border-white/10" />
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Layout/Dividers',
+  component: WithbuttonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbuttonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbutton: Story = {
+  name: 'With button',
+};

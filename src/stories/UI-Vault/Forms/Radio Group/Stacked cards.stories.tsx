@@ -1,23 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const plans = [
   { id: 'hobby', name: 'Hobby', ram: '8GB', cpus: '4 CPUs', disk: '160 GB SSD disk', price: '$40' },
   { id: 'startup', name: 'Startup', ram: '12GB', cpus: '6 CPUs', disk: '256 GB SSD disk', price: '$80' },
   { id: 'business', name: 'Business', ram: '16GB', cpus: '8 CPUs', disk: '512 GB SSD disk', price: '$160' },
   { id: 'enterprise', name: 'Enterprise', ram: '32GB', cpus: '12 CPUs', disk: '1024 GB SSD disk', price: '$240' },
 ]
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const StackedCards: Story = {
-    name: 'Stacked cards',
-    render: () => (
-        
-    <fieldset aria-label="Server size">
+const StackedCardsComponent = () => (
+<fieldset aria-label="Server size">
       <div className="space-y-4">
         {plans.map((plan) => (
           <label
@@ -55,5 +45,17 @@ export const StackedCards: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Radio Group',
+  component: StackedCardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof StackedCardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const StackedCards: Story = {
+  name: 'Stacked cards',
+};

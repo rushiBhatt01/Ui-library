@@ -1,25 +1,25 @@
-import type { Meta, StoryObj } from '@storybook/react';
- import { HomeIcon } from '@heroicons/react/20/solid'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { HomeIcon } from '@heroicons/react/20/solid'
 
-const pages = [
+interface Page {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultPages: Page[] = [
   { name: 'Projects', href: '#', current: false },
   { name: 'Project Nero', href: '#', current: true },
 ]
 
+export interface ContainedProps {
+  pages?: Page[];
+  onNavigate?: (page: Page) => void;
+}
 
-const meta: Meta = {
-  title: 'Navigation/Breadcrumbs',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Contained: Story = {
-  name: 'Contained',
-  render: () => (
-   
-    <nav aria-label="Breadcrumb" className="flex">
+const ContainedComponent = ({ pages = defaultPages, onNavigate }: ContainedProps) => (
+<nav aria-label="Breadcrumb" className="flex">
       <ol
         role="list"
         className="flex space-x-4 rounded-md bg-gray-800/50 px-6 outline -outline-offset-1 outline-white/10"
@@ -48,6 +48,10 @@ export const Contained: Story = {
                 href={page.href}
                 aria-current={page.current ? 'page' : undefined}
                 className="ml-4 text-sm font-medium text-gray-400 hover:text-gray-200"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.(page);
+                }}
               >
                 {page.name}
               </a>
@@ -56,5 +60,21 @@ export const Contained: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Breadcrumbs',
+  component: ContainedComponent,
+  tags: ['autodocs'],
+  args: {
+    pages: defaultPages,
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof ContainedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Contained: Story = {
+  name: 'Contained',
+};

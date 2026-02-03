@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithLabelAndHelpText: Story = {
-    name: 'Input with label and help text',
-  render: () => (
-    <div>
+const InputWithLabelAndHelpTextComponent = () => (
+<div>
       <label htmlFor="email" className="block text-sm/6 font-medium text-white">
         Email
       </label>
@@ -29,5 +19,17 @@ export const InputWithLabelAndHelpText: Story = {
         We'll only use this for spam.
       </p>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithLabelAndHelpTextComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithLabelAndHelpTextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithLabelAndHelpText: Story = {
+  name: 'Input with label and help text',
+};

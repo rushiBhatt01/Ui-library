@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Badges',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Smallflatpill: Story = {
-  name: 'Small flat pill',
-  render: () => (
-   
-    <>
+const SmallflatpillComponent = () => (
+<>
       <span className="inline-flex items-center rounded-full bg-gray-800 px-1.5 py-0.5 text-xs font-medium text-gray-300">
         Badge
       </span>
@@ -38,6 +27,17 @@ export const Smallflatpill: Story = {
         Badge
       </span>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Badges',
+  component: SmallflatpillComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SmallflatpillComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Smallflatpill: Story = {
+  name: 'Small flat pill',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { PaperClipIcon } from '@heroicons/react/24/outline'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
@@ -24,17 +24,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Forms/Textareas',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithUnderlineAndActions: Story = {
-    name: 'With underline and actions',
-    render: () => {
+const WithUnderlineAndActionsComponent = () => {
         const [selected, setSelected] = useState(moods[5])
         return (
             <div className="flex items-start space-x-4">
@@ -140,4 +130,16 @@ export const WithUnderlineAndActions: Story = {
             </div>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Textareas',
+  component: WithUnderlineAndActionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithUnderlineAndActionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithUnderlineAndActions: Story = {
+  name: 'With underline and actions',
+};

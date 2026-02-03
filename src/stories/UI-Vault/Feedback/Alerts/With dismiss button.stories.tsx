@@ -1,18 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CheckCircleIcon, XMarkIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const WithDismissButton: Story = {
-    name: 'With dismiss button',
-    render: () => (
-
-    <div className="rounded-md bg-green-500/10 p-4 outline outline-green-500/20">
+const WithDismissButtonComponent = () => (
+<div className="rounded-md bg-green-500/10 p-4 outline outline-green-500/20">
       <div className="flex">
         <div className="shrink-0">
           <CheckCircleIcon aria-hidden="true" className="size-5 text-green-400" />
@@ -33,6 +23,17 @@ export const WithDismissButton: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithDismissButtonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithDismissButtonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithDismissButton: Story = {
+  name: 'With dismiss button',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   BriefcaseIcon,
   CalendarIcon,
@@ -11,20 +11,8 @@ import {
 } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withmetaandactions: Story = {
-  name: 'With meta and actions',
-  render: () => (
-    
-
-    <div className="lg:flex lg:items-center lg:justify-between">
+const WithmetaandactionsComponent = () => (
+<div className="lg:flex lg:items-center lg:justify-between">
       <div className="min-w-0 flex-1">
         <h2 className="text-2xl/7 font-bold text-white sm:truncate sm:text-3xl sm:tracking-tight">
           Back End Developer
@@ -110,5 +98,17 @@ export const Withmetaandactions: Story = {
         </Menu>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithmetaandactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithmetaandactionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withmetaandactions: Story = {
+  name: 'With meta and actions',
+};

@@ -1,7 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
-const tabs = [
+interface Tab {
+  name: string;
+  href: string;
+  count?: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'Applied', href: '#', count: '52', current: false },
   { name: 'Phone Screening', href: '#', count: '6', current: false },
   { name: 'Interview', href: '#', count: '4', current: true },
@@ -13,19 +21,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
+export interface TabsWithUnderlineAndBadgesProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Tabswithunderlineandbadges: Story = {
-  name: 'Tabs with underline and badges',
-  render: () => (
-
-    <div>
+const TabswithunderlineandbadgesComponent = ({ tabs = defaultTabs, onTabChange }: TabsWithUnderlineAndBadgesProps) => (
+<div>
       <div className="grid grid-cols-1 sm:hidden">
         {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
         <select
@@ -50,6 +52,7 @@ export const Tabswithunderlineandbadges: Story = {
                 key={tab.name}
                 href="#"
                 aria-current={tab.current ? 'page' : undefined}
+                onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}
                 className={classNames(
                   tab.current
                     ? 'border-indigo-400 text-indigo-400'
@@ -74,5 +77,21 @@ export const Tabswithunderlineandbadges: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Tabs',
+  component: TabswithunderlineandbadgesComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof TabswithunderlineandbadgesComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Tabswithunderlineandbadges: Story = {
+  name: 'Tabs with underline and badges',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   {
     name: 'Leslie Alexander',
@@ -44,20 +44,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithactions: Story = {
-  name: 'Narrow with actions',
-  render: () => (
-    
-
-    <div>
+const NarrowwithactionsComponent = () => (
+<div>
       <ul role="list" className="divide-y divide-white/5">
         {people.map((person) => (
           <li key={person.email} className="flex items-center justify-between gap-x-6 py-5">
@@ -88,7 +76,17 @@ export const Narrowwithactions: Story = {
         View all
       </a>
     </div>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowwithactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithactionsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithactions: Story = {
+  name: 'Narrow with actions',
 };

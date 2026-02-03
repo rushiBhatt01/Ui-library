@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const comments = [
   {
     id: 1,
@@ -42,20 +42,8 @@ const comments = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithtruncatedcontent: Story = {
-  name: 'Narrow with truncated content',
-  render: () => (
-    
-
-    <ul role="list" className="divide-y divide-white/5">
+const NarrowwithtruncatedcontentComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {comments.map((comment) => (
         <li key={comment.id} className="flex gap-x-4 py-5">
           <img
@@ -75,6 +63,17 @@ export const Narrowwithtruncatedcontent: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowwithtruncatedcontentComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithtruncatedcontentComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithtruncatedcontent: Story = {
+  name: 'Narrow with truncated content',
 };

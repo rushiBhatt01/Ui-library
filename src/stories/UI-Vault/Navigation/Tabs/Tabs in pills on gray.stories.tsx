@@ -1,7 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
-const tabs = [
+interface Tab {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
     { name: 'My Account', href: '#', current: false },
     { name: 'Company', href: '#', current: false },
     { name: 'Team Members', href: '#', current: true },
@@ -12,19 +19,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Navigation/Tabs',
-};
+export interface TabsInPillsOnGrayProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const TabsInPillsOnGray: Story = {
-    name: 'Tabs in pills on gray',
-    render: () => (
-
-        <div>
+const TabsInPillsOnGrayComponent = ({ tabs = defaultTabs, onTabChange }: TabsInPillsOnGrayProps) => (
+<div>
             <div className="grid grid-cols-1 sm:hidden">
                 {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
                 <select
@@ -48,6 +49,7 @@ export const TabsInPillsOnGray: Story = {
                             key={tab.name}
                             href={tab.href}
                             aria-current={tab.current ? 'page' : undefined}
+                            onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}
                             className={classNames(
                                 tab.current ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white',
                                 'rounded-md px-3 py-2 text-sm font-medium',
@@ -59,6 +61,21 @@ export const TabsInPillsOnGray: Story = {
                 </nav>
             </div>
         </div>
-    )
-}
+);
 
+const meta = {
+  title: 'Navigation/Tabs',
+  component: TabsInPillsOnGrayComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof TabsInPillsOnGrayComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TabsInPillsOnGray: Story = {
+  name: 'Tabs in pills on gray',
+};

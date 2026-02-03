@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { QuestionMarkCircleIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Stacked: Story = {
-    name: 'Input with labels',
-  render: () => (
-  
-
-    <div>
+const StackedComponent = () => (
+<div>
       <label htmlFor="account-number" className="block text-sm/6 font-medium text-white">
         Account number
       </label>
@@ -31,5 +20,17 @@ export const Stacked: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: StackedComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof StackedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Stacked: Story = {
+  name: 'Input with labels',
+};

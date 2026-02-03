@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Action Panels',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithToggle: Story = {
-    name: 'With toggle',
-    render: () => (
-
-    <div className="bg-gray-800/50 outline -outline-offset-1 outline-white/10 sm:rounded-lg">
+const WithToggleComponent = () => (
+<div className="bg-gray-800/50 outline -outline-offset-1 outline-white/10 sm:rounded-lg">
       <div className="px-4 py-5 sm:p-6">
         <h3 className="text-base font-semibold text-white">Renew subscription automatically</h3>
         <div className="mt-2 sm:flex sm:items-start sm:justify-between">
@@ -37,6 +26,17 @@ export const WithToggle: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Action Panels',
+  component: WithToggleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithToggleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithToggle: Story = {
+  name: 'With toggle',
+};

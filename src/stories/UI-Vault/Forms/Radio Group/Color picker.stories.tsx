@@ -1,10 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
 function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
@@ -16,14 +11,9 @@ const options = [
     { id: 'green', name: 'Green', classes: 'bg-green-500 checked:outline-green-500' },
     { id: 'yellow', name: 'Yellow', classes: 'bg-yellow-500 checked:outline-yellow-500' },
 ]
-type Story = StoryObj;
 
-export const ColorPicker: Story = {
-    name: 'Color picker',
-    render: () => (
-
-
-        <fieldset>
+const ColorPickerComponent = () => (
+<fieldset>
             <legend className="block text-sm/6 font-semibold text-white">Choose a label color</legend>
             <div className="mt-6 flex items-center gap-x-3">
                 {options.map((color) => (
@@ -43,6 +33,17 @@ export const ColorPicker: Story = {
                 ))}
             </div>
         </fieldset>
-    )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: ColorPickerComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ColorPickerComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ColorPicker: Story = {
+  name: 'Color picker',
+};

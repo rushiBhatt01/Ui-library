@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Elements/Button Groups',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withcheckboxanddropdown: Story = {
-  name: 'With checkbox and dropdown',
-  render: () => (
-
-
-
-    <span className="inline-flex">
+const WithcheckboxanddropdownComponent = () => (
+<span className="inline-flex">
       <span className="inline-flex shrink-0 items-center rounded-l-md border border-gray-700 bg-white/10 px-2 py-2">
         <div className="group grid size-4 grid-cols-1">
           <input
@@ -62,6 +50,17 @@ export const Withcheckboxanddropdown: Story = {
         />
       </div>
     </span>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Button Groups',
+  component: WithcheckboxanddropdownComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithcheckboxanddropdownComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withcheckboxanddropdown: Story = {
+  name: 'With checkbox and dropdown',
+};

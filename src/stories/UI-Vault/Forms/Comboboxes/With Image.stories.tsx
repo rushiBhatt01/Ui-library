@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Combobox, ComboboxButton, ComboboxInput, ComboboxOption, ComboboxOptions, Label } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { UserIcon } from '@heroicons/react/16/solid'
@@ -13,17 +13,7 @@ const people = [
     },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Comboboxes',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithImage: Story = {
-    name: 'With Image',
-    render: () => {
+const WithImageComponent = () => {
         const [query, setQuery] = useState('')
         const [selectedPerson, setSelectedPerson] = useState<typeof people[0] | null>(null)
 
@@ -93,4 +83,16 @@ export const WithImage: Story = {
             </Combobox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Comboboxes',
+  component: WithImageComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithImageComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithImage: Story = {
+  name: 'With Image',
+};

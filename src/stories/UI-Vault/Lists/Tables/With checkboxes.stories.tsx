@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useLayoutEffect, useRef, useState } from 'react'
 
 const people = [
@@ -187,15 +187,19 @@ function WithCheckboxesComponent() {
   )
 }
 
-const meta: Meta = {
+const WithcheckboxesComponent = () => (
+<WithCheckboxesComponent />
+);
+
+const meta = {
   title: 'Lists/Tables',
-};
+  component: WithcheckboxesComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithcheckboxesComponent>;
 
 export default meta;
-
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Withcheckboxes: Story = {
   name: 'With checkboxes',
-  render: () => <WithCheckboxesComponent />,
 };

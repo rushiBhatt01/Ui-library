@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { MagnifyingGlassIcon } from '@heroicons/react/20/solid'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
@@ -26,19 +26,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Stacked Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Brandnavwithoverlap: Story = {
-  name: 'Brand nav with overlap',
-  render: () => (
- 
-    <>
+const BrandnavwithoverlapComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -215,5 +204,17 @@ export const Brandnavwithoverlap: Story = {
         </main>
       </div>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Application Shells/Stacked Layouts',
+  component: BrandnavwithoverlapComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BrandnavwithoverlapComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Brandnavwithoverlap: Story = {
+  name: 'Brand nav with overlap',
+};

@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
    import { BellIcon } from '@heroicons/react/24/outline'
-const meta: Meta = {
-  title: 'Application Shells/Multi-Column Layouts',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Constrainedwithstickycolumns: Story = {
-  name: 'Constrained with sticky columns',
-  render: () => (
-
-
-
-    <div className="flex min-h-full flex-col">
+const ConstrainedwithstickycolumnsComponent = () => (
+<div className="flex min-h-full flex-col">
       <header className="relative shrink-0 border-b border-white/10 bg-gray-900 before:pointer-events-none before:absolute before:inset-0 before:bg-black/10">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <img
@@ -47,5 +35,17 @@ export const Constrainedwithstickycolumns: Story = {
         <aside className="sticky top-8 hidden w-96 shrink-0 xl:block">{/* Right column area */}</aside>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Application Shells/Multi-Column Layouts',
+  component: ConstrainedwithstickycolumnsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ConstrainedwithstickycolumnsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Constrainedwithstickycolumns: Story = {
+  name: 'Constrained with sticky columns',
+};

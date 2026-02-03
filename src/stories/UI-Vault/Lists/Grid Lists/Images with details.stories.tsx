@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const files = [
   {
     title: 'IMG_4985.HEIC',
@@ -50,20 +50,8 @@ const files = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Imageswithdetails: Story = {
-  name: 'Images with details',
-  render: () => (
-   
-
-    <ul role="list" className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
+const ImageswithdetailsComponent = () => (
+<ul role="list" className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
       {files.map((file) => (
         <li key={file.source} className="relative">
           <div className="group overflow-hidden rounded-lg bg-gray-800 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-500">
@@ -81,6 +69,17 @@ export const Imageswithdetails: Story = {
         </li>
       ))}
     </ul>
- 
-  ),
+);
+
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: ImageswithdetailsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ImageswithdetailsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Imageswithdetails: Story = {
+  name: 'Images with details',
 };

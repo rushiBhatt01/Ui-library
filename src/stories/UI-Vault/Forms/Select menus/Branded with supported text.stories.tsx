@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid'
 
@@ -18,18 +18,7 @@ const publishingOptions = [
     },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Select menus',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const BrandedWithSupportedText: Story = {
-    name: 'Branded with supported text',
-
-    render: () => {
+const BrandedWithSupportedTextComponent = () => {
         const [selected, setSelected] = useState(publishingOptions[0])
         return (
             <Listbox value={selected} onChange={setSelected}>
@@ -72,4 +61,16 @@ export const BrandedWithSupportedText: Story = {
             </Listbox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: BrandedWithSupportedTextComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BrandedWithSupportedTextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const BrandedWithSupportedText: Story = {
+  name: 'Branded with supported text',
+};

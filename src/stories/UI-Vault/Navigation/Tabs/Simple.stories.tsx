@@ -1,26 +1,27 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
-const tabs = [
+interface Tab {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'My Account', href: '#', current: false },
   { name: 'Company', href: '#', current: false },
   { name: 'Team Members', href: '#', current: true },
   { name: 'Billing', href: '#', current: false },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
+export interface SimpleTabsProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => (
-
-    <div className="bg-gray-900 px-4 py-6 sm:px-6 lg:px-8">
+const SimpleComponent = ({ tabs = defaultTabs, onTabChange }: SimpleTabsProps) => (
+<div className="bg-gray-900 px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 sm:hidden">
           {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
@@ -43,7 +44,7 @@ export const Simple: Story = {
             <ul role="list" className="flex min-w-full flex-none gap-x-8 px-2 text-sm/6 font-semibold text-gray-400">
               {tabs.map((tab) => (
                 <li key={tab.name}>
-                  <a href={tab.href} className={tab.current ? 'text-indigo-400' : 'hover:text-white'}>
+                  <a href={tab.href} className={tab.current ? 'text-indigo-400' : 'hover:text-white'} onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}>
                     {tab.name}
                   </a>
                 </li>
@@ -53,6 +54,21 @@ export const Simple: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Tabs',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

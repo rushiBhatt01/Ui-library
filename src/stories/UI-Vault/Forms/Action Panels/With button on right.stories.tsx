@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Action Panels',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithButtonOnRight: Story = {
-    name: 'With button on right',
-    render: () => (
-
-    <div className="bg-gray-800/50 outline -outline-offset-1 outline-white/10 sm:rounded-lg">
+const WithButtonOnRightComponent = () => (
+<div className="bg-gray-800/50 outline -outline-offset-1 outline-white/10 sm:rounded-lg">
       <div className="px-4 py-5 sm:p-6">
         <h3 className="text-base font-semibold text-white">Manage subscription</h3>
         <div className="mt-2 sm:flex sm:items-start sm:justify-between">
@@ -33,6 +22,17 @@ export const WithButtonOnRight: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Action Panels',
+  component: WithButtonOnRightComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithButtonOnRightComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithButtonOnRight: Story = {
+  name: 'With button on right',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   {
     name: 'Leslie Alexander',
@@ -30,20 +30,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Horizontallinkcards: Story = {
-  name: 'Horizontal link cards',
-  render: () => (
-    
-
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+const HorizontallinkcardsComponent = () => (
+<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {people.map((person) => (
         <div
           key={person.email}
@@ -66,7 +54,17 @@ export const Horizontallinkcards: Story = {
         </div>
       ))}
     </div>
+);
 
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: HorizontallinkcardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof HorizontallinkcardsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Horizontallinkcards: Story = {
+  name: 'Horizontal link cards',
 };

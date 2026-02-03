@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import {
   Combobox,
   ComboboxInput,
@@ -16,17 +17,17 @@ const people = [
   // More people...
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Command Palettes',
-};
+export interface SimpleWithPaddingCommandPaletteProps {
+  placeholder?: string;
+  emptyMessage?: string;
+  onSelect?: (item: unknown) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simplewithpadding: Story = {
-  name: 'Simple with padding',
-  render: () => {
+const SimplewithpaddingComponent = ({
+  placeholder = 'Search...',
+  emptyMessage = 'No people found using that search term.',
+  onSelect,
+}: SimpleWithPaddingCommandPaletteProps) => {
     const [query, setQuery] = useState('')
     const [open, setOpen] = useState(true)
 
@@ -59,6 +60,7 @@ export const Simplewithpadding: Story = {
             <Combobox
               onChange={(person: { url: string } | null) => {
                 if (person) {
+                  onSelect?.(person)
                   window.location.href = person.url
                 }
               }}
@@ -66,7 +68,7 @@ export const Simplewithpadding: Story = {
               <ComboboxInput
                 autoFocus
                 className="w-full rounded-md bg-white/5 px-4 py-2.5 text-white outline-hidden placeholder:text-gray-400 sm:text-sm"
-                placeholder="Search..."
+                placeholder={placeholder}
                 onChange={(event) => setQuery(event.target.value)}
                 onBlur={() => setQuery('')}
               />
@@ -88,7 +90,7 @@ export const Simplewithpadding: Story = {
               {query !== '' && filteredPeople.length === 0 && (
                 <div className="px-4 py-14 text-center sm:px-14">
                   <UsersIcon className="mx-auto size-6 text-gray-500" aria-hidden="true" />
-                  <p className="mt-4 text-sm text-gray-200">No people found using that search term.</p>
+                  <p className="mt-4 text-sm text-gray-200">{emptyMessage}</p>
                 </div>
               )}
             </Combobox>
@@ -97,4 +99,21 @@ export const Simplewithpadding: Story = {
       </Dialog>
     )
   }
-}
+
+const meta = {
+  title: 'Navigation/Command Palettes',
+  component: SimplewithpaddingComponent,
+  tags: ['autodocs'],
+  args: {
+    placeholder: 'Search...',
+    emptyMessage: 'No people found using that search term.',
+    onSelect: fn(),
+  },
+} satisfies Meta<typeof SimplewithpaddingComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simplewithpadding: Story = {
+  name: 'Simple with padding',
+};

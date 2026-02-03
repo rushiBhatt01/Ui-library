@@ -1,17 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { ExclamationCircleIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithValidationError: Story = {
-    name: 'Input with validation error',
-  render: () => (
-    <div>
+const InputWithValidationErrorComponent = () => (
+<div>
       <label htmlFor="email" className="block text-sm/6 font-medium text-white">
         Email
       </label>
@@ -35,5 +26,17 @@ export const InputWithValidationError: Story = {
         Not a valid email address.
       </p>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithValidationErrorComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithValidationErrorComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithValidationError: Story = {
+  name: 'Input with validation error',
+};

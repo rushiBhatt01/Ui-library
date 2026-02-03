@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithInlineLeadingAndTrailingAddOns: Story = {
-    name: 'Input with inline leading and trailing add-ons',
-  render: () => (
-    <div>
+const InputWithInlineLeadingAndTrailingAddOnsComponent = () => (
+<div>
       <label htmlFor="price" className="block text-sm/6 font-medium text-white">
         Price
       </label>
@@ -32,5 +22,17 @@ export const InputWithInlineLeadingAndTrailingAddOns: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithInlineLeadingAndTrailingAddOnsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithInlineLeadingAndTrailingAddOnsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithInlineLeadingAndTrailingAddOns: Story = {
+  name: 'Input with inline leading and trailing add-ons',
+};

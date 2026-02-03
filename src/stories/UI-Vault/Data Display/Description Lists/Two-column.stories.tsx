@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PaperClipIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Data Display/Description Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Twocolumn: Story = {
-  name: 'Two-column',
-  render: () => (
-
-
-
-    <div>
+const TwocolumnComponent = () => (
+<div>
       <div className="px-4 sm:px-0">
         <h3 className="text-base/7 font-semibold text-white">Applicant Information</h3>
         <p className="mt-1 max-w-2xl text-sm/6 text-gray-400">Personal details and application.</p>
@@ -83,6 +71,17 @@ export const Twocolumn: Story = {
         </dl>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Description Lists',
+  component: TwocolumnComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof TwocolumnComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Twocolumn: Story = {
+  name: 'Two-column',
 };

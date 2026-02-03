@@ -1,18 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithInlineLeadingDropdown: Story = {
-    name: 'Input with inline leading dropdown',
-  render: () => (
- 
-    <div>
+const InputWithInlineLeadingDropdownComponent = () => (
+<div>
       <label htmlFor="phone-number" className="block text-sm/6 font-medium text-white">
         Phone number
       </label>
@@ -45,5 +35,17 @@ export const InputWithInlineLeadingDropdown: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithInlineLeadingDropdownComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithInlineLeadingDropdownComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithInlineLeadingDropdown: Story = {
+  name: 'Input with inline leading dropdown',
+};

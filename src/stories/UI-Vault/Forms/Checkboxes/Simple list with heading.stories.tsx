@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   { id: 1, name: 'Annette Black', selected: true },
   { id: 2, name: 'Cody Fisher', selected: true },
@@ -7,20 +7,8 @@ const people = [
   { id: 5, name: 'Theresa Webb', selected: false },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Checkboxes',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleListWithHeading: Story = {
-    name: 'Simple list with heading',
-    render: () => (
-        
-
-    <fieldset>
+const SimpleListWithHeadingComponent = () => (
+<fieldset>
       <legend className="text-base font-semibold text-white">Members</legend>
       <div className="mt-4 divide-y divide-white/10 border-t border-b border-white/10">
         {people.map((person, personIdx) => (
@@ -65,5 +53,17 @@ export const SimpleListWithHeading: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Checkboxes',
+  component: SimpleListWithHeadingComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleListWithHeadingComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleListWithHeading: Story = {
+  name: 'Simple list with heading',
+};

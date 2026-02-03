@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BellIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Application Shells/Multi-Column Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Constrainedthreecolumn: Story = {
-  name: 'Constrained three column',
-  render: () => (
-   
-
-    <>
+const ConstrainedthreecolumnComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -65,6 +53,17 @@ export const Constrainedthreecolumn: Story = {
         </div>
       </div>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Application Shells/Multi-Column Layouts',
+  component: ConstrainedthreecolumnComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ConstrainedthreecolumnComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Constrainedthreecolumn: Story = {
+  name: 'Constrained three column',
+};

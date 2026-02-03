@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Badges',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Flatwithremovebutton: Story = {
-  name: 'Flat with remove button',
-  render: () => (
-   
-    <>
+const FlatwithremovebuttonComponent = () => (
+<>
       <span className="inline-flex items-center gap-x-0.5 rounded-md bg-gray-400/10 px-2 py-1 text-xs font-medium text-gray-400">
         Badge
         <button type="button" className="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-400/20">
@@ -94,5 +83,17 @@ export const Flatwithremovebutton: Story = {
         </button>
       </span>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Elements/Badges',
+  component: FlatwithremovebuttonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FlatwithremovebuttonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Flatwithremovebutton: Story = {
+  name: 'Flat with remove button',
+};

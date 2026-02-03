@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisHorizontalIcon } from '@heroicons/react/20/solid'
 
@@ -23,20 +23,8 @@ const clients = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Logoscardswithdescriptionlist: Story = {
-  name: 'Logos cards with description list',
-  render: () => (
-    
-
-    <ul role="list" className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-3 xl:gap-x-8">
+const LogoscardswithdescriptionlistComponent = () => (
+<ul role="list" className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-3 xl:gap-x-8">
       {clients.map((client) => (
         <li key={client.id} className="overflow-hidden rounded-xl outline -outline-offset-1 outline-white/10">
           <div className="flex items-center gap-x-4 border-b border-white/10 bg-gray-800/50 p-6">
@@ -107,6 +95,17 @@ export const Logoscardswithdescriptionlist: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: LogoscardswithdescriptionlistComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof LogoscardswithdescriptionlistComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Logoscardswithdescriptionlist: Story = {
+  name: 'Logos cards with description list',
 };

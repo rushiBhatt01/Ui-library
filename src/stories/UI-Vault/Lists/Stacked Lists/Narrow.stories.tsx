@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   {
     name: 'Leslie Alexander',
@@ -37,21 +37,9 @@ const people = [
       'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrow: Story = {
-  name: 'Narrow',
-  render: () => (
-    
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const NarrowComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {people.map((person) => (
         <li key={person.email} className="flex gap-x-4 py-5">
           <img
@@ -66,6 +54,17 @@ export const Narrow: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrow: Story = {
+  name: 'Narrow',
 };

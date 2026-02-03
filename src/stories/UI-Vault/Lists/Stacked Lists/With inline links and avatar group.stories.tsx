@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChatBubbleLeftIcon, CheckCircleIcon } from '@heroicons/react/24/outline'
 
 const discussions = [
@@ -172,20 +172,8 @@ const discussions = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withinlinelinksandavatargroup: Story = {
-  name: 'With inline links and avatar group',
-  render: () => (
-    
-
-    <ul role="list" className="divide-y divide-white/5">
+const WithinlinelinksandavatargroupComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {discussions.map((discussion) => (
         <li
           key={discussion.id}
@@ -239,6 +227,17 @@ export const Withinlinelinksandavatargroup: Story = {
         </li>
       ))}
     </ul>
-  
-  ),
+);
+
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: WithinlinelinksandavatargroupComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithinlinelinksandavatargroupComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withinlinelinksandavatargroup: Story = {
+  name: 'With inline links and avatar group',
 };

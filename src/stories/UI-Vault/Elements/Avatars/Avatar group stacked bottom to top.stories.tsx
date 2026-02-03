@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Avatars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Avatargroupstackedbottomtotop: Story = {
-  name: 'Avatar group stacked bottom to top',
-  render: () => (
-  
-    <>
+const AvatargroupstackedbottomtotopComponent = () => (
+<>
       <div className="flex -space-x-1 overflow-hidden">
         <img
           alt=""
@@ -82,6 +71,17 @@ export const Avatargroupstackedbottomtotop: Story = {
         />
       </div>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Avatars',
+  component: AvatargroupstackedbottomtotopComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof AvatargroupstackedbottomtotopComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Avatargroupstackedbottomtotop: Story = {
+  name: 'Avatar group stacked bottom to top',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   AcademicCapIcon,
   BanknotesIcon,
@@ -57,20 +57,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Actionswithsharedborders: Story = {
-  name: 'Actions with shared borders',
-  render: () => (
-
-    <div className="divide-y divide-white/10 overflow-hidden rounded-lg bg-gray-900 outline -outline-offset-1 outline-white/20 sm:grid sm:grid-cols-2 sm:divide-y-0">
+const ActionswithsharedbordersComponent = () => (
+<div className="divide-y divide-white/10 overflow-hidden rounded-lg bg-gray-900 outline -outline-offset-1 outline-white/20 sm:grid sm:grid-cols-2 sm:divide-y-0">
       {actions.map((action, actionIdx) => (
         <div
           key={action.title}
@@ -111,6 +99,17 @@ export const Actionswithsharedborders: Story = {
         </div>
       ))}
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: ActionswithsharedbordersComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ActionswithsharedbordersComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Actionswithsharedborders: Story = {
+  name: 'Actions with shared borders',
 };

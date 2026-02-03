@@ -1,21 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react';
- import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-    title: 'Navigation/Navbars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleDark: Story = {
-    name: 'Simple dark',
-    render: () => (
-       
-
-    <Disclosure
+const SimpleDarkComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  userName = 'Tom Cook',
+  userEmail = 'tom@example.com',
+  userImageUrl = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  onNavigate = () => {},
+  onNotifications = () => {},
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  userName?: string;
+  userEmail?: string;
+  userImageUrl?: string;
+  onNavigate?: () => void;
+  onNotifications?: () => void;
+}) => (
+<Disclosure
       as="nav"
       className="relative bg-gray-800/50 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10"
     >
@@ -24,31 +29,34 @@ export const SimpleDark: Story = {
           <div className="flex items-center">
             <div className="shrink-0">
               <img
-                alt="Your Company"
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                alt={companyName}
+                src={companyLogoUrl}
                 className="h-8 w-auto"
               />
             </div>
             <div className="hidden sm:ml-6 sm:block">
               <div className="flex space-x-4">
                 {/* Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" */}
-                <a href="#" className="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">
+                <a href="#" onClick={(e) => { e.preventDefault(); onNavigate(); }} className="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">
                   Dashboard
                 </a>
                 <a
                   href="#"
+                  onClick={(e) => { e.preventDefault(); onNavigate(); }}
                   className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white"
                 >
                   Team
                 </a>
                 <a
                   href="#"
+                  onClick={(e) => { e.preventDefault(); onNavigate(); }}
                   className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white"
                 >
                   Projects
                 </a>
                 <a
                   href="#"
+                  onClick={(e) => { e.preventDefault(); onNavigate(); }}
                   className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white"
                 >
                   Calendar
@@ -60,6 +68,7 @@ export const SimpleDark: Story = {
             <div className="flex items-center">
               <button
                 type="button"
+                onClick={onNotifications}
                 className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
               >
                 <span className="absolute -inset-1.5" />
@@ -74,7 +83,7 @@ export const SimpleDark: Story = {
                   <span className="sr-only">Open user menu</span>
                   <img
                     alt=""
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                    src={userImageUrl}
                     className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                   />
                 </MenuButton>
@@ -86,6 +95,7 @@ export const SimpleDark: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Your profile
@@ -94,6 +104,7 @@ export const SimpleDark: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Settings
@@ -102,6 +113,7 @@ export const SimpleDark: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Sign out
@@ -129,6 +141,7 @@ export const SimpleDark: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block rounded-md bg-gray-950/50 px-3 py-2 text-base font-medium text-white"
           >
             Dashboard
@@ -136,6 +149,7 @@ export const SimpleDark: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white"
           >
             Team
@@ -143,6 +157,7 @@ export const SimpleDark: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white"
           >
             Projects
@@ -150,6 +165,7 @@ export const SimpleDark: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white"
           >
             Calendar
@@ -160,16 +176,17 @@ export const SimpleDark: Story = {
             <div className="shrink-0">
               <img
                 alt=""
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                src={userImageUrl}
                 className="size-10 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
               />
             </div>
             <div className="ml-3">
-              <div className="text-base font-medium text-white">Tom Cook</div>
-              <div className="text-sm font-medium text-gray-400">tom@example.com</div>
+              <div className="text-base font-medium text-white">{userName}</div>
+              <div className="text-sm font-medium text-gray-400">{userEmail}</div>
             </div>
             <button
               type="button"
+              onClick={onNotifications}
               className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
             >
               <span className="absolute -inset-1.5" />
@@ -181,6 +198,7 @@ export const SimpleDark: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Your profile
@@ -188,6 +206,7 @@ export const SimpleDark: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Settings
@@ -195,6 +214,7 @@ export const SimpleDark: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block rounded-md px-3 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Sign out
@@ -203,5 +223,26 @@ export const SimpleDark: Story = {
         </div>
       </DisclosurePanel>
     </Disclosure>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Navbars',
+  component: SimpleDarkComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    userName: 'Tom Cook',
+    userEmail: 'tom@example.com',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    onNavigate: fn(),
+    onNotifications: fn(),
+  },
+} satisfies Meta<typeof SimpleDarkComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleDark: Story = {
+  name: 'Simple dark',
+};

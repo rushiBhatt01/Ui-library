@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { PlusSmallIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withfiltersandaction: Story = {
-  name: 'With filters and action',
-  render: () => (
-  
-
-
-    <div>
+const WithfiltersandactionComponent = () => (
+<div>
       <div className="flex flex-wrap items-center gap-6 px-4 sm:flex-nowrap sm:px-6 lg:px-8">
         <h1 className="text-base/7 font-semibold text-white">Cashflow</h1>
         <div className="order-last flex w-full gap-x-8 text-sm/6 font-semibold sm:order-0 sm:w-auto sm:border-l sm:border-white/15 sm:pl-6 sm:text-sm/7">
@@ -37,5 +25,17 @@ export const Withfiltersandaction: Story = {
         </a>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithfiltersandactionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithfiltersandactionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withfiltersandaction: Story = {
+  name: 'With filters and action',
+};

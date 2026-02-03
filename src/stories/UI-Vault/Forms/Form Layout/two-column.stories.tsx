@@ -1,17 +1,9 @@
 import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-import type { Meta, StoryObj } from '@storybook/react';
-const meta: Meta = {
-  title: 'Forms/Form Layout',
-};
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-export default meta;
-type Story = StoryObj;
-
-export const TwoColumn: Story = {
-  render: () => (
-    
-    <form>
+const TwoColumnComponent = () => (
+<form>
       <div className="space-y-12">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-white/10 pb-12 md:grid-cols-3">
           <div>
@@ -426,6 +418,17 @@ export const TwoColumn: Story = {
         </button>
       </div>
     </form>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Form Layout',
+  component: TwoColumnComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof TwoColumnComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TwoColumn: Story = {
+  name: 'TwoColumn',
+};

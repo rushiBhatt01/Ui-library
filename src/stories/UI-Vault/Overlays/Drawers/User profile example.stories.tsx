@@ -1,21 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Dialog, DialogPanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface UserProfileExampleDrawerProps {
+  title?: string;
+  onClose?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Userprofileexample: Story = {
-  name: 'User profile example',
-  render: () => {
+const UserprofileexampleComponent = ({
+  title = 'Profile',
+  onClose,
+}: UserProfileExampleDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -40,12 +39,12 @@ export const Userprofileexample: Story = {
                     <div className="px-4 py-6 sm:px-6">
                       <div className="flex items-start justify-between">
                         <h2 id="slide-over-heading" className="text-base font-semibold text-white">
-                          Profile
+                          {title}
                         </h2>
                         <div className="ml-3 flex h-7 items-center">
                           <button
                             type="button"
-                            onClick={() => setOpen(false)}
+                            onClick={() => { setOpen(false); onClose?.(); }}
                             className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                           >
                             <span className="absolute -inset-2.5" />
@@ -165,4 +164,20 @@ export const Userprofileexample: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: UserprofileexampleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Profile',
+    onClose: fn(),
+  },
+} satisfies Meta<typeof UserprofileexampleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Userprofileexample: Story = {
+  name: 'User profile example',
+};

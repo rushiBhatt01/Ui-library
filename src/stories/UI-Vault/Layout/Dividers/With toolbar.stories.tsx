@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { ChatBubbleBottomCenterTextIcon, PaperClipIcon, PencilIcon, TrashIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Layout/Dividers',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withtoolbar: Story = {
-  name: 'With toolbar',
-  render: () => (
-  
-
-
-    <div className="flex items-center">
+const WithtoolbarComponent = () => (
+<div className="flex items-center">
       <div aria-hidden="true" className="w-full border-t border-white/15" />
       <div className="relative flex justify-center">
         <span className="isolate inline-flex -space-x-px rounded-md">
@@ -50,6 +38,17 @@ export const Withtoolbar: Story = {
       </div>
       <div aria-hidden="true" className="w-full border-t border-white/15" />
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Layout/Dividers',
+  component: WithtoolbarComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithtoolbarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withtoolbar: Story = {
+  name: 'With toolbar',
+};

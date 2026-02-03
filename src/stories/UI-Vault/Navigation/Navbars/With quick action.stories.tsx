@@ -1,22 +1,31 @@
-import type { Meta, StoryObj } from '@storybook/react';
- import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { PlusIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Navigation/Navbars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithQuickAction: Story = {
-    name: 'With quick action',
-    render: () => (
-       
-
-    <Disclosure
+const WithQuickActionComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  userName = 'Tom Cook',
+  userEmail = 'tom@example.com',
+  userImageUrl = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  quickActionLabel = 'New Job',
+  onNavigate = () => {},
+  onNotifications = () => {},
+  onQuickAction = () => {},
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  userName?: string;
+  userEmail?: string;
+  userImageUrl?: string;
+  quickActionLabel?: string;
+  onNavigate?: () => void;
+  onNotifications?: () => void;
+  onQuickAction?: () => void;
+}) => (
+<Disclosure
       as="nav"
       className="relative bg-gray-800/50 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10"
     >
@@ -34,8 +43,8 @@ export const WithQuickAction: Story = {
             </div>
             <div className="flex shrink-0 items-center">
               <img
-                alt="Your Company"
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                alt={companyName}
+                src={companyLogoUrl}
                 className="h-8 w-auto"
               />
             </div>
@@ -43,24 +52,28 @@ export const WithQuickAction: Story = {
               {/* Current: "border-indigo-500 text-white", Default: "border-transparent text-gray-300 hover:border-white/20 hover:text-white" */}
               <a
                 href="#"
+                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                 className="inline-flex items-center border-b-2 border-indigo-500 px-1 pt-1 text-sm font-medium text-white"
               >
                 Dashboard
               </a>
               <a
                 href="#"
+                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                 className="inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium text-gray-300 hover:border-white/20 hover:text-white"
               >
                 Team
               </a>
               <a
                 href="#"
+                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                 className="inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium text-gray-300 hover:border-white/20 hover:text-white"
               >
                 Projects
               </a>
               <a
                 href="#"
+                onClick={(e) => { e.preventDefault(); onNavigate(); }}
                 className="inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium text-gray-300 hover:border-white/20 hover:text-white"
               >
                 Calendar
@@ -71,15 +84,17 @@ export const WithQuickAction: Story = {
             <div className="shrink-0">
               <button
                 type="button"
+                onClick={onQuickAction}
                 className="relative inline-flex items-center gap-x-1.5 rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
                 <PlusIcon aria-hidden="true" className="-ml-0.5 size-5" />
-                New Job
+                {quickActionLabel}
               </button>
             </div>
             <div className="hidden md:ml-4 md:flex md:shrink-0 md:items-center">
               <button
                 type="button"
+                onClick={onNotifications}
                 className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
               >
                 <span className="absolute -inset-1.5" />
@@ -94,7 +109,7 @@ export const WithQuickAction: Story = {
                   <span className="sr-only">Open user menu</span>
                   <img
                     alt=""
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                    src={userImageUrl}
                     className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                   />
                 </MenuButton>
@@ -106,6 +121,7 @@ export const WithQuickAction: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Your profile
@@ -114,6 +130,7 @@ export const WithQuickAction: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Settings
@@ -122,6 +139,7 @@ export const WithQuickAction: Story = {
                   <MenuItem>
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate(); }}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Sign out
@@ -140,6 +158,7 @@ export const WithQuickAction: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block border-l-4 border-indigo-500 bg-indigo-600/10 py-2 pr-4 pl-3 text-base font-medium text-indigo-400 sm:pr-6 sm:pl-5"
           >
             Dashboard
@@ -147,6 +166,7 @@ export const WithQuickAction: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium text-gray-300 hover:border-white/20 hover:bg-white/5 hover:text-white sm:pr-6 sm:pl-5"
           >
             Team
@@ -154,6 +174,7 @@ export const WithQuickAction: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium text-gray-300 hover:border-white/20 hover:bg-white/5 hover:text-white sm:pr-6 sm:pl-5"
           >
             Projects
@@ -161,6 +182,7 @@ export const WithQuickAction: Story = {
           <DisclosureButton
             as="a"
             href="#"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
             className="block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium text-gray-300 hover:border-white/20 hover:bg-white/5 hover:text-white sm:pr-6 sm:pl-5"
           >
             Calendar
@@ -171,16 +193,17 @@ export const WithQuickAction: Story = {
             <div className="shrink-0">
               <img
                 alt=""
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                src={userImageUrl}
                 className="size-10 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
               />
             </div>
             <div className="ml-3">
-              <div className="text-base font-medium text-white">Tom Cook</div>
-              <div className="text-sm font-medium text-gray-400">tom@example.com</div>
+              <div className="text-base font-medium text-white">{userName}</div>
+              <div className="text-sm font-medium text-gray-400">{userEmail}</div>
             </div>
             <button
               type="button"
+              onClick={onNotifications}
               className="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
             >
               <span className="absolute -inset-1.5" />
@@ -192,6 +215,7 @@ export const WithQuickAction: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block px-4 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Your profile
@@ -199,6 +223,7 @@ export const WithQuickAction: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block px-4 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Settings
@@ -206,6 +231,7 @@ export const WithQuickAction: Story = {
             <DisclosureButton
               as="a"
               href="#"
+              onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
               className="block px-4 py-2 text-base font-medium text-gray-400 hover:bg-white/5 hover:text-white"
             >
               Sign out
@@ -214,6 +240,28 @@ export const WithQuickAction: Story = {
         </div>
       </DisclosurePanel>
     </Disclosure>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Navbars',
+  component: WithQuickActionComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    userName: 'Tom Cook',
+    userEmail: 'tom@example.com',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    quickActionLabel: 'New Job',
+    onNavigate: fn(),
+    onNotifications: fn(),
+    onQuickAction: fn(),
+  },
+} satisfies Meta<typeof WithQuickActionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithQuickAction: Story = {
+  name: 'With quick action',
+};

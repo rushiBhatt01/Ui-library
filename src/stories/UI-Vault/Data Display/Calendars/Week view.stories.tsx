@@ -1,21 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, EllipsisHorizontalIcon } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Weekview: Story = {
-  name: 'Week view',
-  render: () => (
-    
-
-
-    <div className="flex h-full flex-col">
+const WeekviewComponent = () => (
+<div className="flex h-full flex-col">
       <header className="flex flex-none items-center justify-between border-b border-white/15 bg-gray-800/50 px-6 py-4">
         <h1 className="text-base font-semibold text-white">
           <time dateTime="2022-01">January 2022</time>
@@ -465,6 +453,17 @@ export const Weekview: Story = {
         </div>
       </div>
     </div>
-  ),
-};
+);
 
+const meta = {
+  title: 'Data Display/Calendars',
+  component: WeekviewComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WeekviewComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Weekview: Story = {
+  name: 'Week view',
+};

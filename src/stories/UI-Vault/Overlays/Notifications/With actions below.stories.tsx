@@ -1,21 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 import { InboxIcon } from '@heroicons/react/24/outline'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface WithActionsBelowNotificationProps {
+  title?: string;
+  message?: string;
+  onDismiss?: () => void;
+  onUndo?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withactionsbelow: Story = {
-  name: 'With actions below',
-  render: () => {
+const WithactionsbelowComponent = ({
+  title = 'Discussion moved',
+  message = 'Lorem ipsum dolor sit amet consectetur adipisicing elit oluptatum tenetur.',
+  onDismiss,
+  onUndo,
+}: WithActionsBelowNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (
@@ -35,19 +38,26 @@ export const Withactionsbelow: Story = {
                       <InboxIcon aria-hidden="true" className="size-6 text-gray-400" />
                     </div>
                     <div className="ml-3 w-0 flex-1 pt-0.5">
-                      <p className="text-sm font-medium text-white">Discussion moved</p>
+                      <p className="text-sm font-medium text-white">{title}</p>
                       <p className="mt-1 text-sm text-gray-400">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit oluptatum tenetur.
+                        {message}
                       </p>
                       <div className="mt-3 flex space-x-7">
                         <button
                           type="button"
+                          onClick={() => {
+                            onUndo?.()
+                          }}
                           className="rounded-md text-sm font-medium text-indigo-400 hover:text-indigo-300 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-400"
                         >
                           Undo
                         </button>
                         <button
                           type="button"
+                          onClick={() => {
+                            setShow(false)
+                            onDismiss?.()
+                          }}
                           className="rounded-md text-sm font-medium text-gray-300 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-400"
                         >
                           Dismiss
@@ -59,6 +69,7 @@ export const Withactionsbelow: Story = {
                         type="button"
                         onClick={() => {
                           setShow(false)
+                          onDismiss?.()
                         }}
                         className="inline-flex rounded-md text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                       >
@@ -75,4 +86,22 @@ export const Withactionsbelow: Story = {
       </>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: WithactionsbelowComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Discussion moved',
+    message: 'Lorem ipsum dolor sit amet consectetur adipisicing elit oluptatum tenetur.',
+    onDismiss: fn(),
+    onUndo: fn(),
+  },
+} satisfies Meta<typeof WithactionsbelowComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withactionsbelow: Story = {
+  name: 'With actions below',
+};

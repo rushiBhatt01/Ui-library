@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/24/outline'
@@ -89,19 +89,9 @@ const days = [
   { date: '2022-02-05' },
   { date: '2022-02-06' },
 ]
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Borderlessstacked: Story = {
-  name: 'Borderless stacked',
-  render: () => (
-
-    <div>
+const BorderlessstackedComponent = () => (
+<div>
       <div className="flex items-center">
         <h2 className="flex-auto text-sm font-semibold text-white">January 2022</h2>
         <button
@@ -201,6 +191,17 @@ export const Borderlessstacked: Story = {
         </ol>
       </section>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Calendars',
+  component: BorderlessstackedComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BorderlessstackedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Borderlessstacked: Story = {
+  name: 'Borderless stacked',
 };

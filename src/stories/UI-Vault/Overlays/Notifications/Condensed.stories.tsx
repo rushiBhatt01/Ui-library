@@ -1,20 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface CondensedNotificationProps {
+  title?: string;
+  onDismiss?: () => void;
+  onUndo?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Condensed: Story = {
-  name: 'Condensed',
-  render: () => {
+const CondensedComponent = ({
+  title = 'Discussion archived',
+  onDismiss,
+  onUndo,
+}: CondensedNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (
@@ -31,9 +32,12 @@ export const Condensed: Story = {
                 <div className="p-4">
                   <div className="flex items-center">
                     <div className="flex w-0 flex-1 justify-between">
-                      <p className="w-0 flex-1 text-sm font-medium text-white">Discussion archived</p>
+                      <p className="w-0 flex-1 text-sm font-medium text-white">{title}</p>
                       <button
                         type="button"
+                        onClick={() => {
+                          onUndo?.()
+                        }}
                         className="ml-3 shrink-0 rounded-md bg-gray-800 text-sm font-medium text-indigo-400 hover:text-indigo-300 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-400"
                       >
                         Undo
@@ -44,6 +48,7 @@ export const Condensed: Story = {
                         type="button"
                         onClick={() => {
                           setShow(false)
+                          onDismiss?.()
                         }}
                         className="inline-flex rounded-md text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                       >
@@ -60,4 +65,21 @@ export const Condensed: Story = {
       </>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: CondensedComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Discussion archived',
+    onDismiss: fn(),
+    onUndo: fn(),
+  },
+} satisfies Meta<typeof CondensedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Condensed: Story = {
+  name: 'Condensed',
+};

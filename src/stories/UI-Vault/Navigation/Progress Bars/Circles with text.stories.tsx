@@ -1,7 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { CheckIcon } from '@heroicons/react/20/solid'
 
-const steps = [
+const defaultSteps = [
   { name: 'Create account', description: 'Vitae sed mi luctus laoreet.', href: '#', status: 'complete' },
   {
     name: 'Profile information',
@@ -18,20 +19,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+interface CircleswithtextProps {
+  steps: { name: string; description: string; href: string; status: string }[];
+  onStepClick: (step: { name: string; description: string; href: string; status: string }, index: number) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Circleswithtext: Story = {
-  name: 'Circles with text',
-  render: () => (
-
-
-    <nav aria-label="Progress">
+const CircleswithtextComponent = ({ steps = defaultSteps, onStepClick }: CircleswithtextProps) => (
+<nav aria-label="Progress">
       <ol role="list" className="overflow-hidden">
         {steps.map((step, stepIdx) => (
           <li key={step.name} className={classNames(stepIdx !== steps.length - 1 ? 'pb-10' : '', 'relative')}>
@@ -40,7 +34,7 @@ export const Circleswithtext: Story = {
                 {stepIdx !== steps.length - 1 ? (
                   <div aria-hidden="true" className="absolute top-4 left-4 mt-0.5 -ml-px h-full w-0.5 bg-indigo-500" />
                 ) : null}
-                <a href={step.href} className="group relative flex items-start">
+                <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group relative flex items-start">
                   <span className="flex h-9 items-center">
                     <span className="relative z-10 flex size-8 items-center justify-center rounded-full bg-indigo-500 group-hover:bg-indigo-600">
                       <CheckIcon aria-hidden="true" className="size-5 text-white" />
@@ -57,7 +51,7 @@ export const Circleswithtext: Story = {
                 {stepIdx !== steps.length - 1 ? (
                   <div aria-hidden="true" className="absolute top-4 left-4 mt-0.5 -ml-px h-full w-0.5 bg-gray-700" />
                 ) : null}
-                <a href={step.href} aria-current="step" className="group relative flex items-start">
+                <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} aria-current="step" className="group relative flex items-start">
                   <span aria-hidden="true" className="flex h-9 items-center">
                     <span className="relative z-10 flex size-8 items-center justify-center rounded-full border-2 border-indigo-500 bg-gray-900">
                       <span className="size-2.5 rounded-full bg-indigo-500" />
@@ -74,7 +68,7 @@ export const Circleswithtext: Story = {
                 {stepIdx !== steps.length - 1 ? (
                   <div aria-hidden="true" className="absolute top-4 left-4 mt-0.5 -ml-px h-full w-0.5 bg-white/15" />
                 ) : null}
-                <a href={step.href} className="group relative flex items-start">
+                <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, stepIdx); }} className="group relative flex items-start">
                   <span aria-hidden="true" className="flex h-9 items-center">
                     <span className="relative z-10 flex size-8 items-center justify-center rounded-full border-2 border-white/15 bg-gray-900 group-hover:border-white/25">
                       <span className="size-2.5 rounded-full bg-transparent group-hover:bg-white/15" />
@@ -91,6 +85,21 @@ export const Circleswithtext: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: CircleswithtextComponent,
+  tags: ['autodocs'],
+  args: {
+    steps: defaultSteps,
+    onStepClick: fn(),
+  },
+} satisfies Meta<typeof CircleswithtextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Circleswithtext: Story = {
+  name: 'Circles with text',
+};

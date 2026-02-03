@@ -1,6 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const tabs = [
+
+interface Tab {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'My Account', href: '#', current: false },
   { name: 'Company', href: '#', current: false },
   { name: 'Team Members', href: '#', current: true },
@@ -11,22 +19,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
+export interface TabsWithUnderlineProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const TabsWithUnderline: Story = {
-  name: 'Tabs with underline',
-  render: () => (
-
-
-
-    <div>
+const TabsWithUnderlineComponent = ({ tabs = defaultTabs, onTabChange }: TabsWithUnderlineProps) => (
+<div>
       <div className="grid grid-cols-1 sm:hidden">
         {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
         <select
@@ -51,6 +50,7 @@ export const TabsWithUnderline: Story = {
                 key={tab.name}
                 href={tab.href}
                 aria-current={tab.current ? 'page' : undefined}
+                onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}
                 className={classNames(
                   tab.current
                     ? 'border-indigo-400 text-indigo-400'
@@ -65,6 +65,21 @@ export const TabsWithUnderline: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Tabs',
+  component: TabsWithUnderlineComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof TabsWithUnderlineComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TabsWithUnderline: Story = {
+  name: 'Tabs with underline',
+};

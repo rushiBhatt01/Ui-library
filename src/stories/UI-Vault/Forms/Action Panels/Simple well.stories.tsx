@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Action Panels',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleWell: Story = {
-    name: 'Simple well',
-    render: () => (
-        
-    <div className="bg-gray-800/50 sm:rounded-lg">
+const SimpleWellComponent = () => (
+<div className="bg-gray-800/50 sm:rounded-lg">
       <div className="px-4 py-5 sm:p-6">
         <h3 className="text-base font-semibold text-white">Need more bandwidth?</h3>
         <div className="mt-2 max-w-xl text-sm text-gray-400">
@@ -28,6 +17,17 @@ export const SimpleWell: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Action Panels',
+  component: SimpleWellComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleWellComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleWell: Story = {
+  name: 'Simple well',
+};

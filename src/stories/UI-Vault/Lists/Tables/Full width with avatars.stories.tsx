@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const activityItems = [
   {
     user: {
@@ -106,20 +106,8 @@ const activityItems = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidthwithavatars: Story = {
-  name: 'Full width with avatars',
-  render: () => (
-    
-
-    <div className="bg-gray-900 py-10">
+const FullwidthwithavatarsComponent = () => (
+<div className="bg-gray-900 py-10">
       <h2 className="px-4 text-base/7 font-semibold text-white sm:px-6 lg:px-8">Latest activity</h2>
       <table className="mt-6 w-full text-left whitespace-nowrap">
         <colgroup>
@@ -196,6 +184,17 @@ export const Fullwidthwithavatars: Story = {
         </tbody>
       </table>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Tables',
+  component: FullwidthwithavatarsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FullwidthwithavatarsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidthwithavatars: Story = {
+  name: 'Full width with avatars',
 };

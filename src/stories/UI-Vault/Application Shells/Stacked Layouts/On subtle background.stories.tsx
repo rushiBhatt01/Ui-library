@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
   import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
@@ -24,20 +24,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Stacked Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Onsubtlebackground: Story = {
-  name: 'On subtle background',
-  render: () => (
- 
-
-    <>
+const OnsubtlebackgroundComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -196,5 +184,17 @@ export const Onsubtlebackground: Story = {
         </div>
       </div>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Application Shells/Stacked Layouts',
+  component: OnsubtlebackgroundComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof OnsubtlebackgroundComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Onsubtlebackground: Story = {
+  name: 'On subtle background',
+};

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Avatars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Roundedavatarswithtopnotification: Story = {
-  name: 'Rounded avatars with top notification',
-  render: () => (
-   
-    <>
+const RoundedavatarswithtopnotificationComponent = () => (
+<>
       <span className="relative inline-block">
         <img
           alt=""
@@ -67,6 +56,17 @@ export const Roundedavatarswithtopnotification: Story = {
         <span className="absolute top-0 right-0 block size-4 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-green-500 ring-2 ring-gray-900" />
       </span>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Avatars',
+  component: RoundedavatarswithtopnotificationComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof RoundedavatarswithtopnotificationComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Roundedavatarswithtopnotification: Story = {
+  name: 'Rounded avatars with top notification',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import {
@@ -203,15 +203,19 @@ function WithCommentsComponent() {
   )
 }
 
-const meta: Meta = {
+const WithcommentsComponent = () => (
+<WithCommentsComponent />
+);
+
+const meta = {
   title: 'Lists/Feeds',
-};
+  component: WithcommentsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithcommentsComponent>;
 
 export default meta;
-
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const Withcomments: Story = {
   name: 'With comments',
-  render: () => <WithCommentsComponent />,
 };

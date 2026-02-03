@@ -1,18 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid';
 import { ChevronDownIcon } from '@heroicons/react/16/solid';
 
-const meta: Meta = {
-  title: 'Forms/Stacked',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Stacked: Story = {
-  render: () => (
-     <form>
+const StackedComponent = () => (
+<form>
       <div className="space-y-12">
         <div className="border-b border-white/10 pb-12">
           <h2 className="text-base/7 font-semibold text-white">Profile</h2>
@@ -421,5 +412,17 @@ export const Stacked: Story = {
         </button>
       </div>
     </form>
-  ),
+);
+
+const meta = {
+  title: 'Forms/Stacked',
+  component: StackedComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof StackedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Stacked: Story = {
+  name: 'Stacked',
 };

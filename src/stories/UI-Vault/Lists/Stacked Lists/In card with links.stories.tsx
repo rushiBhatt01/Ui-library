@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 
 const people = [
@@ -62,20 +62,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Incardwithlinks: Story = {
-  name: 'In card with links',
-  render: () => (
-    
-
-    <ul
+const IncardwithlinksComponent = () => (
+<ul
       role="list"
       className="divide-y divide-white/5 overflow-hidden bg-gray-800/50 outline-1 outline-white/10 sm:rounded-xl sm:-outline-offset-1"
     >
@@ -122,6 +110,17 @@ export const Incardwithlinks: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: IncardwithlinksComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof IncardwithlinksComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Incardwithlinks: Story = {
+  name: 'In card with links',
 };

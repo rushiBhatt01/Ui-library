@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/react/20/solid'
 
 const stats = [
@@ -10,21 +10,9 @@ const stats = [
 function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
-const meta: Meta = {
-  title: 'Data Display/Stats',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withsharedborders: Story = {
-  name: 'With shared borders',
-  render: () => (
-   
-
-
-    <div>
+const WithsharedbordersComponent = () => (
+<div>
       <h3 className="text-base font-semibold text-white">Last 30 days</h3>
       <dl className="mt-5 grid grid-cols-1 divide-white/10 overflow-hidden rounded-lg bg-gray-800/75 inset-ring inset-ring-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
         {stats.map((item) => (
@@ -56,6 +44,17 @@ export const Withsharedborders: Story = {
         ))}
       </dl>
     </div>
-  
-  ),
+);
+
+const meta = {
+  title: 'Data Display/Stats',
+  component: WithsharedbordersComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithsharedbordersComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withsharedborders: Story = {
+  name: 'With shared borders',
 };

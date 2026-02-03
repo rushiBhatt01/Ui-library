@@ -1,36 +1,37 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 
-const items = [
-  { id: 1, title: 'Back End Developer', department: 'Engineering', type: 'Full-time', location: 'Remote' },
-  { id: 2, title: 'Front End Developer', department: 'Engineering', type: 'Full-time', location: 'Remote' },
-  { id: 3, title: 'User Interface Designer', department: 'Design', type: 'Full-time', location: 'Remote' },
-]
+export interface CardFooterWithPageButtonsProps {
+  totalResults?: number;
+  currentPage?: number;
+  onPageChange?: (page: number) => void;
+}
 
-const meta: Meta = {
-    title: 'Navigation/Pagination',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const CardFooterWithPageButtons: Story = {
-    name: 'Card footer with page buttons',
-    render: () => (
-    
-
-    <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6">
+const CardFooterWithPageButtonsComponent = ({
+  totalResults = 97,
+  currentPage = 1,
+  onPageChange,
+}: CardFooterWithPageButtonsProps) => (
+<div className="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6">
       <div className="flex flex-1 justify-between sm:hidden">
         <a
           href="#"
           className="relative inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10"
+          onClick={(e) => {
+            e.preventDefault();
+            onPageChange?.(currentPage - 1);
+          }}
         >
           Previous
         </a>
         <a
           href="#"
           className="relative ml-3 inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10"
+          onClick={(e) => {
+            e.preventDefault();
+            onPageChange?.(currentPage + 1);
+          }}
         >
           Next
         </a>
@@ -39,7 +40,7 @@ export const CardFooterWithPageButtons: Story = {
         <div>
           <p className="text-sm text-gray-300">
             Showing <span className="font-medium">1</span> to <span className="font-medium">10</span> of{' '}
-            <span className="font-medium">97</span> results
+            <span className="font-medium">{totalResults}</span> results
           </p>
         </div>
         <div>
@@ -47,6 +48,10 @@ export const CardFooterWithPageButtons: Story = {
             <a
               href="#"
               className="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(currentPage - 1);
+              }}
             >
               <span className="sr-only">Previous</span>
               <ChevronLeftIcon aria-hidden="true" className="size-5" />
@@ -62,12 +67,20 @@ export const CardFooterWithPageButtons: Story = {
             <a
               href="#"
               className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(2);
+              }}
             >
               2
             </a>
             <a
               href="#"
               className="relative hidden items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0 md:inline-flex"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(3);
+              }}
             >
               3
             </a>
@@ -77,24 +90,40 @@ export const CardFooterWithPageButtons: Story = {
             <a
               href="#"
               className="relative hidden items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0 md:inline-flex"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(8);
+              }}
             >
               8
             </a>
             <a
               href="#"
               className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(9);
+              }}
             >
               9
             </a>
             <a
               href="#"
               className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(10);
+              }}
             >
               10
             </a>
             <a
               href="#"
               className="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0"
+              onClick={(e) => {
+                e.preventDefault();
+                onPageChange?.(currentPage + 1);
+              }}
             >
               <span className="sr-only">Next</span>
               <ChevronRightIcon aria-hidden="true" className="size-5" />
@@ -103,5 +132,22 @@ export const CardFooterWithPageButtons: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Pagination',
+  component: CardFooterWithPageButtonsComponent,
+  tags: ['autodocs'],
+  args: {
+    totalResults: 97,
+    currentPage: 1,
+    onPageChange: fn(),
+  },
+} satisfies Meta<typeof CardFooterWithPageButtonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const CardFooterWithPageButtons: Story = {
+  name: 'Card footer with page buttons',
+};

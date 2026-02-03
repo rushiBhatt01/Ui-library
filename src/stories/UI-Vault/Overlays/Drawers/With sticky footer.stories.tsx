@@ -1,19 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface WithStickyFooterDrawerProps {
+  title?: string;
+  onClose?: () => void;
+  onSave?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withstickyfooter: Story = {
-  name: 'With sticky footer',
-  render: () => {
+const WithstickyfooterComponent = ({
+  title = 'Panel title',
+  onClose,
+  onSave,
+}: WithStickyFooterDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -38,11 +39,11 @@ export const Withstickyfooter: Story = {
                     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-6">
                       <div className="px-4 sm:px-6">
                         <div className="flex items-start justify-between">
-                          <DialogTitle className="text-base font-semibold text-white">Panel title</DialogTitle>
+                          <DialogTitle className="text-base font-semibold text-white">{title}</DialogTitle>
                           <div className="ml-3 flex h-7 items-center">
                             <button
                               type="button"
-                              onClick={() => setOpen(false)}
+                              onClick={() => { setOpen(false); onClose?.(); }}
                               className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                             >
                               <span className="absolute -inset-2.5" />
@@ -57,13 +58,14 @@ export const Withstickyfooter: Story = {
                     <div className="flex shrink-0 justify-end px-4 py-4">
                       <button
                         type="button"
-                        onClick={() => setOpen(false)}
+                        onClick={() => { setOpen(false); onClose?.(); }}
                         className="rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-white/20"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
+                        onClick={() => { onSave?.(); }}
                         className="ml-4 inline-flex justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       >
                         Save
@@ -78,4 +80,21 @@ export const Withstickyfooter: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: WithstickyfooterComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Panel title',
+    onClose: fn(),
+    onSave: fn(),
+  },
+} satisfies Meta<typeof WithstickyfooterComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withstickyfooter: Story = {
+  name: 'With sticky footer',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
 const projects = [
@@ -12,20 +12,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Lists/Grid Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simplecards: Story = {
-  name: 'Simple cards',
-  render: () => (
-
-
-    <div>
+const SimplecardsComponent = () => (
+<div>
       <h2 className="text-sm font-medium text-gray-400">Pinned Projects</h2>
       <ul role="list" className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         {projects.map((project) => (
@@ -59,6 +47,17 @@ export const Simplecards: Story = {
         ))}
       </ul>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Grid Lists',
+  component: SimplecardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimplecardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simplecards: Story = {
+  name: 'Simple cards',
 };

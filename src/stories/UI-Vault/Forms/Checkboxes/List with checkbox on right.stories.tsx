@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Checkboxes',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const ListWithCheckboxOnRight: Story = {
-    name: 'List with checkbox on right',
-    render: () => (
-        
-    <fieldset className="border-t border-b border-white/10">
+const ListWithCheckboxOnRightComponent = () => (
+<fieldset className="border-t border-b border-white/10">
       <legend className="sr-only">Notifications</legend>
       <div className="divide-y divide-white/10">
         <div className="relative flex gap-3 pt-3.5 pb-4">
@@ -141,6 +130,17 @@ export const ListWithCheckboxOnRight: Story = {
         </div>
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Checkboxes',
+  component: ListWithCheckboxOnRightComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ListWithCheckboxOnRightComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ListWithCheckboxOnRight: Story = {
+  name: 'List with checkbox on right',
+};

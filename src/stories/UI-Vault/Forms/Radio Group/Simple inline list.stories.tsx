@@ -1,22 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const notificationMethods = [
   { id: 'email', title: 'Email' },
   { id: 'sms', title: 'Phone (SMS)' },
   { id: 'push', title: 'Push notification' },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleInlineList: Story = {
-    name: 'Simple inline list',
-    render: () => (
-    <fieldset>
+const SimpleInlineListComponent = () => (
+<fieldset>
       <legend className="text-sm/6 font-semibold text-white">Notifications</legend>
       <p className="mt-1 text-sm/6 text-gray-400">How do you prefer to receive notifications?</p>
       <div className="mt-6 space-y-6 sm:flex sm:items-center sm:space-y-0 sm:space-x-10">
@@ -36,6 +26,17 @@ export const SimpleInlineList: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: SimpleInlineListComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleInlineListComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleInlineList: Story = {
+  name: 'Simple inline list',
+};

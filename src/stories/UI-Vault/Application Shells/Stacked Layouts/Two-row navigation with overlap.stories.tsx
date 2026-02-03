@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
@@ -28,17 +28,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Stacked Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Tworownavigationwithoverlap: Story = {
-  name: 'Two-row navigation with overlap',
-  render: () => {
+const TworownavigationwithoverlapComponent = () => {
     const [open, setOpen] = useState(false)
     return (
 
@@ -319,4 +309,16 @@ export const Tworownavigationwithoverlap: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Application Shells/Stacked Layouts',
+  component: TworownavigationwithoverlapComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof TworownavigationwithoverlapComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Tworownavigationwithoverlap: Story = {
+  name: 'Two-row navigation with overlap',
 };

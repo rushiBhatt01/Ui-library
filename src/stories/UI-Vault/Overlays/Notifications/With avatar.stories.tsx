@@ -1,18 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface WithAvatarNotificationProps {
+  senderName?: string;
+  message?: string;
+  avatarSrc?: string;
+  onReply?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withavatar: Story = {
-  name: 'With avatar',
-  render: () => {
+const WithavatarComponent = ({
+  senderName = 'Emilia Gates',
+  message = 'Sure! 8:30pm works great!',
+  avatarSrc = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80',
+  onReply,
+}: WithAvatarNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (<>
@@ -30,13 +33,13 @@ export const Withavatar: Story = {
                   <div className="shrink-0 pt-0.5">
                     <img
                       alt=""
-                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80"
+                      src={avatarSrc}
                       className="size-10 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                     />
                   </div>
                   <div className="ml-3 w-0 flex-1">
-                    <p className="text-sm font-medium text-white">Emilia Gates</p>
-                    <p className="mt-1 text-sm text-gray-400">Sure! 8:30pm works great!</p>
+                    <p className="text-sm font-medium text-white">{senderName}</p>
+                    <p className="mt-1 text-sm text-gray-400">{message}</p>
                   </div>
                 </div>
               </div>
@@ -45,6 +48,7 @@ export const Withavatar: Story = {
                   type="button"
                   onClick={() => {
                     setShow(false)
+                    onReply?.()
                   }}
                   className="flex w-full items-center justify-center rounded-none rounded-r-lg p-4 text-sm font-medium text-indigo-400 hover:text-indigo-300 focus:outline-2 focus:outline-indigo-400"
                 >
@@ -58,4 +62,22 @@ export const Withavatar: Story = {
     </>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: WithavatarComponent,
+  tags: ['autodocs'],
+  args: {
+    senderName: 'Emilia Gates',
+    message: 'Sure! 8:30pm works great!',
+    avatarSrc: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80',
+    onReply: fn(),
+  },
+} satisfies Meta<typeof WithavatarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withavatar: Story = {
+  name: 'With avatar',
+};

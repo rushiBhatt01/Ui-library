@@ -1,21 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
-const meta: Meta = {
-  title: 'Headings/Section Headings',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbadgeanddropdown: Story = {
-  name: 'With badge and dropdown',
-  render: () => (
-
-
-
-    <div className="border-b border-white/10 pb-5">
+const WithbadgeanddropdownComponent = () => (
+<div className="border-b border-white/10 pb-5">
       <div className="sm:flex sm:items-baseline sm:justify-between">
         <div className="sm:w-0 sm:flex-1">
           <h1 id="message-heading" className="text-base font-semibold text-white">
@@ -71,5 +59,17 @@ export const Withbadgeanddropdown: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Section Headings',
+  component: WithbadgeanddropdownComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbadgeanddropdownComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbadgeanddropdown: Story = {
+  name: 'With badge and dropdown',
+};

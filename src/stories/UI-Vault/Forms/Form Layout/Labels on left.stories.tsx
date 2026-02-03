@@ -1,19 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
 
-const meta: Meta = {
-    title: 'Forms/Form Layout',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const LabelsOnLeft: Story = {
-    name: 'Labels on left',
-    render: () => (
-        <form>
+const LabelsOnLeftComponent = () => (
+<form>
             <div className="space-y-12 sm:space-y-16">
                 <div>
                     <h2 className="text-base/7 font-semibold text-white">Profile</h2>
@@ -443,5 +433,17 @@ export const LabelsOnLeft: Story = {
                 </button>
             </div>
         </form>
-    )
-}
+);
+
+const meta = {
+  title: 'Forms/Form Layout',
+  component: LabelsOnLeftComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof LabelsOnLeftComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const LabelsOnLeft: Story = {
+  name: 'Labels on left',
+};

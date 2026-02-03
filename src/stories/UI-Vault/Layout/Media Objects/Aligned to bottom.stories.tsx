@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/Media Objects',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Alignedtobottom: Story = {
-  name: 'Aligned to bottom',
-  render: () => (
-    <div className="flex">
+const AlignedtobottomComponent = () => (
+<div className="flex">
       <div className="mr-4 shrink-0 self-end">
         <svg
           fill="none"
@@ -32,5 +22,17 @@ export const Alignedtobottom: Story = {
         </p>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Layout/Media Objects',
+  component: AlignedtobottomComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof AlignedtobottomComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Alignedtobottom: Story = {
+  name: 'Aligned to bottom',
+};

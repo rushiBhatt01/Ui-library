@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithDisabledState: Story = {
-    name: 'Input with disabled state',
-  render: () => (
-    <div>
+const InputWithDisabledStateComponent = () => (
+<div>
       <label htmlFor="email" className="block text-sm/6 font-medium text-white">
         Email
       </label>
@@ -27,5 +17,17 @@ export const InputWithDisabledState: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithDisabledStateComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithDisabledStateComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithDisabledState: Story = {
+  name: 'Input with disabled state',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import {
   Dialog,
@@ -40,17 +40,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Multi-Column Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidthwithnarrowsidebar: Story = {
-  name: 'Full-width with narrow sidebar',
-  render: () => {
+const FullwidthwithnarrowsidebarComponent = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -227,4 +217,16 @@ export const Fullwidthwithnarrowsidebar: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Application Shells/Multi-Column Layouts',
+  component: FullwidthwithnarrowsidebarComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FullwidthwithnarrowsidebarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidthwithnarrowsidebar: Story = {
+  name: 'Full-width with narrow sidebar',
 };

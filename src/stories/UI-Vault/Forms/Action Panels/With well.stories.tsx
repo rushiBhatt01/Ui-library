@@ -1,16 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Action Panels',
-};
+const WithWellComponent = () => (
+<div>{/* Add your component code here */}</div>
+);
+
+const meta = {
+  title: 'Forms/Action Panels',
+  component: WithWellComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithWellComponent>;
 
 export default meta;
-
-type Story = StoryObj;
+type Story = StoryObj<typeof meta>;
 
 export const WithWell: Story = {
-    name: 'With well',
-    render: () => (
-        <div>{/* Add your component code here */}</div>
-    ),
+  name: 'With well',
 };

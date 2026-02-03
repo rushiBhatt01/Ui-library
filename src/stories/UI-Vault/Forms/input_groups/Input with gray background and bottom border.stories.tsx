@@ -1,16 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-export const InputWithGrayBackgroundAndBottomBorder: Story = {
-    name: 'Input with gray background and bottom border',
-  render: () => (
-    <div>
+const InputWithGrayBackgroundAndBottomBorderComponent = () => (
+<div>
       <label htmlFor="name" className="block text-sm/6 font-medium text-white">
         Name
       </label>
@@ -28,5 +19,17 @@ export const InputWithGrayBackgroundAndBottomBorder: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithGrayBackgroundAndBottomBorderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithGrayBackgroundAndBottomBorderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithGrayBackgroundAndBottomBorder: Story = {
+  name: 'Input with gray background and bottom border',
+};

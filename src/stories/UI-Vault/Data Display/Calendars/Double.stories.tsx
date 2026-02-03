@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 
 const months = [
@@ -98,19 +98,8 @@ const months = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Double: Story = {
-  name: 'Double',
-  render: () => (
-    
-    <div>
+const DoubleComponent = () => (
+<div>
       <div className="relative grid grid-cols-1 gap-x-14 md:grid-cols-2">
         <button
           type="button"
@@ -196,7 +185,17 @@ export const Double: Story = {
         </ol>
       </section>
     </div>
+);
 
+const meta = {
+  title: 'Data Display/Calendars',
+  component: DoubleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof DoubleComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Double: Story = {
+  name: 'Double',
 };

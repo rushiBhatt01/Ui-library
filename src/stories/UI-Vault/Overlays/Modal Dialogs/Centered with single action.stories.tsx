@@ -1,19 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { CheckIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Modal Dialogs',
-};
+export interface CenteredwithsingleactionProps {
+  title?: string;
+  description?: string;
+  confirmLabel?: string;
+  onConfirm?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Centeredwithsingleaction: Story = {
-  name: 'Centered with single action',
-  render: () => {
+const CenteredwithsingleactionComponent = ({
+  title = 'Payment successful',
+  description = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur amet labore.',
+  confirmLabel = 'Go back to dashboard',
+  onConfirm,
+}: CenteredwithsingleactionProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -42,11 +45,11 @@ export const Centeredwithsingleaction: Story = {
                   </div>
                   <div className="mt-3 text-center sm:mt-5">
                     <DialogTitle as="h3" className="text-base font-semibold text-white">
-                      Payment successful
+                      {title}
                     </DialogTitle>
                     <div className="mt-2">
                       <p className="text-sm text-gray-400">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur amet labore.
+                        {description}
                       </p>
                     </div>
                   </div>
@@ -54,10 +57,10 @@ export const Centeredwithsingleaction: Story = {
                 <div className="mt-5 sm:mt-6">
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onConfirm?.(); }}
                     className="inline-flex w-full justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                   >
-                    Go back to dashboard
+                    {confirmLabel}
                   </button>
                 </div>
               </DialogPanel>
@@ -67,4 +70,22 @@ export const Centeredwithsingleaction: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Modal Dialogs',
+  component: CenteredwithsingleactionComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Payment successful',
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur amet labore.',
+    confirmLabel: 'Go back to dashboard',
+    onConfirm: fn(),
+  },
+} satisfies Meta<typeof CenteredwithsingleactionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Centeredwithsingleaction: Story = {
+  name: 'Centered with single action',
+};

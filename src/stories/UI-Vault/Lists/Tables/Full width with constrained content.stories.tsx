@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
   { name: 'Courtney Henry', title: 'Designer', email: 'courtney.henry@example.com', role: 'Admin' },
@@ -8,20 +8,8 @@ const people = [
   { name: 'Floyd Miles', title: 'Principal Designer', email: 'floyd.miles@example.com', role: 'Member' },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidthwithconstrainedcontent: Story = {
-  name: 'Full width with constrained content',
-  render: () => (
-    
-
-    <div>
+const FullwidthwithconstrainedcontentComponent = () => (
+<div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="sm:flex sm:items-center">
           <div className="sm:flex-auto">
@@ -87,7 +75,17 @@ export const Fullwidthwithconstrainedcontent: Story = {
         </div>
       </div>
     </div>
- 
+);
 
-  ),
+const meta = {
+  title: 'Lists/Tables',
+  component: FullwidthwithconstrainedcontentComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FullwidthwithconstrainedcontentComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidthwithconstrainedcontent: Story = {
+  name: 'Full width with constrained content',
 };

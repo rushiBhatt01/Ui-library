@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Sign in and registration',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleCard: Story = {
-    name: 'Simple card',
-    render: () => (
-
-      <div className="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">
+const SimpleCardComponent = () => (
+<div className="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <img
             alt="Your Company"
@@ -169,9 +158,17 @@ export const SimpleCard: Story = {
           </p>
         </div>
       </div>
-    
-  )
-}
+);
 
-   
-   
+const meta = {
+  title: 'Forms/Sign in and registration',
+  component: SimpleCardComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleCardComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleCard: Story = {
+  name: 'Simple card',
+};

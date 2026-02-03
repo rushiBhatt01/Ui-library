@@ -1,20 +1,27 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface WithButtonsBelowNotificationProps {
+  senderName?: string;
+  message?: string;
+  avatarSrc?: string;
+  onAccept?: () => void;
+  onDecline?: () => void;
+  onDismiss?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbuttonsbelow: Story = {
-  name: 'With buttons below',
-  render: () => {
+const WithbuttonsbelowComponent = ({
+  senderName = 'Emilia Gates',
+  message = 'Sent you an invite to connect.',
+  avatarSrc = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80',
+  onAccept,
+  onDecline,
+  onDismiss,
+}: WithButtonsBelowNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (
@@ -33,22 +40,28 @@ export const Withbuttonsbelow: Story = {
                     <div className="shrink-0 pt-0.5">
                       <img
                         alt=""
-                        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80"
+                        src={avatarSrc}
                         className="size-10 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                       />
                     </div>
                     <div className="ml-3 w-0 flex-1">
-                      <p className="text-sm font-medium text-white">Emilia Gates</p>
-                      <p className="mt-1 text-sm text-gray-400">Sent you an invite to connect.</p>
+                      <p className="text-sm font-medium text-white">{senderName}</p>
+                      <p className="mt-1 text-sm text-gray-400">{message}</p>
                       <div className="mt-4 flex">
                         <button
                           type="button"
+                          onClick={() => {
+                            onAccept?.()
+                          }}
                           className="inline-flex items-center rounded-md bg-indigo-500 px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                         >
                           Accept
                         </button>
                         <button
                           type="button"
+                          onClick={() => {
+                            onDecline?.()
+                          }}
                           className="ml-3 inline-flex items-center rounded-md bg-white/10 px-2.5 py-1.5 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-white/20"
                         >
                           Decline
@@ -60,6 +73,7 @@ export const Withbuttonsbelow: Story = {
                         type="button"
                         onClick={() => {
                           setShow(false)
+                          onDismiss?.()
                         }}
                         className="inline-flex rounded-md text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                       >
@@ -76,4 +90,24 @@ export const Withbuttonsbelow: Story = {
       </>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: WithbuttonsbelowComponent,
+  tags: ['autodocs'],
+  args: {
+    senderName: 'Emilia Gates',
+    message: 'Sent you an invite to connect.',
+    avatarSrc: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2.2&w=160&h=160&q=80',
+    onAccept: fn(),
+    onDecline: fn(),
+    onDismiss: fn(),
+  },
+} satisfies Meta<typeof WithbuttonsbelowComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbuttonsbelow: Story = {
+  name: 'With buttons below',
+};

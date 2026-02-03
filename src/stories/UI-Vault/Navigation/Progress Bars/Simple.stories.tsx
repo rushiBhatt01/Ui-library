@@ -1,29 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react';
-const steps = [
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+const defaultSteps = [
   { id: 'Step 1', name: 'Job details', href: '#', status: 'complete' },
   { id: 'Step 2', name: 'Application form', href: '#', status: 'current' },
   { id: 'Step 3', name: 'Preview', href: '#', status: 'upcoming' },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+interface SimpleProps {
+  steps: { id: string; name: string; href: string; status: string }[];
+  onStepClick: (step: { id: string; name: string; href: string; status: string }, index: number) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => (
-  
-    <nav aria-label="Progress">
+const SimpleComponent = ({ steps = defaultSteps, onStepClick }: SimpleProps) => (
+<nav aria-label="Progress">
       <ol role="list" className="space-y-4 md:flex md:space-y-0 md:space-x-8">
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <li key={step.name} className="md:flex-1">
             {step.status === 'complete' ? (
               <a
                 href={step.href}
+                onClick={(e) => { e.preventDefault(); onStepClick(step, index); }}
                 className="group flex flex-col border-l-4 border-indigo-500 py-2 pl-4 hover:border-indigo-400 md:border-t-4 md:border-l-0 md:pt-4 md:pb-0 md:pl-0"
               >
                 <span className="text-sm font-medium text-indigo-400 group-hover:text-indigo-300">{step.id}</span>
@@ -32,6 +29,7 @@ export const Simple: Story = {
             ) : step.status === 'current' ? (
               <a
                 href={step.href}
+                onClick={(e) => { e.preventDefault(); onStepClick(step, index); }}
                 aria-current="step"
                 className="flex flex-col border-l-4 border-indigo-500 py-2 pl-4 md:border-t-4 md:border-l-0 md:pt-4 md:pb-0 md:pl-0"
               >
@@ -41,6 +39,7 @@ export const Simple: Story = {
             ) : (
               <a
                 href={step.href}
+                onClick={(e) => { e.preventDefault(); onStepClick(step, index); }}
                 className="group flex flex-col border-l-4 border-white/10 py-2 pl-4 hover:border-white/20 md:border-t-4 md:border-l-0 md:pt-4 md:pb-0 md:pl-0"
               >
                 <span className="text-sm font-medium text-gray-400 group-hover:text-gray-300">{step.id}</span>
@@ -51,6 +50,21 @@ export const Simple: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+  args: {
+    steps: defaultSteps,
+    onStepClick: fn(),
+  },
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

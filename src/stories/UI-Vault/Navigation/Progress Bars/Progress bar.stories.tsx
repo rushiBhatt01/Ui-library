@@ -1,32 +1,74 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+const defaultStages = [
+  { label: 'Copying files', status: 'complete' },
+  { label: 'Migrating database', status: 'current' },
+  { label: 'Compiling assets', status: 'upcoming' },
+  { label: 'Deployed', status: 'upcoming' },
+]
 
-export default meta;
+interface ProgressbarProps {
+  statusText: string;
+  progressPercent: number;
+  stages: { label: string; status: string }[];
+  onProgressClick: () => void;
+}
 
-type Story = StoryObj;
-
-export const Progressbar: Story = {
-  name: 'Progress bar',
-  render: () => (
-    
-    <div>
+const ProgressbarComponent = ({
+  statusText = 'Migrating MySQL database...',
+  progressPercent = 37.5,
+  stages = defaultStages,
+  onProgressClick,
+}: ProgressbarProps) => (
+<div>
       <h4 className="sr-only">Status</h4>
-      <p className="text-sm font-medium text-white">Migrating MySQL database...</p>
-      <div aria-hidden="true" className="mt-6">
+      <p className="text-sm font-medium text-white">{statusText}</p>
+      <div aria-hidden="true" className="mt-6" onClick={onProgressClick}>
         <div className="overflow-hidden rounded-full bg-white/10">
-          <div style={{ width: '37.5%' }} className="h-2 rounded-full bg-indigo-500" />
+          <div style={{ width: `${progressPercent}%` }} className="h-2 rounded-full bg-indigo-500" />
         </div>
         <div className="mt-6 hidden grid-cols-4 text-sm font-medium text-gray-400 sm:grid">
-          <div className="text-indigo-400">Copying files</div>
-          <div className="text-center text-indigo-400">Migrating database</div>
-          <div className="text-center">Compiling assets</div>
-          <div className="text-right">Deployed</div>
+          {stages.map((stage, idx) => (
+            <div
+              key={stage.label}
+              className={
+                stage.status === 'complete' || stage.status === 'current'
+                  ? idx === 0
+                    ? 'text-indigo-400'
+                    : idx === stages.length - 1
+                      ? 'text-right text-indigo-400'
+                      : 'text-center text-indigo-400'
+                  : idx === 0
+                    ? ''
+                    : idx === stages.length - 1
+                      ? 'text-right'
+                      : 'text-center'
+              }
+            >
+              {stage.label}
+            </div>
+          ))}
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: ProgressbarComponent,
+  tags: ['autodocs'],
+  args: {
+    statusText: 'Migrating MySQL database...',
+    progressPercent: 37.5,
+    stages: defaultStages,
+    onProgressClick: fn(),
+  },
+} satisfies Meta<typeof ProgressbarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Progressbar: Story = {
+  name: 'Progress bar',
+};

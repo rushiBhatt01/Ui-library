@@ -1,19 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface WideEmptyDrawerProps {
+  title?: string;
+  onClose?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Wideempty: Story = {
-  name: 'Wide empty',
-  render: () => {
+const WideemptyComponent = ({
+  title = 'Panel title',
+  onClose,
+}: WideEmptyDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -37,11 +36,11 @@ export const Wideempty: Story = {
                   <div className="relative flex h-full flex-col overflow-y-auto bg-gray-800 py-6 shadow-xl after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-white/10">
                     <div className="px-4 sm:px-6">
                       <div className="flex items-start justify-between">
-                        <DialogTitle className="text-base font-semibold text-white">Panel title</DialogTitle>
+                        <DialogTitle className="text-base font-semibold text-white">{title}</DialogTitle>
                         <div className="ml-3 flex h-7 items-center">
                           <button
                             type="button"
-                            onClick={() => setOpen(false)}
+                            onClick={() => { setOpen(false); onClose?.(); }}
                             className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                           >
                             <span className="absolute -inset-2.5" />
@@ -61,4 +60,20 @@ export const Wideempty: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: WideemptyComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Panel title',
+    onClose: fn(),
+  },
+} satisfies Meta<typeof WideemptyComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Wideempty: Story = {
+  name: 'Wide empty',
+};

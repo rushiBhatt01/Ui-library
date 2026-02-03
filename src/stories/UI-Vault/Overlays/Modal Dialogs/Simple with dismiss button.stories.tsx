@@ -1,19 +1,28 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { ExclamationTriangleIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Modal Dialogs',
-};
+export interface SimplewithdismissbuttonProps {
+  title?: string;
+  description?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+  onDismiss?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simplewithdismissbutton: Story = {
-  name: 'Simple with dismiss button',
-  render: () => {
+const SimplewithdismissbuttonComponent = ({
+  title = 'Deactivate account',
+  description = 'Are you sure you want to deactivate your account? All of your data will be permanently removed from our servers forever. This action cannot be undone.',
+  confirmLabel = 'Deactivate',
+  cancelLabel = 'Cancel',
+  onConfirm,
+  onCancel,
+  onDismiss,
+}: SimplewithdismissbuttonProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -39,7 +48,7 @@ export const Simplewithdismissbutton: Story = {
                 <div className="absolute top-0 right-0 hidden pt-4 pr-4 sm:block">
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onDismiss?.(); }}
                     className="rounded-md bg-gray-800 text-gray-400 hover:text-gray-300 focus:outline-2 focus:outline-offset-2 focus:outline-white"
                   >
                     <span className="sr-only">Close</span>
@@ -52,12 +61,11 @@ export const Simplewithdismissbutton: Story = {
                   </div>
                   <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                     <DialogTitle as="h3" className="text-base font-semibold text-white">
-                      Deactivate account
+                      {title}
                     </DialogTitle>
                     <div className="mt-2">
                       <p className="text-sm text-gray-400">
-                        Are you sure you want to deactivate your account? All of your data will be permanently removed
-                        from our servers forever. This action cannot be undone.
+                        {description}
                       </p>
                     </div>
                   </div>
@@ -65,17 +73,17 @@ export const Simplewithdismissbutton: Story = {
                 <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onConfirm?.(); }}
                     className="inline-flex w-full justify-center rounded-md bg-red-500 px-3 py-2 text-sm font-semibold text-white hover:bg-red-400 sm:ml-3 sm:w-auto"
                   >
-                    Deactivate
+                    {confirmLabel}
                   </button>
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onCancel?.(); }}
                     className="mt-3 inline-flex w-full justify-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-white/5 hover:bg-white/20 sm:mt-0 sm:w-auto"
                   >
-                    Cancel
+                    {cancelLabel}
                   </button>
                 </div>
               </DialogPanel>
@@ -85,4 +93,25 @@ export const Simplewithdismissbutton: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Modal Dialogs',
+  component: SimplewithdismissbuttonComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Deactivate account',
+    description: 'Are you sure you want to deactivate your account? All of your data will be permanently removed from our servers forever. This action cannot be undone.',
+    confirmLabel: 'Deactivate',
+    cancelLabel: 'Cancel',
+    onConfirm: fn(),
+    onCancel: fn(),
+    onDismiss: fn(),
+  },
+} satisfies Meta<typeof SimplewithdismissbuttonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simplewithdismissbutton: Story = {
+  name: 'Simple with dismiss button',
+};

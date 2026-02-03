@@ -1,20 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 import { CheckCircleIcon } from '@heroicons/react/24/outline'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface SimpleNotificationProps {
+  title?: string;
+  message?: string;
+  onDismiss?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => {
+const SimpleComponent = ({
+  title = 'Successfully saved!',
+  message = 'Anyone with a link can now view this file.',
+  onDismiss,
+}: SimpleNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (
@@ -34,14 +35,15 @@ export const Simple: Story = {
                       <CheckCircleIcon aria-hidden="true" className="size-6 text-green-400" />
                     </div>
                     <div className="ml-3 w-0 flex-1 pt-0.5">
-                      <p className="text-sm font-medium text-white">Successfully saved!</p>
-                      <p className="mt-1 text-sm text-gray-400">Anyone with a link can now view this file.</p>
+                      <p className="text-sm font-medium text-white">{title}</p>
+                      <p className="mt-1 text-sm text-gray-400">{message}</p>
                     </div>
                     <div className="ml-4 flex shrink-0">
                       <button
                         type="button"
                         onClick={() => {
                           setShow(false)
+                          onDismiss?.()
                         }}
                         className="inline-flex rounded-md text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                       >
@@ -58,4 +60,21 @@ export const Simple: Story = {
       </>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Successfully saved!',
+    message: 'Anyone with a link can now view this file.',
+    onDismiss: fn(),
+  },
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

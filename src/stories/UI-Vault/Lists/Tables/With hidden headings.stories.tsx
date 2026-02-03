@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react'
 import { ArrowDownCircleIcon, ArrowPathIcon, ArrowUpCircleIcon } from '@heroicons/react/20/solid'
 
@@ -59,21 +59,9 @@ const days = [
     ],
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withhiddenheadings: Story = {
-  name: 'With hidden headings',
-    render: () => (
-      
-
-
-    <div>
+const WithhiddenheadingsComponent = () => (
+<div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="mx-auto max-w-2xl text-base font-semibold text-white lg:mx-0 lg:max-w-none">Recent activity</h2>
       </div>
@@ -163,6 +151,17 @@ export const Withhiddenheadings: Story = {
         </div>
       </div>
     </div>
-  ),
-};
+);
 
+const meta = {
+  title: 'Lists/Tables',
+  component: WithhiddenheadingsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithhiddenheadingsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withhiddenheadings: Story = {
+  name: 'With hidden headings',
+};

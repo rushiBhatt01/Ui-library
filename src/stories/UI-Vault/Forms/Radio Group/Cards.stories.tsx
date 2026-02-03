@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CheckCircleIcon } from '@heroicons/react/20/solid'
 const mailingLists = [
   { id: 'newsletter', title: 'Newsletter', description: 'Last message sent an hour ago', users: '621 users' },
@@ -11,22 +11,8 @@ const mailingLists = [
   { id: 'trial-users', title: 'Trial users', description: 'Last message sent 4 days ago', users: '2740 users' },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Cards: Story = {
-    name: 'Cards',
-    render: () => (
-
-
-
-
-    <fieldset>
+const CardsComponent = () => (
+<fieldset>
       <legend className="text-sm/6 font-semibold text-white">Select a mailing list</legend>
       <div className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-3 sm:gap-x-4">
         {mailingLists.map((mailingList) => (
@@ -56,6 +42,17 @@ export const Cards: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: CardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Cards: Story = {
+  name: 'Cards',
+};

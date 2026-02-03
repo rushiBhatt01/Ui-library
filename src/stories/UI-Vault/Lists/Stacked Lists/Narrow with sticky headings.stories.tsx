@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const directory = {
   A: [
     {
@@ -204,20 +204,8 @@ const directory = {
   ],
 }
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithstickyheadings: Story = {
-  name: 'Narrow with sticky headings',
-  render: () => (
-   
-
-    <nav aria-label="Directory" className="h-full overflow-y-auto">
+const NarrowwithstickyheadingsComponent = () => (
+<nav aria-label="Directory" className="h-full overflow-y-auto">
       {Object.keys(directory).map((letter) => (
         <div key={letter} className="relative">
           <div className="sticky top-0 z-10 border-y border-t-white/5 border-b-white/10 bg-gray-900 px-3 py-1.5 text-sm/6 font-semibold text-white before:pointer-events-none before:absolute before:inset-0 before:bg-white/5">
@@ -241,7 +229,17 @@ export const Narrowwithstickyheadings: Story = {
         </div>
       ))}
     </nav>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowwithstickyheadingsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithstickyheadingsComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithstickyheadings: Story = {
+  name: 'Narrow with sticky headings',
 };

@@ -1,24 +1,25 @@
-import type { Meta, StoryObj } from '@storybook/react';
- import { HomeIcon } from '@heroicons/react/20/solid'
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { HomeIcon } from '@heroicons/react/20/solid'
 
-const pages = [
+interface Page {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultPages: Page[] = [
   { name: 'Projects', href: '#', current: false },
   { name: 'Project Nero', href: '#', current: true },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Breadcrumbs',
-};
+export interface FullwidthbarProps {
+  pages?: Page[];
+  onNavigate?: (page: Page) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidthbar: Story = {
-  name: 'Full-width bar',
-  render: () => (
-  
-    <nav aria-label="Breadcrumb" className="flex border-b border-white/10 bg-gray-800/50">
+const FullwidthbarComponent = ({ pages = defaultPages, onNavigate }: FullwidthbarProps) => (
+<nav aria-label="Breadcrumb" className="flex border-b border-white/10 bg-gray-800/50">
       <ol role="list" className="mx-auto flex w-full max-w-(--breakpoint-xl) space-x-4 px-4 sm:px-6 lg:px-8">
         <li className="flex">
           <div className="flex items-center">
@@ -44,6 +45,10 @@ export const Fullwidthbar: Story = {
                 href={page.href}
                 aria-current={page.current ? 'page' : undefined}
                 className="ml-4 text-sm font-medium text-gray-400 hover:text-gray-200"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.(page);
+                }}
               >
                 {page.name}
               </a>
@@ -52,6 +57,21 @@ export const Fullwidthbar: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Breadcrumbs',
+  component: FullwidthbarComponent,
+  tags: ['autodocs'],
+  args: {
+    pages: defaultPages,
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof FullwidthbarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidthbar: Story = {
+  name: 'Full-width bar',
+};

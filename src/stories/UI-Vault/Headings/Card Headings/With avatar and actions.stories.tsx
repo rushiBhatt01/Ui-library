@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EnvelopeIcon, PhoneIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Headings/Card Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withavatarandactions: Story = {
-  name: 'With avatar and actions',
-  render: () => (
-
-
-    <div className="border-b border-white/10 px-4 py-5 sm:px-6">
+const WithavatarandactionsComponent = () => (
+<div className="border-b border-white/10 px-4 py-5 sm:px-6">
       <div className="-mt-4 -ml-4 flex flex-wrap items-center justify-between sm:flex-nowrap">
         <div className="mt-4 ml-4">
           <div className="flex items-center">
@@ -51,5 +39,17 @@ export const Withavatarandactions: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Card Headings',
+  component: WithavatarandactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithavatarandactionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withavatarandactions: Story = {
+  name: 'With avatar and actions',
+};

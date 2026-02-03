@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const activityItems = [
   {
     user: {
@@ -61,21 +61,9 @@ const activityItems = [
     dateTime: '2023-01-18T12:34',
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Narrowwithsmallavatars: Story = {
-  name: 'Narrow with small avatars',
-  render: () => (
-    
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const NarrowwithsmallavatarsComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {activityItems.map((item) => (
         <li key={item.commit} className="py-4">
           <div className="flex items-center gap-x-3">
@@ -97,6 +85,17 @@ export const Narrowwithsmallavatars: Story = {
         </li>
       ))}
     </ul>
- 
-  ),
+);
+
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: NarrowwithsmallavatarsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof NarrowwithsmallavatarsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Narrowwithsmallavatars: Story = {
+  name: 'Narrow with small avatars',
 };

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithCornerHint: Story = {
-    name: 'Input with corner hint',
-  render: () => (
-
-    <div>
+const InputWithCornerHintComponent = () => (
+<div>
       <div className="flex justify-between">
         <label htmlFor="email" className="block text-sm/6 font-medium text-white">
           Email
@@ -32,5 +21,17 @@ export const InputWithCornerHint: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithCornerHintComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithCornerHintComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithCornerHint: Story = {
+  name: 'Input with corner hint',
+};

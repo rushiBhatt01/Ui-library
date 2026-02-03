@@ -1,37 +1,32 @@
-import type { Meta, StoryObj } from '@storybook/react';
- const steps = [
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+const defaultSteps = [
   { name: 'Step 1', href: '#', status: 'complete' },
   { name: 'Step 2', href: '#', status: 'current' },
   { name: 'Step 3', href: '#', status: 'upcoming' },
   { name: 'Step 4', href: '#', status: 'upcoming' },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Progress Bars',
-};
+interface BulletsProps {
+  steps: { name: string; href: string; status: string }[];
+  onStepClick: (step: { name: string; href: string; status: string }, index: number) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Bullets: Story = {
-  name: 'Bullets',
-  render: () => (
-   
-
-    <nav aria-label="Progress" className="flex items-center justify-center">
+const BulletsComponent = ({ steps = defaultSteps, onStepClick }: BulletsProps) => (
+<nav aria-label="Progress" className="flex items-center justify-center">
       <p className="text-sm font-medium text-white">
         Step {steps.findIndex((step) => step.status === 'current') + 1} of {steps.length}
       </p>
       <ol role="list" className="ml-8 flex items-center space-x-5">
-        {steps.map((step) => (
+        {steps.map((step, index) => (
           <li key={step.name}>
             {step.status === 'complete' ? (
-              <a href={step.href} className="block size-2.5 rounded-full bg-indigo-500 hover:bg-indigo-400">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, index); }} className="block size-2.5 rounded-full bg-indigo-500 hover:bg-indigo-400">
                 <span className="sr-only">{step.name}</span>
               </a>
             ) : step.status === 'current' ? (
-              <a href={step.href} aria-current="step" className="relative flex items-center justify-center">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, index); }} aria-current="step" className="relative flex items-center justify-center">
                 <span aria-hidden="true" className="absolute flex size-5 p-px">
                   <span className="size-full rounded-full bg-indigo-900" />
                 </span>
@@ -39,7 +34,7 @@ export const Bullets: Story = {
                 <span className="sr-only">{step.name}</span>
               </a>
             ) : (
-              <a href={step.href} className="block size-2.5 rounded-full bg-white/15 hover:bg-white/25">
+              <a href={step.href} onClick={(e) => { e.preventDefault(); onStepClick(step, index); }} className="block size-2.5 rounded-full bg-white/15 hover:bg-white/25">
                 <span className="sr-only">{step.name}</span>
               </a>
             )}
@@ -47,5 +42,21 @@ export const Bullets: Story = {
         ))}
       </ol>
     </nav>
-  )
-}
+);
+
+const meta = {
+  title: 'Navigation/Progress Bars',
+  component: BulletsComponent,
+  tags: ['autodocs'],
+  args: {
+    steps: defaultSteps,
+    onStepClick: fn(),
+  },
+} satisfies Meta<typeof BulletsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Bullets: Story = {
+  name: 'Bullets',
+};

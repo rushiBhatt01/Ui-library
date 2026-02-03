@@ -1,22 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const plans = [
   { id: 'small', name: 'Small', description: '4 GB RAM / 2 CPUS / 80 GB SSD Storage' },
   { id: 'medium', name: 'Medium', description: '8 GB RAM / 4 CPUS / 160 GB SSD Storage' },
   { id: 'large', name: 'Large', description: '16 GB RAM / 8 CPUS / 320 GB SSD Storage' },
 ]
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const ListWithInlineDescription: Story = {
-    name: 'List with inline description',
-    render: () => (
-        
-    <fieldset aria-label="Plan">
+const ListWithInlineDescriptionComponent = () => (
+<fieldset aria-label="Plan">
       <div className="space-y-5">
         {plans.map((plan) => (
           <div key={plan.id} className="relative flex items-start">
@@ -42,6 +32,17 @@ export const ListWithInlineDescription: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: ListWithInlineDescriptionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ListWithInlineDescriptionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ListWithInlineDescription: Story = {
+  name: 'List with inline description',
+};

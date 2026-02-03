@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ExclamationTriangleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithAccentBorder: Story = {
-    name: 'With accent border',
-    render: () => (
-
-
-    <div className="border-l-4 border-yellow-500 bg-yellow-500/10 p-4">
+const WithAccentBorderComponent = () => (
+<div className="border-l-4 border-yellow-500 bg-yellow-500/10 p-4">
       <div className="flex">
         <div className="shrink-0">
           <ExclamationTriangleIcon aria-hidden="true" className="size-5 text-yellow-500" />
@@ -29,6 +17,17 @@ export const WithAccentBorder: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithAccentBorderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithAccentBorderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithAccentBorder: Story = {
+  name: 'With accent border',
+};

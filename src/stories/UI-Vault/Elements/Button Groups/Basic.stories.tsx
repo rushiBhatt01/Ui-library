@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Button Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Basic: Story = {
-  name: 'Basic',
-  render: () => (
-    <span className="isolate inline-flex rounded-md">
+const BasicComponent = () => (
+<span className="isolate inline-flex rounded-md">
       <button
         type="button"
         className="relative inline-flex items-center rounded-l-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-gray-700 hover:bg-white/20 focus:z-10"
@@ -31,6 +21,17 @@ export const Basic: Story = {
         Days
       </button>
     </span>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Button Groups',
+  component: BasicComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BasicComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Basic: Story = {
+  name: 'Basic',
+};

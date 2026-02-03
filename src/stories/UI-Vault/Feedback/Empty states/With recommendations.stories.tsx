@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
         import { PlusIcon } from '@heroicons/react/20/solid'
 
 const people = [
@@ -22,20 +22,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithRecommendations: Story = {
-    name: 'With recommendations',
-    render: () => (
-
-
-    <div className="mx-auto max-w-lg">
+const WithRecommendationsComponent = () => (
+<div className="mx-auto max-w-lg">
       <div>
         <div className="text-center">
           <svg
@@ -103,6 +91,17 @@ export const WithRecommendations: Story = {
         </ul>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: WithRecommendationsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithRecommendationsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithRecommendations: Story = {
+  name: 'With recommendations',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const sides = [
   { id: null, name: 'None' },
   { id: 1, name: 'Baked beans' },
@@ -8,18 +8,8 @@ const sides = [
   { id: 5, name: 'Mashed potatoes' },
 ]
 
-        
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-export const SimpleListWithRadioOnRight: Story = {
-    name: 'Simple list with radio on right',
-    render: () =>(
-    <fieldset>
+const SimpleListWithRadioOnRightComponent = () => (
+<fieldset>
       <legend className="text-sm/6 font-semibold text-white">Select a side</legend>
       <div className="mt-4 divide-y divide-white/10 border-t border-b border-white/10">
         {sides.map((side, sideIdx) => (
@@ -42,9 +32,17 @@ export const SimpleListWithRadioOnRight: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: SimpleListWithRadioOnRightComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleListWithRadioOnRightComponent>;
 
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-    
+export const SimpleListWithRadioOnRight: Story = {
+  name: 'Simple list with radio on right',
+};

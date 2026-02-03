@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/24/outline'
@@ -99,21 +99,9 @@ const days = [
   { date: '2022-02-05' },
   { date: '2022-02-06' },
 ]
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Borderlesssidebyside: Story = {
-  name: 'Borderless side-by-side',
-  render: () => (
-    
-
-
-    <div className="md:grid md:grid-cols-2 md:divide-x md:divide-white/10">
+const BorderlesssidebysideComponent = () => (
+<div className="md:grid md:grid-cols-2 md:divide-x md:divide-white/10">
       <div className="md:pr-14">
         <div className="flex items-center">
           <h2 className="flex-auto text-sm font-semibold text-white">January 2022</h2>
@@ -219,7 +207,17 @@ export const Borderlesssidebyside: Story = {
         </ol>
       </section>
     </div>
+);
 
+const meta = {
+  title: 'Data Display/Calendars',
+  component: BorderlesssidebysideComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BorderlesssidebysideComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Borderlesssidebyside: Story = {
+  name: 'Borderless side-by-side',
 };

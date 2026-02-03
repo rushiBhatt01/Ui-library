@@ -1,11 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
- const user = {
+const user = {
   name: 'Rebecca Nicholas',
   role: 'Product Designer',
   imageUrl:
@@ -17,14 +12,8 @@ const stats = [
   { label: 'Personal days left', value: 2 },
 ]
 
-type Story = StoryObj;
-
-export const Cardwithavatarandstats: Story = {
-  name: 'Card with avatar and stats',
-  render: () => (
-   
-
-    <div className="overflow-hidden rounded-lg bg-gray-900 outline -outline-offset-1 outline-white/10">
+const CardwithavatarandstatsComponent = () => (
+<div className="overflow-hidden rounded-lg bg-gray-900 outline -outline-offset-1 outline-white/10">
       <h2 id="profile-overview-title" className="sr-only">
         Profile Overview
       </h2>
@@ -62,6 +51,17 @@ export const Cardwithavatarandstats: Story = {
         ))}
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Headings/Page Headings',
+  component: CardwithavatarandstatsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CardwithavatarandstatsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Cardwithavatarandstats: Story = {
+  name: 'Card with avatar and stats',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, EllipsisHorizontalIcon } from '@heroicons/react/20/solid'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 
@@ -47,20 +47,8 @@ const days = [
   { date: '2022-02-06' },
 ]
 
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Dayview: Story = {
-  name: 'Day view',
-  render: () => (
-    
-
-    <div className="flex h-full flex-col">
+const DayviewComponent = () => (
+<div className="flex h-full flex-col">
       <header className="flex flex-none items-center justify-between border-b border-white/10 bg-gray-800/50 px-6 py-4 max-md:border-white/15">
         <div>
           <h1 className="text-base font-semibold text-white">
@@ -484,6 +472,17 @@ export const Dayview: Story = {
         </div>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Calendars',
+  component: DayviewComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof DayviewComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Dayview: Story = {
+  name: 'Day view',
 };

@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { BarsArrowUpIcon, UsersIcon } from '@heroicons/react/16/solid'
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithLeadingIconAndTrailingButton: Story = {
-    name: 'Input with leading icon and trailing button',
-  render: () => (
- 
-    <div>
+const InputWithLeadingIconAndTrailingButtonComponent = () => (
+<div>
       <label htmlFor="query" className="block text-sm/6 font-medium text-white">
         Search candidates
       </label>
@@ -40,5 +29,17 @@ export const InputWithLeadingIconAndTrailingButton: Story = {
         </button>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithLeadingIconAndTrailingButtonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithLeadingIconAndTrailingButtonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithLeadingIconAndTrailingButton: Story = {
+  name: 'Input with leading icon and trailing button',
+};

@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/Cards',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Cardwithheaderandfooter: Story = {
-  name: 'Card with header and footer',
-  render: () => (
-    <div className="divide-y divide-white/10 overflow-hidden rounded-lg bg-gray-800/50 outline -outline-offset-1 outline-white/10">
+const CardwithheaderandfooterComponent = () => (
+<div className="divide-y divide-white/10 overflow-hidden rounded-lg bg-gray-800/50 outline -outline-offset-1 outline-white/10">
       <div className="px-4 py-5 sm:px-6">
         {/* Content goes here */}
         {/* We use less vertical padding on card headers on desktop than on body sections */}
@@ -22,6 +12,17 @@ export const Cardwithheaderandfooter: Story = {
         {/* We use less vertical padding on card footers at all sizes than on headers or body sections */}
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Layout/Cards',
+  component: CardwithheaderandfooterComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof CardwithheaderandfooterComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Cardwithheaderandfooter: Story = {
+  name: 'Card with header and footer',
+};

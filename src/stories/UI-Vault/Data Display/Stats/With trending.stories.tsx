@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const stats = [
   { name: 'Revenue', value: '$405,091.00', change: '+4.75%', changeType: 'positive' },
   { name: 'Overdue invoices', value: '$12,787.00', change: '+54.02%', changeType: 'negative' },
@@ -10,20 +10,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Data Display/Stats',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withtrending: Story = {
-  name: 'With trending',
-  render: () => (
-
-
-    <dl className="mx-auto grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+const WithtrendingComponent = () => (
+<dl className="mx-auto grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
         <div
           key={stat.name}
@@ -42,8 +30,17 @@ export const Withtrending: Story = {
         </div>
       ))}
     </dl>
+);
 
+const meta = {
+  title: 'Data Display/Stats',
+  component: WithtrendingComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithtrendingComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withtrending: Story = {
+  name: 'With trending',
 };
-

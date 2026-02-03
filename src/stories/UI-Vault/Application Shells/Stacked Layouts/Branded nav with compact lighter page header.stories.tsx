@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
@@ -25,18 +25,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Stacked Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Brandednavwithcompactlighterpageheader: Story = {
-  name: 'Branded nav with compact lighter page header',
-  render: () => (
-    <>
+const BrandednavwithcompactlighterpageheaderComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -193,5 +183,17 @@ export const Brandednavwithcompactlighterpageheader: Story = {
         </main>
       </div>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Application Shells/Stacked Layouts',
+  component: BrandednavwithcompactlighterpageheaderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BrandednavwithcompactlighterpageheaderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Brandednavwithcompactlighterpageheader: Story = {
+  name: 'Branded nav with compact lighter page header',
+};

@@ -18,19 +18,9 @@ const people = [
     { id: 10, name: 'Emil Schaefer', username: '@emilschaefer' },
 ]
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Select menus',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withsecondarytext: Story = {
-    name: 'With secondary text',
-    render: () => {
+const WithsecondarytextComponent = () => {
         const [selected, setSelected] = useState(people[3])
         return (
             <Listbox value={selected} onChange={setSelected}>
@@ -72,4 +62,16 @@ export const Withsecondarytext: Story = {
             </Listbox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: WithsecondarytextComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithsecondarytextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withsecondarytext: Story = {
+  name: 'With secondary text',
+};

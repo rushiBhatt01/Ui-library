@@ -1,18 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Transition } from '@headlessui/react'
 
-const meta: Meta = {
-  title: 'Overlays/Notifications',
-};
+export interface WithSplitButtonsNotificationProps {
+  title?: string;
+  message?: string;
+  onReply?: () => void;
+  onDeny?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withsplitbuttons: Story = {
-  name: 'With split buttons',
-  render: () => {
+const WithsplitbuttonsComponent = ({
+  title = 'Receive notifications',
+  message = 'Notifications may include alerts, sounds, and badges.',
+  onReply,
+  onDeny,
+}: WithSplitButtonsNotificationProps) => {
     const [show, setShow] = useState(true)
 
     return (
@@ -26,8 +29,8 @@ export const Withsplitbuttons: Story = {
             <div className="pointer-events-auto flex w-full max-w-md divide-x divide-white/10 rounded-lg bg-gray-800 shadow-lg outline-1 -outline-offset-1 outline-white/10 transition data-closed:opacity-0 data-enter:transform data-enter:duration-300 data-enter:ease-out data-closed:data-enter:translate-y-2 data-leave:duration-100 data-leave:ease-in data-closed:data-enter:sm:translate-x-2 data-closed:data-enter:sm:translate-y-0">
               <div className="flex w-0 flex-1 items-center p-4">
                 <div className="w-full">
-                  <p className="text-sm font-medium text-white">Receive notifications</p>
-                  <p className="mt-1 text-sm text-gray-400">Notifications may include alerts, sounds, and badges.</p>
+                  <p className="text-sm font-medium text-white">{title}</p>
+                  <p className="mt-1 text-sm text-gray-400">{message}</p>
                 </div>
               </div>
               <div className="flex">
@@ -37,6 +40,7 @@ export const Withsplitbuttons: Story = {
                       type="button"
                       onClick={() => {
                         setShow(false)
+                        onReply?.()
                       }}
                       className="flex w-full items-center justify-center rounded-none rounded-tr-lg px-4 py-3 text-sm font-medium text-indigo-400 hover:text-indigo-300 focus:z-10 focus:outline-2 focus:outline-indigo-400"
                     >
@@ -48,6 +52,7 @@ export const Withsplitbuttons: Story = {
                       type="button"
                       onClick={() => {
                         setShow(false)
+                        onDeny?.()
                       }}
                       className="flex w-full items-center justify-center rounded-none rounded-br-lg px-4 py-3 text-sm font-medium text-gray-300 hover:text-white focus:outline-2 focus:outline-indigo-400"
                     >
@@ -63,4 +68,22 @@ export const Withsplitbuttons: Story = {
 
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Notifications',
+  component: WithsplitbuttonsComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Receive notifications',
+    message: 'Notifications may include alerts, sounds, and badges.',
+    onReply: fn(),
+    onDeny: fn(),
+  },
+} satisfies Meta<typeof WithsplitbuttonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withsplitbuttons: Story = {
+  name: 'With split buttons',
+};

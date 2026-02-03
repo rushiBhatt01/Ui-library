@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import {
     FaceFrownIcon,
@@ -24,17 +24,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Forms/Textareas',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithAvatarAndActions: Story = {
-    name: 'With avatar and actions',
-    render: () => {
+const WithAvatarAndActionsComponent = () => {
         const [selected, setSelected] = useState(moods[5])
         return (
             <div className="flex items-start space-x-4">
@@ -149,4 +139,16 @@ export const WithAvatarAndActions: Story = {
             </div>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Textareas',
+  component: WithAvatarAndActionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithAvatarAndActionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithAvatarAndActions: Story = {
+  name: 'With avatar and actions',
+};

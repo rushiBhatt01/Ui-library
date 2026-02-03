@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   {
     name: 'Leslie Alexander',
@@ -53,20 +53,9 @@ const people = [
     lastSeen: null,
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-  name: 'Simple',
-  render: () => (
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const SimpleComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {people.map((person) => (
         <li key={person.email} className="flex justify-between gap-x-6 py-5">
           <div className="flex min-w-0 gap-x-4">
@@ -98,6 +87,17 @@ export const Simple: Story = {
         </li>
       ))}
     </ul>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
 };

@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Sign in and registration',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleNoLabels: Story = {
-    name: 'Simple no labels',
-    render: () => (
-
-    <>
+const SimpleNoLabelsComponent = () => (
+<>
       
       <div className="flex min-h-full items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-sm space-y-10">
@@ -117,6 +106,17 @@ export const SimpleNoLabels: Story = {
         </div>
       </div>
     </>
-  ),
-};
+);
 
+const meta = {
+  title: 'Forms/Sign in and registration',
+  component: SimpleNoLabelsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleNoLabelsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleNoLabels: Story = {
+  name: 'Simple no labels',
+};

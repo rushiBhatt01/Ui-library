@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Forms/Sign in and registration',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simple: Story = {
-    name: 'Simple',
-    render: () => (
-       
-    <>
+const SimpleComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -91,7 +80,17 @@ export const Simple: Story = {
         </div>
       </div>
     </>
-  )
-}
+);
 
-   
+const meta = {
+  title: 'Forms/Sign in and registration',
+  component: SimpleComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simple: Story = {
+  name: 'Simple',
+};

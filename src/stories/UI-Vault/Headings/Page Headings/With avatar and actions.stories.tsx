@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withavatarandactions: Story = {
-  name: 'With avatar and actions',
-  render: () => (
-    <div className="md:flex md:items-center md:justify-between md:space-x-5">
+const WithavatarandactionsComponent = () => (
+<div className="md:flex md:items-center md:justify-between md:space-x-5">
       <div className="flex items-start space-x-5">
         <div className="shrink-0">
           <div className="relative">
@@ -53,5 +43,17 @@ export const Withavatarandactions: Story = {
         </button>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithavatarandactionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithavatarandactionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withavatarandactions: Story = {
+  name: 'With avatar and actions',
+};

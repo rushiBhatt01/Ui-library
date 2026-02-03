@@ -1,22 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react';
-
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
 import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { PencilIcon, PlusIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface FileDetailsExampleDrawerProps {
+  title?: string;
+  onClose?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Filedetailsexample: Story = {
-  name: 'File details example',
-  render: () => {
+const FiledetailsexampleComponent = ({
+  title = 'IMG_4985.HEIC',
+  onClose,
+}: FileDetailsExampleDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -44,7 +42,7 @@ export const Filedetailsexample: Story = {
                     <div className="absolute top-0 left-0 -ml-8 flex pt-4 pr-2 duration-500 ease-in-out data-closed:opacity-0 sm:-ml-10 sm:pr-4">
                       <button
                         type="button"
-                        onClick={() => setOpen(false)}
+                        onClick={() => { setOpen(false); onClose?.(); }}
                         className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       >
                         <span className="absolute -inset-2.5" />
@@ -64,7 +62,7 @@ export const Filedetailsexample: Story = {
                         <div className="mt-4 flex items-start justify-between">
                           <div>
                             <h2 className="text-base font-semibold text-white">
-                              <span className="sr-only">Details for </span>IMG_4985.HEIC
+                              <span className="sr-only">Details for </span>{title}
                             </h2>
                             <p className="text-sm font-medium text-gray-400">3.9 MB</p>
                           </div>
@@ -191,4 +189,20 @@ export const Filedetailsexample: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: FiledetailsexampleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'IMG_4985.HEIC',
+    onClose: fn(),
+  },
+} satisfies Meta<typeof FiledetailsexampleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Filedetailsexample: Story = {
+  name: 'File details example',
+};

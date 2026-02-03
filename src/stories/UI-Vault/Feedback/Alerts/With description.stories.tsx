@@ -1,18 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ExclamationTriangleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithDescription: Story = {
-    name: 'With description',
-    render: () => (
-    <div className="rounded-md bg-yellow-500/10 p-4 outline outline-yellow-500/15">
+const WithDescriptionComponent = () => (
+<div className="rounded-md bg-yellow-500/10 p-4 outline outline-yellow-500/15">
       <div className="flex">
         <div className="shrink-0">
           <ExclamationTriangleIcon aria-hidden="true" className="size-5 text-yellow-300" />
@@ -28,6 +18,17 @@ export const WithDescription: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithDescriptionComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithDescriptionComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithDescription: Story = {
+  name: 'With description',
+};

@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithOverlappingLabel: Story = {
-    name: 'Input with overlapping label',
-  render: () => (
-    <div className="relative">
+const InputWithOverlappingLabelComponent = () => (
+<div className="relative">
       <label
         htmlFor="name"
         className="absolute -top-2 left-2 inline-block rounded-lg bg-gray-900 px-1 text-xs font-medium text-white"
@@ -26,5 +16,17 @@ export const InputWithOverlappingLabel: Story = {
         className="block w-full rounded-md bg-gray-900 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-gray-600 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6"
       />
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithOverlappingLabelComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithOverlappingLabelComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithOverlappingLabel: Story = {
+  name: 'Input with overlapping label',
+};

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const plans = [
   {
     id: 1,
@@ -42,20 +42,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withborder: Story = {
-  name: 'With border',
-  render: () => (
-
-
-    <div className="px-4 sm:px-6 lg:px-8">
+const WithborderComponent = () => (
+<div className="px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
           <h1 className="text-base font-semibold text-white">Plans</h1>
@@ -173,6 +161,17 @@ export const Withborder: Story = {
         </table>
       </div>
     </div>
+);
 
-  ),
+const meta = {
+  title: 'Lists/Tables',
+  component: WithborderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithborderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withborder: Story = {
+  name: 'With border',
 };

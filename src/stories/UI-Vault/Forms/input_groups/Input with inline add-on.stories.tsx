@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithInlineAddon: Story = {
-    name: 'Input with inline add-on',
-  render: () => (
-
-    <div>
+const InputWithInlineAddonComponent = () => (
+<div>
       <label htmlFor="company-website" className="block text-sm/6 font-medium text-white">
         Company website
       </label>
@@ -29,5 +18,17 @@ export const InputWithInlineAddon: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithInlineAddonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithInlineAddonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithInlineAddon: Story = {
+  name: 'Input with inline add-on',
+};

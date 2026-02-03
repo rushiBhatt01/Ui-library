@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithKeyboardShortcut: Story = {
-    name: 'Input with keyboard shortcut',
-  render: () => (
-
-    <div>
+const InputWithKeyboardShortcutComponent = () => (
+<div>
       <label htmlFor="search" className="block text-sm/6 font-medium text-white">
         Quick search
       </label>
@@ -32,5 +21,17 @@ export const InputWithKeyboardShortcut: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithKeyboardShortcutComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithKeyboardShortcutComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithKeyboardShortcut: Story = {
+  name: 'Input with keyboard shortcut',
+};

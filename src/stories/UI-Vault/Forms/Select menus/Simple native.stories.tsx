@@ -1,17 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Forms/Select menus',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleNative: Story = {
-    name: 'Simple native',
-  render: () => (
-    <>
+const SimpleNativeComponent = () => (
+<>
       <label htmlFor="location" className="block text-sm/6 font-medium text-white">
         Location
       </label>
@@ -32,5 +23,17 @@ export const SimpleNative: Story = {
         />
       </div>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Select menus',
+  component: SimpleNativeComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleNativeComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleNative: Story = {
+  name: 'Simple native',
+};

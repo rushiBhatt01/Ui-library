@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react'
 import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
 import { CalendarIcon, PaperClipIcon, TagIcon, UserCircleIcon } from '@heroicons/react/20/solid'
@@ -42,17 +42,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Forms/Textareas',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithTitleAndPillActions: Story = {
-    name: 'With title and pill actions',
-    render: () => {
+const WithTitleAndPillActionsComponent = () => {
         const [assigned, setAssigned] = useState(assignees[0])
         const [labelled, setLabelled] = useState(labels[0])
         const [dated, setDated] = useState(dueDates[0])
@@ -247,4 +237,16 @@ export const WithTitleAndPillActions: Story = {
             </form>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Textareas',
+  component: WithTitleAndPillActionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithTitleAndPillActionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithTitleAndPillActions: Story = {
+  name: 'With title and pill actions',
+};

@@ -1,6 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const tabs = [
+
+interface Tab {
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+const defaultTabs: Tab[] = [
   { name: 'My Account', href: '#', current: false },
   { name: 'Company', href: '#', current: false },
   { name: 'Team Members', href: '#', current: true },
@@ -11,19 +19,13 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Tabs',
-};
+export interface TabsInPillsProps {
+  tabs?: Tab[];
+  onTabChange?: (tab: Tab) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const TabsInPills: Story = {
-  name: 'Tabs in pills',
-  render: () => (
-
-    <div>
+const TabsInPillsComponent = ({ tabs = defaultTabs, onTabChange }: TabsInPillsProps) => (
+<div>
       <div className="grid grid-cols-1 sm:hidden">
         {/* Use an "onChange" listener to redirect the user to the selected tab URL. */}
         <select
@@ -47,6 +49,7 @@ export const TabsInPills: Story = {
               key={tab.name}
               href={tab.href}
               aria-current={tab.current ? 'page' : undefined}
+              onClick={(e) => { e.preventDefault(); onTabChange?.(tab); }}
               className={classNames(
                 tab.current ? 'bg-white/10 text-gray-200' : 'text-gray-400 hover:text-gray-200',
                 'rounded-md px-3 py-2 text-sm font-medium',
@@ -58,6 +61,21 @@ export const TabsInPills: Story = {
         </nav>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Tabs',
+  component: TabsInPillsComponent,
+  tags: ['autodocs'],
+  args: {
+    tabs: defaultTabs,
+    onTabChange: fn(),
+  },
+} satisfies Meta<typeof TabsInPillsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TabsInPills: Story = {
+  name: 'Tabs in pills',
+};

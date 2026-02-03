@@ -1,19 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { CheckIcon } from '@heroicons/react/24/outline'
 
-const meta: Meta = {
-  title: 'Overlays/Modal Dialogs',
-};
+export interface CenteredwithwidebuttonsProps {
+  title?: string;
+  description?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Centeredwithwidebuttons: Story = {
-  name: 'Centered with wide buttons',
-  render: () => {
+const CenteredwithwidebuttonsComponent = ({
+  title = 'Payment successful',
+  description = 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius aliquam laudantium explicabo pariatur iste dolorem animi vitae error totam. At sapiente aliquam accusamus facere veritatis.',
+  confirmLabel = 'Deactivate',
+  cancelLabel = 'Cancel',
+  onConfirm,
+  onCancel,
+}: CenteredwithwidebuttonsProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -42,12 +49,11 @@ export const Centeredwithwidebuttons: Story = {
                   </div>
                   <div className="mt-3 text-center sm:mt-5">
                     <DialogTitle as="h3" className="text-base font-semibold text-white">
-                      Payment successful
+                      {title}
                     </DialogTitle>
                     <div className="mt-2">
                       <p className="text-sm text-gray-400">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius aliquam laudantium explicabo
-                        pariatur iste dolorem animi vitae error totam. At sapiente aliquam accusamus facere veritatis.
+                        {description}
                       </p>
                     </div>
                   </div>
@@ -55,18 +61,18 @@ export const Centeredwithwidebuttons: Story = {
                 <div className="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onConfirm?.(); }}
                     className="inline-flex w-full justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:col-start-2"
                   >
-                    Deactivate
+                    {confirmLabel}
                   </button>
                   <button
                     type="button"
                     data-autofocus
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); onCancel?.(); }}
                     className="mt-3 inline-flex w-full justify-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-white/5 hover:bg-white/20 sm:col-start-1 sm:mt-0"
                   >
-                    Cancel
+                    {cancelLabel}
                   </button>
                 </div>
               </DialogPanel>
@@ -76,4 +82,24 @@ export const Centeredwithwidebuttons: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Modal Dialogs',
+  component: CenteredwithwidebuttonsComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Payment successful',
+    description: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius aliquam laudantium explicabo pariatur iste dolorem animi vitae error totam. At sapiente aliquam accusamus facere veritatis.',
+    confirmLabel: 'Deactivate',
+    cancelLabel: 'Cancel',
+    onConfirm: fn(),
+    onCancel: fn(),
+  },
+} satisfies Meta<typeof CenteredwithwidebuttonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Centeredwithwidebuttons: Story = {
+  name: 'Centered with wide buttons',
+};

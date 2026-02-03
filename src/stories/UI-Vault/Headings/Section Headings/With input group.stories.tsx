@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BarsArrowUpIcon, MagnifyingGlassIcon } from '@heroicons/react/16/solid'
 
-const meta: Meta = {
-  title: 'Headings/Section Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withinputgroup: Story = {
-  name: 'With input group',
-  render: () => (
-   
-
-    <div className="border-b border-white/10 pb-5 sm:flex sm:items-center sm:justify-between">
+const WithinputgroupComponent = () => (
+<div className="border-b border-white/10 pb-5 sm:flex sm:items-center sm:justify-between">
       <h3 className="text-base font-semibold text-white">Job Postings</h3>
       <div className="mt-3 flex sm:mt-0 sm:ml-4">
         <div className="-mr-px grid grow grid-cols-1 focus-within:relative">
@@ -40,5 +28,17 @@ export const Withinputgroup: Story = {
         </button>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Section Headings',
+  component: WithinputgroupComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithinputgroupComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withinputgroup: Story = {
+  name: 'With input group',
+};

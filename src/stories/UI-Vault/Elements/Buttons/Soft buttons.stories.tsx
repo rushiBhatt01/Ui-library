@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Buttons',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Softbuttons: Story = {
-  name: 'Soft buttons',
-  render: () => (
-
-    <>
+const SoftbuttonsComponent = () => (
+<>
       <button
         type="button"
         className="rounded-sm bg-indigo-500/20 px-2 py-1 text-xs font-semibold text-indigo-400 hover:bg-indigo-500/30"
@@ -44,6 +33,17 @@ export const Softbuttons: Story = {
         Button text
       </button>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Buttons',
+  component: SoftbuttonsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SoftbuttonsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Softbuttons: Story = {
+  name: 'Soft buttons',
+};

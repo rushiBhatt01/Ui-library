@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-    title: 'Feedback/Empty states',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithDashedBorder: Story = {
-    name: 'With dashed border',
-    render: () => (
-    <button
+const WithDashedBorderComponent = () => (
+<button
       type="button"
       className="relative block w-full rounded-lg border-2 border-dashed border-white/15 p-12 text-center hover:border-white/25 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
     >
@@ -31,6 +21,17 @@ export const WithDashedBorder: Story = {
       </svg>
       <span className="mt-2 block text-sm font-semibold text-white">Create a new database</span>
     </button>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Empty states',
+  component: WithDashedBorderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithDashedBorderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithDashedBorder: Story = {
+  name: 'With dashed border',
+};

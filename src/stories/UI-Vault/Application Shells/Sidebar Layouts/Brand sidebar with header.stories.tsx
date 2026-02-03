@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useState } from 'react'
 import {
@@ -47,17 +47,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Sidebar Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Brandsidebarwithheader: Story = {
-  name: 'Brand sidebar with header',
-  render: () => {
+const BrandsidebarwithheaderComponent = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -331,4 +321,16 @@ export const Brandsidebarwithheader: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Application Shells/Sidebar Layouts',
+  component: BrandsidebarwithheaderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof BrandsidebarwithheaderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Brandsidebarwithheader: Story = {
+  name: 'Brand sidebar with header',
 };

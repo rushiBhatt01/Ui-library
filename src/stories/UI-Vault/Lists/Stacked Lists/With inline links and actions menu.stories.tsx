@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
@@ -63,20 +63,8 @@ const people = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withinlinelinksandactionsmenu: Story = {
-  name: 'With inline links and actions menu',
-  render: () => (
-   
-
-    <ul role="list" className="divide-y divide-white/5">
+const WithinlinelinksandactionsmenuComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {people.map((person) => (
         <li key={person.email} className="flex justify-between gap-x-6 py-5">
           <div className="flex min-w-0 gap-x-4">
@@ -146,7 +134,17 @@ export const Withinlinelinksandactionsmenu: Story = {
         </li>
       ))}
     </ul>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: WithinlinelinksandactionsmenuComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithinlinelinksandactionsmenuComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withinlinelinksandactionsmenu: Story = {
+  name: 'With inline links and actions menu',
 };

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
@@ -31,17 +31,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Sidebar Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withoffwhitebackground: Story = {
-  name: 'With off-white background',
-  render: () => {
+const WithoffwhitebackgroundComponent = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -260,4 +250,16 @@ export const Withoffwhitebackground: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Application Shells/Sidebar Layouts',
+  component: WithoffwhitebackgroundComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithoffwhitebackgroundComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withoffwhitebackground: Story = {
+  name: 'With off-white background',
 };

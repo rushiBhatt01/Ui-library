@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import {
   CalendarIcon,
   ChartPieIcon,
@@ -8,7 +9,22 @@ import {
   UsersIcon,
 } from '@heroicons/react/24/outline'
 
-const navigation = [
+interface NavItem {
+  name: string;
+  href: string;
+  icon: React.ForwardRefExoticComponent<React.SVGProps<SVGSVGElement>>;
+  count?: string;
+  current: boolean;
+}
+
+interface SecondaryNavItem {
+  name: string;
+  href: string;
+  initial: string;
+  current: boolean;
+}
+
+const defaultNavigation: NavItem[] = [
   { name: 'Dashboard', href: '#', icon: HomeIcon, count: '5', current: true },
   { name: 'Team', href: '#', icon: UsersIcon, current: false },
   { name: 'Projects', href: '#', icon: FolderIcon, count: '12', current: false },
@@ -16,7 +32,7 @@ const navigation = [
   { name: 'Documents', href: '#', icon: DocumentDuplicateIcon, current: false },
   { name: 'Reports', href: '#', icon: ChartPieIcon, current: false },
 ]
-const secondaryNavigation = [
+const defaultSecondaryNavigation: SecondaryNavItem[] = [
   { name: 'Website redesign', href: '#', initial: 'W', current: false },
   { name: 'GraphQL API', href: '#', initial: 'G', current: false },
   { name: 'Customer migration guides', href: '#', initial: 'C', current: false },
@@ -27,20 +43,18 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
+export interface WithsecondarynavigationProps {
+  navigation?: NavItem[];
+  secondaryNavigation?: SecondaryNavItem[];
+  onNavigate?: (item: NavItem | SecondaryNavItem) => void;
+}
 
-const meta: Meta = {
-  title: 'Navigation/Vertical Navigation',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withsecondarynavigation: Story = {
-  name: 'With secondary navigation',
-  render: () => (
-
-    <nav aria-label="Sidebar" className="flex flex-1 flex-col">
+const WithsecondarynavigationComponent = ({
+  navigation = defaultNavigation,
+  secondaryNavigation = defaultSecondaryNavigation,
+  onNavigate,
+}: WithsecondarynavigationProps) => (
+<nav aria-label="Sidebar" className="flex flex-1 flex-col">
       <ul role="list" className="flex flex-1 flex-col gap-y-7">
         <li>
           <ul role="list" className="-mx-2 space-y-1">
@@ -52,6 +66,10 @@ export const Withsecondarynavigation: Story = {
                     item.current ? 'bg-white/5 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
                     'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
                   )}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.(item);
+                  }}
                 >
                   <item.icon
                     aria-hidden="true"
@@ -85,6 +103,10 @@ export const Withsecondarynavigation: Story = {
                     item.current ? 'bg-white/5 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
                     'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
                   )}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.(item);
+                  }}
                 >
                   <span
                     className={classNames(
@@ -104,6 +126,22 @@ export const Withsecondarynavigation: Story = {
         </li>
       </ul>
     </nav>
-  )
-}
+);
 
+const meta = {
+  title: 'Navigation/Vertical Navigation',
+  component: WithsecondarynavigationComponent,
+  tags: ['autodocs'],
+  args: {
+    navigation: defaultNavigation,
+    secondaryNavigation: defaultSecondaryNavigation,
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof WithsecondarynavigationComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withsecondarynavigation: Story = {
+  name: 'With secondary navigation',
+};

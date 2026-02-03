@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
    import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
@@ -24,20 +24,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Stacked Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbottomborder: Story = {
-  name: 'With bottom border',
-  render: () => (
-
-
-    <>
+const WithbottomborderComponent = () => (
+<>
       {/*
         This example requires updating your template:
 
@@ -196,5 +184,17 @@ export const Withbottomborder: Story = {
         </div>
       </div>
     </>
-  )
-}
+);
+
+const meta = {
+  title: 'Application Shells/Stacked Layouts',
+  component: WithbottomborderComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbottomborderComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbottomborder: Story = {
+  name: 'With bottom border',
+};

@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
 import {
@@ -38,7 +39,7 @@ const stats = [
   { name: 'Number of servers', value: '3' },
   { name: 'Success rate', value: '98.5%' },
 ]
-const statuses = { Completed: 'text-green-400 bg-green-400/10', Error: 'text-rose-400 bg-rose-400/10' }
+const statuses: Record<string, string> = { Completed: 'text-green-400 bg-green-400/10', Error: 'text-rose-400 bg-rose-400/10' }
 const activityItems = [
   {
     user: {
@@ -150,17 +151,21 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Page Examples/Detail Screens',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Sidebar: Story = {
-  name: 'Sidebar',
-  render: () => {
+const SidebarComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  pageTitle = 'Latest activity',
+  userName = 'Tom Cook',
+  userImageUrl = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  onNavigate,
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  pageTitle?: string;
+  userName?: string;
+  userImageUrl?: string;
+  onNavigate?: () => void;
+}) => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -198,8 +203,8 @@ export const Sidebar: Story = {
                 <div className="relative flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 ring ring-white/10 before:pointer-events-none before:absolute before:inset-0 before:bg-black/10">
                   <div className="relative flex h-16 shrink-0 items-center">
                     <img
-                      alt="Your Company"
-                      src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                      alt={companyName}
+                      src={companyLogoUrl}
                       className="h-8 w-auto"
                     />
                   </div>
@@ -211,6 +216,7 @@ export const Sidebar: Story = {
                             <li key={item.name}>
                               <a
                                 href={item.href}
+                                onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                                 className={classNames(
                                   item.current
                                     ? 'bg-white/5 text-white'
@@ -238,6 +244,7 @@ export const Sidebar: Story = {
                             <li key={team.name}>
                               <a
                                 href={team.href}
+                                onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                                 className={classNames(
                                   team.current
                                     ? 'bg-white/5 text-white'
@@ -264,15 +271,16 @@ export const Sidebar: Story = {
                       <li className="-mx-6 mt-auto">
                         <a
                           href="#"
+                          onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                           className="flex items-center gap-x-4 px-6 py-3 text-sm/6 font-semibold text-white hover:bg-white/5"
                         >
                           <img
                             alt=""
-                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                            src={userImageUrl}
                             className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                           />
                           <span className="sr-only">Your profile</span>
-                          <span aria-hidden="true">Tom Cook</span>
+                          <span aria-hidden="true">{userName}</span>
                         </a>
                       </li>
                     </ul>
@@ -288,8 +296,8 @@ export const Sidebar: Story = {
             <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black/10 px-6 ring-1 ring-white/5">
               <div className="flex h-16 shrink-0 items-center">
                 <img
-                  alt="Your Company"
-                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                  alt={companyName}
+                  src={companyLogoUrl}
                   className="h-8 w-auto"
                 />
               </div>
@@ -301,6 +309,7 @@ export const Sidebar: Story = {
                         <li key={item.name}>
                           <a
                             href={item.href}
+                            onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                             className={classNames(
                               item.current ? 'bg-white/5 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
@@ -326,6 +335,7 @@ export const Sidebar: Story = {
                         <li key={team.name}>
                           <a
                             href={team.href}
+                            onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                             className={classNames(
                               team.current ? 'bg-white/5 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold',
@@ -350,15 +360,16 @@ export const Sidebar: Story = {
                   <li className="-mx-6 mt-auto">
                     <a
                       href="#"
+                      onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                       className="flex items-center gap-x-4 px-6 py-3 text-sm/6 font-semibold text-white hover:bg-white/5"
                     >
                       <img
                         alt=""
-                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                        src={userImageUrl}
                         className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                       />
                       <span className="sr-only">Your profile</span>
-                      <span aria-hidden="true">Tom Cook</span>
+                      <span aria-hidden="true">{userName}</span>
                     </a>
                   </li>
                 </ul>
@@ -400,7 +411,7 @@ export const Sidebar: Story = {
                   >
                     {secondaryNavigation.map((item) => (
                       <li key={item.name}>
-                        <a href={item.href} className={item.current ? 'text-indigo-400' : ''}>
+                        <a href={item.href} onClick={(e) => { e.preventDefault(); onNavigate?.(); }} className={item.current ? 'text-indigo-400' : ''}>
                           {item.name}
                         </a>
                       </li>
@@ -450,7 +461,7 @@ export const Sidebar: Story = {
 
               {/* Activity list */}
               <div className="border-t border-white/10 pt-11">
-                <h2 className="px-4 text-base/7 font-semibold text-white sm:px-6 lg:px-8">Latest activity</h2>
+                <h2 className="px-4 text-base/7 font-semibold text-white sm:px-6 lg:px-8">{pageTitle}</h2>
                 <table className="mt-6 w-full text-left whitespace-nowrap">
                   <colgroup>
                     <col className="w-full sm:w-4/12" />
@@ -530,4 +541,24 @@ export const Sidebar: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Page Examples/Detail Screens',
+  component: SidebarComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    pageTitle: 'Latest activity',
+    userName: 'Tom Cook',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof SidebarComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Sidebar: Story = {
+  name: 'Sidebar',
 };

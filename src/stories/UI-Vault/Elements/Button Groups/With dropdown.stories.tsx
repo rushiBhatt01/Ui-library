@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 
@@ -8,19 +8,8 @@ const items = [
   { name: 'Export PDF', href: '#' },
 ]
 
-const meta: Meta = {
-  title: 'Elements/Button Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withdropdown: Story = {
-  name: 'With dropdown',
-  render: () => (
-  
-    <div className="inline-flex rounded-md">
+const WithdropdownComponent = () => (
+<div className="inline-flex rounded-md">
       <button
         type="button"
         className="relative inline-flex items-center rounded-l-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring-1 inset-ring-gray-700 hover:bg-white/20 focus:z-10"
@@ -51,6 +40,17 @@ export const Withdropdown: Story = {
         </MenuItems>
       </Menu>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Button Groups',
+  component: WithdropdownComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithdropdownComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withdropdown: Story = {
+  name: 'With dropdown',
+};

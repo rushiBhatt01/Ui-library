@@ -1,17 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
   import { EnvelopeIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const InputWithLeadingIcon: Story = {
-    name: 'Input with leading icon',
-  render: () => (
-    <div>
+const InputWithLeadingIconComponent = () => (
+<div>
       <label htmlFor="email" className="block text-sm/6 font-medium text-white">
         Email
       </label>
@@ -29,5 +20,17 @@ export const InputWithLeadingIcon: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputWithLeadingIconComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputWithLeadingIconComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputWithLeadingIcon: Story = {
+  name: 'Input with leading icon',
+};

@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import {
   Combobox,
   ComboboxInput,
@@ -32,17 +33,17 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Navigation/Command Palettes',
-};
+export interface WithFooterCommandPaletteProps {
+  placeholder?: string;
+  emptyMessage?: string;
+  onSelect?: (item: unknown) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withfooter: Story = {
-  name: 'With footer',
-  render: () => {
+const WithfooterComponent = ({
+  placeholder = 'Search...',
+  emptyMessage = "We couldn't find anything with that term. Please try again.",
+  onSelect,
+}: WithFooterCommandPaletteProps) => {
     const [open, setOpen] = useState(true)
     const [rawQuery, setRawQuery] = useState('')
     const query = rawQuery.toLowerCase().replace(/^[#>]/, '')
@@ -83,6 +84,7 @@ export const Withfooter: Story = {
             <Combobox
               onChange={(item: { url: string } | null) => {
                 if (item) {
+                  onSelect?.(item)
                   window.location.href = item.url
                 }
               }}
@@ -91,7 +93,7 @@ export const Withfooter: Story = {
                 <ComboboxInput
                   autoFocus
                   className="col-start-1 row-start-1 h-12 w-full bg-gray-900 pr-4 pl-11 text-base text-white outline-hidden placeholder:text-gray-500 sm:text-sm"
-                  placeholder="Search..."
+                  placeholder={placeholder}
                   onChange={(event) => setRawQuery(event.target.value)}
                   onBlur={() => setRawQuery('')}
                 />
@@ -168,7 +170,7 @@ export const Withfooter: Story = {
                 <div className="px-6 py-14 text-center text-sm sm:px-14">
                   <ExclamationTriangleIcon className="mx-auto size-6 text-gray-400" aria-hidden="true" />
                   <p className="mt-4 font-semibold text-white">No results found</p>
-                  <p className="mt-2 text-gray-400">We couldn't find anything with that term. Please try again.</p>
+                  <p className="mt-2 text-gray-400">{emptyMessage}</p>
                 </div>
               )}
 
@@ -209,4 +211,21 @@ export const Withfooter: Story = {
       </Dialog>
     )
   }
-}
+
+const meta = {
+  title: 'Navigation/Command Palettes',
+  component: WithfooterComponent,
+  tags: ['autodocs'],
+  args: {
+    placeholder: 'Search...',
+    emptyMessage: "We couldn't find anything with that term. Please try again.",
+    onSelect: fn(),
+  },
+} satisfies Meta<typeof WithfooterComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withfooter: Story = {
+  name: 'With footer',
+};

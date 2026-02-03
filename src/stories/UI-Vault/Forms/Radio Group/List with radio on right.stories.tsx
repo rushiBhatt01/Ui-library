@@ -1,24 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const accounts = [
   { id: 'checking', name: 'Checking', description: 'CIBC ••••6610' },
   { id: 'savings', name: 'Savings', description: 'Bank of America ••••0149' },
   { id: 'mastercard', name: 'Mastercard', description: 'Capital One ••••7877' },
 ]
 
-
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const ListWithRadioOnRight: Story = {
-    name: 'List with radio on right',
-    render: () => (
-        
-    <fieldset>
+const ListWithRadioOnRightComponent = () => (
+<fieldset>
       <legend className="text-sm/6 font-semibold text-white">Transfer funds</legend>
       <p className="mt-1 text-sm/6 text-gray-400">Transfer your balance to your bank account.</p>
       <div className="mt-2.5 divide-y divide-white/10">
@@ -46,6 +34,17 @@ export const ListWithRadioOnRight: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: ListWithRadioOnRightComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ListWithRadioOnRightComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ListWithRadioOnRight: Story = {
+  name: 'List with radio on right',
+};

@@ -1,18 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 import { ChevronDownIcon } from '@heroicons/react/16/solid'
-const meta: Meta = {
-    title: 'Forms',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const TwoColumnWithCards: Story = {
-    name: 'Two-column with cards',
-    render: () => (
-        <div className="divide-y divide-white/10">
+const TwoColumnWithCardsComponent = () => (
+<div className="divide-y divide-white/10">
             <div className="grid grid-cols-1 gap-x-8 gap-y-8 py-10 md:grid-cols-3">
                 <div className="px-4 sm:px-0">
                     <h2 className="text-base/7 font-semibold text-white">Profile</h2>
@@ -458,6 +449,17 @@ export const TwoColumnWithCards: Story = {
                 </form>
             </div>
         </div>
-    )
-}
+);
 
+const meta = {
+  title: 'Forms',
+  component: TwoColumnWithCardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof TwoColumnWithCardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const TwoColumnWithCards: Story = {
+  name: 'Two-column with cards',
+};

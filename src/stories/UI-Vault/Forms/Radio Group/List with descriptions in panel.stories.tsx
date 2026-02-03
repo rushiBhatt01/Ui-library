@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const settings = [
   { id: 'public', name: 'Public access', description: 'This project would be available to anyone who has the link' },
   {
@@ -9,20 +9,8 @@ const settings = [
   { id: 'private-to-you', name: 'Private to you', description: 'You are the only one able to access this project' },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-
-export const ListWithDescriptionsInPanel: Story = {
-    name: 'List with descriptions in panel',
-    render: () => (
-    
-    <fieldset aria-label="Privacy setting" className="-space-y-px rounded-md bg-gray-800/50">
+const ListWithDescriptionsInPanelComponent = () => (
+<fieldset aria-label="Privacy setting" className="-space-y-px rounded-md bg-gray-800/50">
       {settings.map((setting) => (
         <label
           key={setting.id}
@@ -48,6 +36,17 @@ export const ListWithDescriptionsInPanel: Story = {
         </label>
       ))}
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: ListWithDescriptionsInPanelComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof ListWithDescriptionsInPanelComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ListWithDescriptionsInPanel: Story = {
+  name: 'List with descriptions in panel',
+};

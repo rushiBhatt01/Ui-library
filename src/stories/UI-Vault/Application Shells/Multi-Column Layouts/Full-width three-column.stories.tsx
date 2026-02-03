@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
@@ -31,17 +31,7 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Application Shells/Multi-Column Layouts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidththreecolumn: Story = {
-  name: 'Full-width three-column',
-  render: () => {
+const FullwidththreecolumnComponent = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false)
     return (
 
@@ -267,4 +257,16 @@ export const Fullwidththreecolumn: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Application Shells/Multi-Column Layouts',
+  component: FullwidththreecolumnComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FullwidththreecolumnComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidththreecolumn: Story = {
+  name: 'Full-width three-column',
 };

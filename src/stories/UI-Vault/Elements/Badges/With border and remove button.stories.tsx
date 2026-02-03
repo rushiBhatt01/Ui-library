@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Elements/Badges',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withborderandremovebutton: Story = {
-  name: 'With border and remove button',
-  render: () => (
-    <>
+const WithborderandremovebuttonComponent = () => (
+<>
       <span className="inline-flex items-center gap-x-0.5 rounded-md bg-gray-400/10 px-2 py-1 text-xs font-medium text-gray-400 inset-ring inset-ring-gray-400/20">
         Badge
         <button type="button" className="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-500/30">
@@ -93,6 +83,17 @@ export const Withborderandremovebutton: Story = {
         </button>
       </span>
     </>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Badges',
+  component: WithborderandremovebuttonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithborderandremovebuttonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withborderandremovebutton: Story = {
+  name: 'With border and remove button',
+};

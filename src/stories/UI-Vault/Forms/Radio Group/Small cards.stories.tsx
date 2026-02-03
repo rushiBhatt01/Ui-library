@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
         const memoryOptions = [
   { id: '4gb', name: '4 GB', inStock: true },
@@ -9,19 +9,8 @@ import type { Meta, StoryObj } from '@storybook/react';
   { id: '128gb', name: '128 GB', inStock: false },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SmallCards: Story = {
-    name: 'Small cards',
-    render: () => (
-
-    <fieldset aria-label="Choose a memory option">
+const SmallCardsComponent = () => (
+<fieldset aria-label="Choose a memory option">
       <div className="flex items-center justify-between">
         <div className="text-sm/6 font-medium text-white">RAM</div>
         <a href="#" className="text-sm/6 font-medium text-indigo-400 hover:text-indigo-300">
@@ -48,6 +37,17 @@ export const SmallCards: Story = {
         ))}
       </div>
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: SmallCardsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SmallCardsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SmallCards: Story = {
+  name: 'Small cards',
+};

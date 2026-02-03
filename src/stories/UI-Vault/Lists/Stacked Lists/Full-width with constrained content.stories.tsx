@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
 
 const people = [
@@ -61,21 +61,9 @@ const people = [
     lastSeen: null,
   },
 ]
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Fullwidthwithconstrainedcontent: Story = {
-  name: 'Full-width with constrained content',
-  render: () => (
-    
-
-
-    <ul role="list" className="divide-y divide-white/5">
+const FullwidthwithconstrainedcontentComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {people.map((person) => (
         <li key={person.email} className="relative py-5 hover:bg-white/2.5">
           <div className="px-4 sm:px-6 lg:px-8">
@@ -123,7 +111,17 @@ export const Fullwidthwithconstrainedcontent: Story = {
         </li>
       ))}
     </ul>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: FullwidthwithconstrainedcontentComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof FullwidthwithconstrainedcontentComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Fullwidthwithconstrainedcontent: Story = {
+  name: 'Full-width with constrained content',
 };

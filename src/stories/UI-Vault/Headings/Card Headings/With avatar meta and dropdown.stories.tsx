@@ -1,21 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { CodeBracketIcon, EllipsisVerticalIcon, FlagIcon, StarIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Headings/Card Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withavatarmetaanddropdown: Story = {
-  name: 'With avatar meta and dropdown',
-  render: () => (
-   
-
-    <div className="px-4 py-5 sm:px-6">
+const WithavatarmetaanddropdownComponent = () => (
+<div className="px-4 py-5 sm:px-6">
       <div className="flex space-x-3">
         <div className="shrink-0">
           <img
@@ -82,5 +70,17 @@ export const Withavatarmetaanddropdown: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Card Headings',
+  component: WithavatarmetaanddropdownComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithavatarmetaanddropdownComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withavatarmetaanddropdown: Story = {
+  name: 'With avatar meta and dropdown',
+};

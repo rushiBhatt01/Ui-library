@@ -1,20 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
   import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Elements/Dropdowns',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withminimalmenuicon: Story = {
-  name: 'With minimal menu icon',
-  render: () => (
-
-    <Menu as="div" className="relative inline-block">
+const WithminimalmenuiconComponent = () => (
+<Menu as="div" className="relative inline-block">
       <MenuButton className="flex items-center rounded-full text-gray-400 hover:text-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
         <span className="sr-only">Open options</span>
         <EllipsisVerticalIcon aria-hidden="true" className="size-5" />
@@ -62,6 +51,17 @@ export const Withminimalmenuicon: Story = {
         </div>
       </MenuItems>
     </Menu>
-  )
-}
+);
 
+const meta = {
+  title: 'Elements/Dropdowns',
+  component: WithminimalmenuiconComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithminimalmenuiconComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withminimalmenuicon: Story = {
+  name: 'With minimal menu icon',
+};

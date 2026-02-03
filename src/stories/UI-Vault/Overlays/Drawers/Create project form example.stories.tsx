@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
@@ -42,17 +43,19 @@ const team = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface CreateProjectFormExampleDrawerProps {
+  title?: string;
+  description?: string;
+  onClose?: () => void;
+  onSave?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Createprojectformexample: Story = {
-  name: 'Create project form example',
-  render: () => {
+const CreateprojectformexampleComponent = ({
+  title = 'New project',
+  description = 'Get started by filling in the information below to create your new project.',
+  onClose,
+  onSave,
+}: CreateProjectFormExampleDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -77,11 +80,11 @@ export const Createprojectformexample: Story = {
                     <div className="h-0 flex-1 overflow-y-auto">
                       <div className="bg-indigo-800 px-4 py-6 sm:px-6">
                         <div className="flex items-center justify-between">
-                          <DialogTitle className="text-base font-semibold text-white">New project</DialogTitle>
+                          <DialogTitle className="text-base font-semibold text-white">{title}</DialogTitle>
                           <div className="ml-3 flex h-7 items-center">
                             <button
                               type="button"
-                              onClick={() => setOpen(false)}
+                              onClick={() => { setOpen(false); onClose?.(); }}
                               className="relative rounded-md text-indigo-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                             >
                               <span className="absolute -inset-2.5" />
@@ -92,7 +95,7 @@ export const Createprojectformexample: Story = {
                         </div>
                         <div className="mt-1">
                           <p className="text-sm text-indigo-300">
-                            Get started by filling in the information below to create your new project.
+                            {description}
                           </p>
                         </div>
                       </div>
@@ -254,13 +257,14 @@ export const Createprojectformexample: Story = {
                     <div className="flex shrink-0 justify-end px-4 py-4">
                       <button
                         type="button"
-                        onClick={() => setOpen(false)}
+                        onClick={() => { setOpen(false); onClose?.(); }}
                         className="rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-gray-100 inset-ring inset-ring-white/5 hover:bg-white/20"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
+                        onClick={() => { onSave?.(); }}
                         className="ml-4 inline-flex justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       >
                         Save
@@ -275,4 +279,22 @@ export const Createprojectformexample: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: CreateprojectformexampleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'New project',
+    description: 'Get started by filling in the information below to create your new project.',
+    onClose: fn(),
+    onSave: fn(),
+  },
+} satisfies Meta<typeof CreateprojectformexampleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Createprojectformexample: Story = {
+  name: 'Create project form example',
+};

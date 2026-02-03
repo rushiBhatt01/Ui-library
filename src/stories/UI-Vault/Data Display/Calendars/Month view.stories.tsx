@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -83,21 +83,9 @@ const days = [
   { date: '2022-02-05', events: [] },
   { date: '2022-02-06', events: [] },
 ]
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Monthview: Story = {
-  name: 'Month view',
-  render: () => (
-    
-
-
-    <div className="lg:flex lg:h-full lg:flex-col">
+const MonthviewComponent = () => (
+<div className="lg:flex lg:h-full lg:flex-col">
       <header className="flex items-center justify-between border-b border-white/10 bg-gray-800/50 px-6 py-4 lg:flex-none">
         <h1 className="text-base font-semibold text-white">
           <time dateTime="2022-01">January 2022</time>
@@ -372,7 +360,17 @@ export const Monthview: Story = {
         </ol>
       </div>
     </div>
- 
+);
 
-  ),
+const meta = {
+  title: 'Data Display/Calendars',
+  component: MonthviewComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof MonthviewComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Monthview: Story = {
+  name: 'Month view',
 };

@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
@@ -13,20 +14,20 @@ function classNames(...classes: (string | boolean | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-    title: 'Navigation/Navbars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleWithMenuButtonOnLeft: Story = {
-    name: 'Simple with menu button on left',
-    render: () => (
-
-
-        <Disclosure
+const SimpleWithMenuButtonOnLeftComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  userImageUrl = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  onNavigate = () => {},
+  onNotifications = () => {},
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  userImageUrl?: string;
+  onNavigate?: () => void;
+  onNotifications?: () => void;
+}) => (
+<Disclosure
             as="nav"
             className="relative bg-gray-800/50 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10"
         >
@@ -44,8 +45,8 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                     <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
                         <div className="flex shrink-0 items-center">
                             <img
-                                alt="Your Company"
-                                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                                alt={companyName}
+                                src={companyLogoUrl}
                                 className="h-8 w-auto"
                             />
                         </div>
@@ -55,6 +56,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                                     <a
                                         key={item.name}
                                         href={item.href}
+                                        onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                         aria-current={item.current ? 'page' : undefined}
                                         className={classNames(
                                             item.current ? 'bg-gray-950/50 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
@@ -70,6 +72,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                     <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
                         <button
                             type="button"
+                            onClick={onNotifications}
                             className="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500"
                         >
                             <span className="absolute -inset-1.5" />
@@ -84,7 +87,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                                 <span className="sr-only">Open user menu</span>
                                 <img
                                     alt=""
-                                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                    src={userImageUrl}
                                     className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                                 />
                             </MenuButton>
@@ -96,6 +99,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                                 <MenuItem>
                                     <a
                                         href="#"
+                                        onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                         className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                                     >
                                         Your profile
@@ -104,6 +108,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                                 <MenuItem>
                                     <a
                                         href="#"
+                                        onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                         className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                                     >
                                         Settings
@@ -112,6 +117,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                                 <MenuItem>
                                     <a
                                         href="#"
+                                        onClick={(e) => { e.preventDefault(); onNavigate(); }}
                                         className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                                     >
                                         Sign out
@@ -130,6 +136,7 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                             key={item.name}
                             as="a"
                             href={item.href}
+                            onClick={(e: React.MouseEvent) => { e.preventDefault(); onNavigate(); }}
                             aria-current={item.current ? 'page' : undefined}
                             className={classNames(
                                 item.current ? 'bg-gray-950/50 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
@@ -142,5 +149,24 @@ export const SimpleWithMenuButtonOnLeft: Story = {
                 </div>
             </DisclosurePanel>
         </Disclosure>
-    )
-}
+);
+
+const meta = {
+  title: 'Navigation/Navbars',
+  component: SimpleWithMenuButtonOnLeftComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    onNavigate: fn(),
+    onNotifications: fn(),
+  },
+} satisfies Meta<typeof SimpleWithMenuButtonOnLeftComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleWithMenuButtonOnLeft: Story = {
+  name: 'Simple with menu button on left',
+};

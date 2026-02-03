@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   CalendarIcon,
   ChevronLeftIcon,
@@ -105,20 +105,8 @@ const days = [
   { date: '2022-02-06' },
 ]
 
-const meta: Meta = {
-  title: 'Data Display/Calendars',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Smallwithmeetings: Story = {
-  name: 'Small with meetings',
-  render: () => (
-    
-
-    <div>
+const SmallwithmeetingsComponent = () => (
+<div>
       <h2 className="text-base font-semibold text-white">Upcoming meetings</h2>
       <div className="lg:grid lg:grid-cols-12 lg:gap-x-16">
         <div className="mt-10 text-center lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:mt-9 xl:col-start-9">
@@ -241,6 +229,17 @@ export const Smallwithmeetings: Story = {
         </ol>
       </div>
     </div>
-  
-  ),
+);
+
+const meta = {
+  title: 'Data Display/Calendars',
+  component: SmallwithmeetingsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SmallwithmeetingsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Smallwithmeetings: Story = {
+  name: 'Small with meetings',
 };

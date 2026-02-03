@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  import { CheckCircleIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Feedback/Alerts',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithActions: Story = {
-    name: 'With actions',
-    render: () => (
-      
-    <div className="rounded-md bg-green-500/10 p-4 outline outline-green-500/20">
+const WithActionsComponent = () => (
+<div className="rounded-md bg-green-500/10 p-4 outline outline-green-500/20">
       <div className="flex">
         <div className="shrink-0">
           <CheckCircleIcon aria-hidden="true" className="size-5 text-green-400" />
@@ -42,6 +31,17 @@ export const WithActions: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Feedback/Alerts',
+  component: WithActionsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithActionsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithActions: Story = {
+  name: 'With actions',
+};

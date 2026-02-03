@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Bars3Icon } from '@heroicons/react/20/solid'
@@ -31,17 +32,23 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Page Examples/Settings Screens',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Stacked: Story = {
-  name: 'Stacked',
-  render: () => {
+const StackedComponent = ({
+  companyName = 'Your Company',
+  companyLogoUrl = 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+  pageTitle = 'General Settings',
+  userName = 'Tom Cook',
+  userEmail = 'tom.cook@example.com',
+  userImageUrl = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+  onNavigate,
+}: {
+  companyName?: string;
+  companyLogoUrl?: string;
+  pageTitle?: string;
+  userName?: string;
+  userEmail?: string;
+  userImageUrl?: string;
+  onNavigate?: () => void;
+}) => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     return (
 
@@ -54,14 +61,14 @@ export const Stacked: Story = {
                 <Bars3Icon aria-hidden="true" className="size-5 text-white" />
               </button>
               <img
-                alt="Your Company"
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                alt={companyName}
+                src={companyLogoUrl}
                 className="h-8 w-auto"
               />
             </div>
             <nav className="hidden md:flex md:gap-x-11 md:text-sm/6 md:font-semibold md:text-gray-300">
               {navigation.map((item, itemIdx) => (
-                <a key={itemIdx} href={item.href}>
+                <a key={itemIdx} href={item.href} onClick={(e) => { e.preventDefault(); onNavigate?.(); }}>
                   {item.name}
                 </a>
               ))}
@@ -71,11 +78,11 @@ export const Stacked: Story = {
                 <span className="sr-only">View notifications</span>
                 <BellIcon aria-hidden="true" className="size-6" />
               </button>
-              <a href="#" className="-m-1.5 p-1.5">
+              <a href="#" onClick={(e) => { e.preventDefault(); onNavigate?.(); }} className="-m-1.5 p-1.5">
                 <span className="sr-only">Your profile</span>
                 <img
                   alt=""
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                  src={userImageUrl}
                   className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                 />
               </a>
@@ -91,10 +98,10 @@ export const Stacked: Story = {
                 </button>
                 <div className="-ml-0.5">
                   <a href="#" className="-m-1.5 block p-1.5">
-                    <span className="sr-only">Your Company</span>
+                    <span className="sr-only">{companyName}</span>
                     <img
                       alt=""
-                      src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                      src={companyLogoUrl}
                       className="h-8 w-auto"
                     />
                   </a>
@@ -105,6 +112,7 @@ export const Stacked: Story = {
                   <a
                     key={item.name}
                     href={item.href}
+                    onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                     className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5"
                   >
                     {item.name}
@@ -116,7 +124,7 @@ export const Stacked: Story = {
         </header>
 
         <div className="mx-auto max-w-7xl pt-16 lg:flex lg:gap-x-16 lg:px-8">
-          <h1 className="sr-only">General Settings</h1>
+          <h1 className="sr-only">{pageTitle}</h1>
 
           <aside className="flex overflow-x-auto border-b border-white/10 py-4 lg:block lg:w-64 lg:flex-none lg:border-0 lg:py-20">
             <nav className="flex-none px-4 sm:px-6 lg:px-0">
@@ -125,6 +133,7 @@ export const Stacked: Story = {
                   <li key={item.name}>
                     <a
                       href={item.href}
+                      onClick={(e) => { e.preventDefault(); onNavigate?.(); }}
                       className={classNames(
                         item.current ? 'bg-white/5 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white',
                         'group flex gap-x-3 rounded-md py-2 pr-3 pl-2 text-sm/6 font-semibold',
@@ -157,7 +166,7 @@ export const Stacked: Story = {
                   <div className="py-6 sm:flex">
                     <dt className="font-medium text-white sm:w-64 sm:flex-none sm:pr-6">Full name</dt>
                     <dd className="mt-1 flex justify-between gap-x-6 sm:mt-0 sm:flex-auto">
-                      <div className="text-gray-300">Tom Cook</div>
+                      <div className="text-gray-300">{userName}</div>
                       <button type="button" className="font-semibold text-indigo-400 hover:text-indigo-300">
                         Update
                       </button>
@@ -166,7 +175,7 @@ export const Stacked: Story = {
                   <div className="py-6 sm:flex">
                     <dt className="font-medium text-white sm:w-64 sm:flex-none sm:pr-6">Email address</dt>
                     <dd className="mt-1 flex justify-between gap-x-6 sm:mt-0 sm:flex-auto">
-                      <div className="text-gray-300">tom.cook@example.com</div>
+                      <div className="text-gray-300">{userEmail}</div>
                       <button type="button" className="font-semibold text-indigo-400 hover:text-indigo-300">
                         Update
                       </button>
@@ -278,4 +287,25 @@ export const Stacked: Story = {
       </>
     )
   }
+
+const meta = {
+  title: 'Page Examples/Settings Screens',
+  component: StackedComponent,
+  tags: ['autodocs'],
+  args: {
+    companyName: 'Your Company',
+    companyLogoUrl: 'https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500',
+    pageTitle: 'General Settings',
+    userName: 'Tom Cook',
+    userEmail: 'tom.cook@example.com',
+    userImageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
+    onNavigate: fn(),
+  },
+} satisfies Meta<typeof StackedComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Stacked: Story = {
+  name: 'Stacked',
 };

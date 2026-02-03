@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const plans = [
   { id: 'startup', name: 'Startup', priceMonthly: '$29', priceYearly: '$290', limit: 'Up to 5 active job postings' },
   { id: 'business', name: 'Business', priceMonthly: '$99', priceYearly: '$990', limit: 'Up to 25 active job postings' },
@@ -11,20 +11,8 @@ const plans = [
   },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Radio Group',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const SimpleTable: Story = {
-    name: 'Simple table',
-    render: () => (
-        
-
-    <fieldset aria-label="Pricing plans" className="relative -space-y-px rounded-md bg-gray-800/50">
+const SimpleTableComponent = () => (
+<fieldset aria-label="Pricing plans" className="relative -space-y-px rounded-md bg-gray-800/50">
       {plans.map((plan) => (
         <label
           key={plan.id}
@@ -52,6 +40,17 @@ export const SimpleTable: Story = {
         </label>
       ))}
     </fieldset>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Radio Group',
+  component: SimpleTableComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleTableComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const SimpleTable: Story = {
+  name: 'Simple table',
+};

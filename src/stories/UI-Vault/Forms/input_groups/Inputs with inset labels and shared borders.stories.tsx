@@ -1,17 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Forms/Input Groups',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const InputsWithInsetLabelsAndSharedBorders: Story = {
-    name: 'Inputs with inset labels and shared borders',
-  render: () => (
-    <div className="-space-y-px">
+const InputsWithInsetLabelsAndSharedBordersComponent = () => (
+<div className="-space-y-px">
       <div className="rounded-t-md bg-white/5 px-3 pt-2.5 pb-1.5 outline-1 -outline-offset-1 outline-gray-700 focus-within:relative focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-500">
         <label htmlFor="name" className="block text-xs font-medium text-gray-200">
           Name
@@ -37,5 +27,17 @@ export const InputsWithInsetLabelsAndSharedBorders: Story = {
         />
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Forms/Input Groups',
+  component: InputsWithInsetLabelsAndSharedBordersComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof InputsWithInsetLabelsAndSharedBordersComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const InputsWithInsetLabelsAndSharedBorders: Story = {
+  name: 'Inputs with inset labels and shared borders',
+};

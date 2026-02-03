@@ -1,20 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PaperClipIcon } from '@heroicons/react/20/solid';
-const meta: Meta = {
-  title: 'Data Display/Description Lists',
-};
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Leftalignedincard: Story = {
-  name: 'Left-aligned in card',
-  render: () => (
-
-
-
-    <div className="overflow-hidden bg-gray-800/50 inset-ring inset-ring-white/10 sm:rounded-lg">
+const LeftalignedincardComponent = () => (
+<div className="overflow-hidden bg-gray-800/50 inset-ring inset-ring-white/10 sm:rounded-lg">
       <div className="px-4 py-6 sm:px-6">
         <h3 className="text-base/7 font-semibold text-white">Applicant Information</h3>
         <p className="mt-1 max-w-2xl text-sm/6 text-gray-300">Personal details and application.</p>
@@ -83,7 +71,17 @@ export const Leftalignedincard: Story = {
         </dl>
       </div>
     </div>
+);
 
+const meta = {
+  title: 'Data Display/Description Lists',
+  component: LeftalignedincardComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof LeftalignedincardComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Leftalignedincard: Story = {
+  name: 'Left-aligned in card',
 };

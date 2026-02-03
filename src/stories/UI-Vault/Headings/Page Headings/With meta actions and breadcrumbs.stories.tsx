@@ -1,19 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-  title: 'Headings/Page Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withmetaactionsandbreadcrumbs: Story = {
-  name: 'With meta actions and breadcrumbs',
-  render: () => (
-
-    <div>
+const WithmetaactionsandbreadcrumbsComponent = () => (
+<div>
       <div>
         <nav aria-label="Back" className="sm:hidden">
           <a href="#" className="flex items-center text-sm font-medium text-gray-400 hover:text-gray-300">
@@ -71,5 +60,17 @@ export const Withmetaactionsandbreadcrumbs: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Page Headings',
+  component: WithmetaactionsandbreadcrumbsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithmetaactionsandbreadcrumbsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withmetaactionsandbreadcrumbs: Story = {
+  name: 'With meta actions and breadcrumbs',
+};

@@ -1,21 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 import { AtSymbolIcon, CodeBracketIcon, LinkIcon } from '@heroicons/react/20/solid'
 
-const meta: Meta = {
-    title: 'Forms/Textareas',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithPreviewButton: Story = {
-    name: 'With preview button',
-    render: () => (
-        
-
-    <form action="#">
+const WithPreviewButtonComponent = () => (
+<form action="#">
       <TabGroup>
         <div className="group flex items-center">
           <TabList className="flex gap-2">
@@ -90,6 +78,17 @@ export const WithPreviewButton: Story = {
         </button>
       </div>
     </form>
-  )
-}
+);
 
+const meta = {
+  title: 'Forms/Textareas',
+  component: WithPreviewButtonComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithPreviewButtonComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithPreviewButton: Story = {
+  name: 'With preview button',
+};

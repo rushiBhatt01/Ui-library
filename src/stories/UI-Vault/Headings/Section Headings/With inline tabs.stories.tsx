@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
  const tabs = [
   { name: 'Open', href: '#', current: true },
   { name: 'Closed', href: '#', current: false },
@@ -8,20 +8,8 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Headings/Section Headings',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withinlinetabs: Story = {
-  name: 'With inline tabs',
-  render: () => (
-  
-
-    <div className="border-b border-white/10">
+const WithinlinetabsComponent = () => (
+<div className="border-b border-white/10">
       <div className="sm:flex sm:items-baseline">
         <h3 className="text-base font-semibold text-white">Issues</h3>
         <div className="mt-4 sm:mt-0 sm:ml-10">
@@ -45,5 +33,17 @@ export const Withinlinetabs: Story = {
         </div>
       </div>
     </div>
-  )
-}
+);
+
+const meta = {
+  title: 'Headings/Section Headings',
+  component: WithinlinetabsComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithinlinetabsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withinlinetabs: Story = {
+  name: 'With inline tabs',
+};

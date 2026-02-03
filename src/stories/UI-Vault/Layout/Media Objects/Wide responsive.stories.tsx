@@ -1,18 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta: Meta = {
-  title: 'Layout/Media Objects',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Wideresponsive: Story = {
-  name: 'Wide responsive',
-  render: () => (
-
-    <div className="sm:flex">
+const WideresponsiveComponent = () => (
+<div className="sm:flex">
       <div className="mb-4 shrink-0 sm:mr-4 sm:mb-0">
         <svg
           fill="none"
@@ -33,6 +22,17 @@ export const Wideresponsive: Story = {
         </p>
       </div>
     </div>
-  )
-}
+);
 
+const meta = {
+  title: 'Layout/Media Objects',
+  component: WideresponsiveComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WideresponsiveComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Wideresponsive: Story = {
+  name: 'Wide responsive',
+};

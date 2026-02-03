@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Combobox, ComboboxButton, ComboboxInput, ComboboxOption, ComboboxOptions, Label } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useState } from 'react'
@@ -7,17 +7,7 @@ const people = [
     { name: 'Leslie Alexander', username: '@lesliealexander' },
 ]
 
-const meta: Meta = {
-    title: 'Forms/Comboboxes',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const WithSecondaryText: Story = {
-    name: 'With Secondary Text',
-    render: () => {
+const WithSecondaryTextComponent = () => {
         const [query, setQuery] = useState('')
         const [selectedPerson, setSelectedPerson] = useState<typeof people[0] | null>(null)
 
@@ -78,4 +68,16 @@ export const WithSecondaryText: Story = {
             </Combobox>
         )
     }
-}
+
+const meta = {
+  title: 'Forms/Comboboxes',
+  component: WithSecondaryTextComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithSecondaryTextComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const WithSecondaryText: Story = {
+  name: 'With Secondary Text',
+};

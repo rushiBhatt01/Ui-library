@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 const people = [
   { name: 'Lindsay Walton', title: 'Front-end Developer', email: 'lindsay.walton@example.com', role: 'Member' },
   { name: 'Courtney Henry', title: 'Designer', email: 'courtney.henry@example.com', role: 'Admin' },
@@ -8,20 +8,8 @@ const people = [
   { name: 'Floyd Miles', title: 'Principal Designer', email: 'floyd.miles@example.com', role: 'Member' },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Tables',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Simpleincard: Story = {
-  name: 'Simple in card',
-  render: () => (
-    
-
-    <div className="px-4 sm:px-6 lg:px-8">
+const SimpleincardComponent = () => (
+<div className="px-4 sm:px-6 lg:px-8">
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
           <h1 className="text-base font-semibold text-white">Users</h1>
@@ -85,7 +73,17 @@ export const Simpleincard: Story = {
         </div>
       </div>
     </div>
+);
 
+const meta = {
+  title: 'Lists/Tables',
+  component: SimpleincardComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof SimpleincardComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Simpleincard: Story = {
+  name: 'Simple in card',
 };

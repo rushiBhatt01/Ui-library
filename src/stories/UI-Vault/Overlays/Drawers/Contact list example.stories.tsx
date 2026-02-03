@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { useState } from 'react'
 import { Dialog, DialogPanel, DialogTitle, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
@@ -160,17 +161,15 @@ function classNames(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-const meta: Meta = {
-  title: 'Overlays/Drawers',
-};
+export interface ContactListExampleDrawerProps {
+  title?: string;
+  onClose?: () => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Contactlistexample: Story = {
-  name: 'Contact list example',
-  render: () => {
+const ContactlistexampleComponent = ({
+  title = 'Team',
+  onClose,
+}: ContactListExampleDrawerProps) => {
     const [open, setOpen] = useState(true)
 
     return (
@@ -194,11 +193,11 @@ export const Contactlistexample: Story = {
                   <div className="relative flex h-full flex-col overflow-y-auto bg-gray-800 shadow-xl after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-white/10">
                     <div className="p-6">
                       <div className="flex items-start justify-between">
-                        <DialogTitle className="text-base font-semibold text-white">Team</DialogTitle>
+                        <DialogTitle className="text-base font-semibold text-white">{title}</DialogTitle>
                         <div className="ml-3 flex h-7 items-center">
                           <button
                             type="button"
-                            onClick={() => setOpen(false)}
+                            onClick={() => { setOpen(false); onClose?.(); }}
                             className="relative rounded-md text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                           >
                             <span className="absolute -inset-2.5" />
@@ -303,4 +302,20 @@ export const Contactlistexample: Story = {
       </div>
     )
   }
-}
+
+const meta = {
+  title: 'Overlays/Drawers',
+  component: ContactlistexampleComponent,
+  tags: ['autodocs'],
+  args: {
+    title: 'Team',
+    onClose: fn(),
+  },
+} satisfies Meta<typeof ContactlistexampleComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Contactlistexample: Story = {
+  name: 'Contact list example',
+};

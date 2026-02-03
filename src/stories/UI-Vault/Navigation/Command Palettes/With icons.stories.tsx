@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import {
   Combobox,
@@ -25,17 +26,17 @@ const quickActions = [
   { name: 'Add label...', icon: TagIcon, shortcut: 'L', url: '#' },
 ]
 
-const meta: Meta = {
-  title: 'Navigation/Command Palettes',
-};
+export interface WithIconsCommandPaletteProps {
+  placeholder?: string;
+  emptyMessage?: string;
+  onSelect?: (item: unknown) => void;
+}
 
-export default meta;
-
-type Story = StoryObj;
-
-export const Withicons: Story = {
-  name: 'With icons',
-  render: () => {
+const WithiconsComponent = ({
+  placeholder = 'Search...',
+  emptyMessage = "We couldn't find any projects with that term. Please try again.",
+  onSelect,
+}: WithIconsCommandPaletteProps) => {
     const [query, setQuery] = useState('')
     const [open, setOpen] = useState(true)
 
@@ -68,6 +69,7 @@ export const Withicons: Story = {
             <Combobox
               onChange={(item: { url: string } | null) => {
                 if (item) {
+                  onSelect?.(item)
                   window.location.href = item.url
                 }
               }}
@@ -76,7 +78,7 @@ export const Withicons: Story = {
                 <ComboboxInput
                   autoFocus
                   className="col-start-1 row-start-1 h-12 w-full bg-gray-900 pr-4 pl-11 text-base text-white outline-hidden placeholder:text-gray-500 sm:text-sm"
-                  placeholder="Search..."
+                  placeholder={placeholder}
                   onChange={(event) => setQuery(event.target.value)}
                   onBlur={() => setQuery('')}
                 />
@@ -144,7 +146,7 @@ export const Withicons: Story = {
                 <div className="px-6 py-14 text-center sm:px-14">
                   <FolderIcon className="mx-auto size-6 text-gray-500" aria-hidden="true" />
                   <p className="mt-4 text-sm text-gray-200">
-                    We couldn't find any projects with that term. Please try again.
+                    {emptyMessage}
                   </p>
                 </div>
               )}
@@ -154,4 +156,21 @@ export const Withicons: Story = {
       </Dialog>
     )
   }
-}
+
+const meta = {
+  title: 'Navigation/Command Palettes',
+  component: WithiconsComponent,
+  tags: ['autodocs'],
+  args: {
+    placeholder: 'Search...',
+    emptyMessage: "We couldn't find any projects with that term. Please try again.",
+    onSelect: fn(),
+  },
+} satisfies Meta<typeof WithiconsComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withicons: Story = {
+  name: 'With icons',
+};

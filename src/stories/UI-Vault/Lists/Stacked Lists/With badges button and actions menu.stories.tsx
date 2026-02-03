@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid'
 
@@ -50,19 +50,8 @@ const projects = [
   },
 ]
 
-const meta: Meta = {
-  title: 'Lists/Stacked Lists',
-};
-
-export default meta;
-
-type Story = StoryObj;
-
-export const Withbadgesbuttonandactionsmenu: Story = {
-  name: 'With badges button and actions menu',
-  render: () => (
-   
-    <ul role="list" className="divide-y divide-white/5">
+const WithbadgesbuttonandactionsmenuComponent = () => (
+<ul role="list" className="divide-y divide-white/5">
       {projects.map((project) => (
         <li key={project.id} className="flex items-center justify-between gap-x-6 py-5">
           <div className="min-w-0">
@@ -141,7 +130,17 @@ export const Withbadgesbuttonandactionsmenu: Story = {
         </li>
       ))}
     </ul>
+);
 
+const meta = {
+  title: 'Lists/Stacked Lists',
+  component: WithbadgesbuttonandactionsmenuComponent,
+  tags: ['autodocs'],
+} satisfies Meta<typeof WithbadgesbuttonandactionsmenuComponent>;
 
-  ),
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Withbadgesbuttonandactionsmenu: Story = {
+  name: 'With badges button and actions menu',
 };
